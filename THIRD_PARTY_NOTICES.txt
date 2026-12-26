@@ -1,0 +1,127 @@
+####################################################################################################
+Package:DirectXTexNet
+Version:1.0.7
+project URL:https://github.com/deng0/DirectXTexNet
+Description:A .NET wrapper for the DirectXTex library.
+licenseUrl:https://licenses.nuget.org/MIT
+license Type:MIT
+
+####################################################################################################
+Package:NAudio
+Version:2.3.0
+project URL:https://github.com/naudio/NAudio
+Description:NAudio, an audio library for .NET
+licenseUrl:https://licenses.nuget.org/MIT
+license Type:MIT
+
+####################################################################################################
+Package:SharpAssimp
+Version:6.0.12
+project URL:https://github.com/JeremyAnsel/SharpAssimp
+Description:.NET Wrapper for the Open Asset Import (Assimp) library. The library is able to import dozens of different 3D model formats (e.g. OBJ, FBX, GLTF, Collada) and export to several formats (e.g. OBJ, GLTF, Collada). Releases target the corresponding version of the native library.
+licenseUrl:https://www.nuget.org/packages/SharpAssimp/6.0.12/License
+license Type:LICENSE.txt
+
+####################################################################################################
+Package:Silk.NET.OpenGL
+Version:2.22.0
+project URL:
+Description:Silk.NET is a high-speed, advanced library, providing bindings to popular low-level APIs such as OpenGL, OpenCL, OpenAL, OpenXR, GLFW, SDL, Vulkan, Assimp, and DirectX.
+licenseUrl:https://licenses.nuget.org/MIT
+license Type:MIT
+
+####################################################################################################
+Package:Silk.NET.OpenGL.Extensions.ARB
+Version:2.22.0
+project URL:
+Description:Silk.NET is a high-speed, advanced library, providing bindings to popular low-level APIs such as OpenGL, OpenCL, OpenAL, OpenXR, GLFW, SDL, Vulkan, Assimp, and DirectX.
+licenseUrl:https://licenses.nuget.org/MIT
+license Type:MIT
+
+####################################################################################################
+Package:Silk.NET.WGL.Extensions.NV
+Version:2.22.0
+project URL:
+Description:Silk.NET is a high-speed, advanced library, providing bindings to popular low-level APIs such as OpenGL, OpenCL, OpenAL, OpenXR, GLFW, SDL, Vulkan, Assimp, and DirectX.
+licenseUrl:https://licenses.nuget.org/MIT
+license Type:MIT
+
+####################################################################################################
+Package:Silk.NET.Windowing.Common
+Version:2.22.0
+project URL:
+Description:Silk.NET is a high-speed, advanced library, providing bindings to popular low-level APIs such as OpenGL, OpenCL, OpenAL, OpenXR, GLFW, SDL, Vulkan, Assimp, and DirectX.
+licenseUrl:https://licenses.nuget.org/MIT
+license Type:MIT
+
+####################################################################################################
+Package:Silk.NET.Windowing.Glfw
+Version:2.22.0
+project URL:
+Description:Silk.NET is a high-speed, advanced library, providing bindings to popular low-level APIs such as OpenGL, OpenCL, OpenAL, OpenXR, GLFW, SDL, Vulkan, Assimp, and DirectX.
+licenseUrl:https://licenses.nuget.org/MIT
+license Type:MIT
+
+####################################################################################################
+Package:YamlDotNet
+Version:16.3.0
+project URL:https://github.com/aaubry/YamlDotNet/wiki
+Description:YamlDotNet is a .NET library for YAML. YamlDotNet provides low level parsing and emitting of YAML as well as a high level object model similar to XmlDocument. A serialization library is also included that allows to read and write objects from and to YAML streams.
+licenseUrl:https://licenses.nuget.org/MIT
+license Type:MIT
+
+####################################################################################################
+Package:Silk.NET.Direct3D11
+Version:2.22.0
+project URL:
+Description:Silk.NET is a high-speed, advanced library, providing bindings to popular low-level APIs such as OpenGL, OpenCL, OpenAL, OpenXR, GLFW, SDL, Vulkan, Assimp, and DirectX.
+licenseUrl:https://licenses.nuget.org/MIT
+license Type:MIT
+
+####################################################################################################
+Package:Silk.NET.Direct3D9
+Version:2.22.0
+project URL:
+Description:Silk.NET is a high-speed, advanced library, providing bindings to popular low-level APIs such as OpenGL, OpenCL, OpenAL, OpenXR, GLFW, SDL, Vulkan, Assimp, and DirectX.
+licenseUrl:https://licenses.nuget.org/MIT
+license Type:MIT
+
+####################################################################################################
+Package:JoltC (joltc_double.dll)
+Version:Native Library
+project URL:https://github.com/amerkoleci/joltc
+Description:C interface and native runtime for Jolt Physics Engine (Double Precision Version).
+licenseUrl:https://licenses.nuget.org/MIT
+license Type:MIT
+
+####################################################################################################
+Package:Meta Yoga Core (yogacore.dll)
+Version:Native Library
+project URL:https://github.com/facebook/yoga
+Description:Meta's embeddable cross-platform Flexbox layout engine written in C++.
+licenseUrl:https://licenses.nuget.org/MIT
+license Type:MIT
+
+####################################################################################################
+Package:Meshoptimizer (meshoptimizer.dll)
+Version:Native Library
+project URL:https://github.com/zeux/meshoptimizer
+Description:Mesh optimization library that makes meshes smaller and faster to render
+licenseUrl:https://licenses.nuget.org/MIT
+license Type:MIT
+
+####################################################################################################
+Package: FFmpeg (avcodec, avformat, avutil, swscale, swresample)
+Version: 9.0
+project URL: https://ffmpeg.org/
+Description: A complete, cross-platform solution to record, convert and stream audio and video.
+licenseUrl: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+license Type: LGPL-2.1-or-later
+
+####################################################################################################
+Package: Zi-QuanHengDuLiang
+Version: 0.1
+project URL: https://github.com/kaonashi-tyc/Zi-QuanHengDuLiang
+Description: A Chinese calligraphy font based on handwritten characters from the Qing Dynasty text 《权衡度量实验考》. The font was created by extracting 338 characters from the original book and using zi2zi-JiT to generate the full GB2312 character set (6763 characters).
+licenseUrl: https://licenses.nuget.org/MIT
+license Type:MIT

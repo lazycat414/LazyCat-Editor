@@ -1,0 +1,36 @@
+﻿<UserControl x:Class="LazyCat.Editor.Controls.EditorMarkOverlayControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:LazyCat.Editor.Controls"
+             mc:Ignorable="d" 
+             x:Name="Root">
+
+    <!-- 半透明悬浮条 -->
+    <Border Background="#8F000000" 
+            BorderBrush="#3F3F46" 
+            BorderThickness="1" 
+            CornerRadius="4" 
+            Padding="3">
+        <StackPanel Orientation="Horizontal">
+            <!-- 1. 碰撞体 Collider 开关 -->
+            <ToggleButton Style="{StaticResource MarkToggleButtonStyle}"
+                          Tag="{StaticResource GeoCollider}"
+                          ToolTip="显示/隐藏 碰撞体 (Collider)"
+                          IsChecked="{Binding IsColliderEnabled, ElementName=Root, Mode=TwoWay}"/>
+
+            <!-- 2. 触发器/传感器 Sensor 开关 -->
+            <ToggleButton Style="{StaticResource MarkToggleButtonStyle}"
+                          Tag="{StaticResource GeoSensor}"
+                          ToolTip="显示/隐藏 传感器 (Sensor)"
+                          IsChecked="{Binding IsSensorEnabled, ElementName=Root, Mode=TwoWay}"/>
+
+            <!-- 3. UI对焦点 UIFocus 开关 -->
+            <ToggleButton Style="{StaticResource MarkToggleButtonStyle}"
+                          Tag="{StaticResource GeoUIFocus}"
+                          ToolTip="显示/隐藏 UI对焦点 (UIFocus)"
+                          IsChecked="{Binding IsUIFocusEnabled, ElementName=Root, Mode=TwoWay}"/>
+        </StackPanel>
+    </Border>
+</UserControl>

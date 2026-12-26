@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>LazyCat.Base</name>
+  </assembly>
+  <members>
+    <member name="T:LazyCat.Base.TextureWrap">
+      <summary>テクスチャ座標 (UV/UVW) が [0, 1] の標準アドレッシング範囲を超えた場合のタイリングおよびラップ モード (Texture Wrap Mode) を定義します。</summary>
+      <remarks>基盤となる OpenGL の <c>GL_TEXTURE_WRAP_S</c>、<c>GL_TEXTURE_WRAP_T</c>、<c>GL_TEXTURE_WRAP_R</c> の定数値に対応します。
+            サンプリングするテクスチャ座標が 0.0 未満または 1.0 を超える場合の、グラフィックス ハードウェアによるピクセル サンプリングの動作を制御します。</remarks>
+    </member>
+    <member name="F:LazyCat.Base.TextureWrap.Repeat">
+      <summary>リピート (タイリング) モード (Repeat / Tile、<c>GL_REPEAT</c> に対応)。
+            テクスチャをそのまま繰り返して連続的に敷き詰めます (座標の整数部を無視し、小数部のみでサンプリング)。
+            地面、壁や床のタイル、布地など、シームレスに繰り返すマテリアル テクスチャでよく使用されます。</summary>
+    </member>
+    <member name="F:LazyCat.Base.TextureWrap.ClampToEdge">
+      <summary>クランプ (エッジ引き伸ばし) モード (Clamp to Edge、<c>GL_CLAMP_TO_EDGE</c> に対応)。
+            [0, 1] の範囲を超えるテクスチャ座標を 0.0 または 1.0 に強制的にクランプし、範囲外ではエッジの 1 ピクセルの色を引き伸ばし続けます。
+            スカイボックスの継ぎ目の解消、UI 画像 (四辺の回り込みによる黒帯や色の継ぎ目を防止)、深度/シャドウ マップのサンプリングでよく使用されます。</summary>
+    </member>
+    <member name="F:LazyCat.Base.TextureWrap.MirroredRepeat">
+      <summary>ミラー リピート モード (Mirrored Repeat、<c>GL_MIRRORED_REPEAT</c> に対応)。
+            境界を超えた領域でテクスチャを鏡のように反転させながら繰り返します。
+            奇数の整数区間では逆向き、偶数の区間では正向きにマッピングされます。シームレスでないテクスチャの境界における不自然な継ぎ目の解消によく使用されます。</summary>
+    </member>
+    <member name="T:LazyCat.Base.TextureFilter">
+      <summary>テクスチャ サンプリングのフィルタリング モード (Texture Filtering Mode) を定義します。</summary>
+      <remarks>基盤となる OpenGL の <c>GL_TEXTURE_MIN_FILTER</c> (縮小フィルタ) と <c>GL_TEXTURE_MAG_FILTER</c> (拡大フィルタ) の定数値に対応します。
+            テクセル (Texel) と画面ピクセル (Pixel) のサイズが一致しない場合や、異なる Mipmap レベル間を切り替える際の、補間による平滑化アルゴリズムを制御します。</remarks>
+    </member>
+    <member name="F:LazyCat.Base.TextureFilter.Nearest">
+      <summary>ニアレスト ネイバー サンプリング / ポイント フィルタリング (Nearest Neighbor / Point Filtering、<c>GL_NEAREST</c> に対応)。
+            サンプリング位置に最も近い 1 つのテクセルの色をそのまま使用し、平滑化のための補間は行いません。
+            コントラストが高くエッジがシャープになるため、ピクセル アート調のゲーム、UI のピクセル画像、補間による値の汚染を避けたい整数/ID バッファのマップなどでよく使用されます。</summary>
+    </member>
+    <member name="F:LazyCat.Base.TextureFilter.Linear">
+      <summary>バイリニア フィルタリング (Bilinear Filtering、<c>GL_LINEAR</c> に対応)。
+            現在の Mipmap レベルの画像内で、サンプリング位置に最も近い隣接 4 テクセルを重み付き平均してバイリニア補間します。
+            拡大表示時にブロック ノイズが発生せず滑らかになりますが、Mipmap レベル間のブレンドは行いません (拡大フィルタリングでは最高品質の標準モード)。</summary>
+    </member>
+    <member name="F:LazyCat.Base.TextureFilter.LinearMipmapNearest">
+      <summary>バイリニア サンプリングとニアレスト Mipmap レベル選択の組み合わせ (Linear within Mipmap, Nearest across Mipmaps、<c>GL_LINEAR_MIPMAP_NEAREST</c> に対応)。
+            現在の視距離に最も適した 1 つの Mipmap レベルを選択し、そのレベル内でバイリニア補間を行います。
+            トライリニア フィルタリングより高速ですが、カメラの移動が 2 つの Mipmap レベルの境界をまたぐ際に、わずかな画質の段差が見える場合があります。</summary>
+    </member>
+    <member name="F:LazyCat.Base.TextureFilter.LinearMipmapLinear">
+      <summary>トライリニア フィルタリング (Trilinear Filtering、<c>GL_LINEAR_MIPMAP_LINEAR</c> に対応)。
+            隣接する 2 つの Mipmap レベルでそれぞれバイリニア補間サンプリングを行い、その結果を視距離に応じてさらに線形補間してブレンドします。
+            遠景での Mipmap レベル切り替え時の段差やエイリアシングの縞模様を完全に解消でき、3D の複雑なシーンやフォトリアルなマテリアルで最高品質となる標準フィルタリング モードです。</summary>
+    </member>
+    <member name="F:LazyCat.Base.EPAttribute.show_if_value">
+      <summary>bool、byte、char、double、float、int、long、sbyte、short、uint、ulong、ushort、string、System.Enum、System.Type でのみ使用できます。</summary>
+    </member>
+    <member name="F:LazyCat.Base.EPAttribute.default_value_getter">
+      <summary>同じクラス内の静的メソッドまたは静的プロパティの名前を指定します。</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.R8">
+      <summary>GL_R8</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.R16">
+      <summary>GL_R16</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.R16f">
+      <summary>GL_R16F</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.RG8">
+      <summary>GL_RG8</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.Rgba8">
+      <summary>GL_RGBA8</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.Rgb10A2">
+      <summary>GL_RGB10_A2</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.R32f">
+      <summary>GL_R32F</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.Rgba16f">
+      <summary>GL_RGBA16F</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.Rgba32f">
+      <summary>GL_RGBA32F</summary>
+    </member>
+  </members>
+</doc>

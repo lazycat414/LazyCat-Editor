@@ -1,0 +1,135 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- 颜色资源（可根据项目主题色自由调整） -->
+    <SolidColorBrush x:Key="DarkTab.BorderBrush" Color="#33FFFFFF"/>
+    <SolidColorBrush x:Key="DarkTab.ContentBackground" Color="Transparent"/>
+    <SolidColorBrush x:Key="DarkTab.ItemBackground" Color="Transparent"/>
+    <SolidColorBrush x:Key="DarkTab.ItemHoverBackground" Color="#18FFFFFF"/>
+    <SolidColorBrush x:Key="DarkTab.ItemSelectedBackground" Color="#2A2A2A"/>
+    <SolidColorBrush x:Key="DarkTab.ItemForeground" Color="#999999"/>
+    <SolidColorBrush x:Key="DarkTab.ItemHoverForeground" Color="#E0E0E0"/>
+    <SolidColorBrush x:Key="DarkTab.ItemSelectedForeground" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="DarkTab.AccentBrush" Color="#4A90E2"/>
+
+    <!-- TabControl 深色样式 -->
+    <Style TargetType="{x:Type TabControl}">
+        <Setter Property="Background" Value="{StaticResource DarkTab.ContentBackground}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource DarkTab.BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="0,1,0,0"/>
+        <Setter Property="Padding" Value="0,10,0,0"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type TabControl}">
+                    <DockPanel KeyboardNavigation.TabNavigation="Local">
+                        <!-- 标签栏 -->
+                        <TabPanel x:Name="HeaderPanel"
+                                  DockPanel.Dock="Top"
+                                  IsItemsHost="True"
+                                  Panel.ZIndex="1"
+                                  Margin="0,0,0,-1"
+                                  KeyboardNavigation.TabIndex="1"/>
+
+                        <!-- 内容容器 -->
+                        <Border x:Name="ContentPanel"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}"
+                                KeyboardNavigation.DirectionalNavigation="Contained"
+                                KeyboardNavigation.TabIndex="2"
+                                KeyboardNavigation.TabNavigation="Local">
+                            <ContentPresenter x:Name="PART_SelectedContentHost"
+                                              ContentSource="SelectedContent"
+                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                        </Border>
+                    </DockPanel>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="TabStripPlacement" Value="Bottom">
+                            <Setter TargetName="HeaderPanel" Property="DockPanel.Dock" Value="Bottom"/>
+                            <Setter TargetName="HeaderPanel" Property="Margin" Value="0,-1,0,0"/>
+                        </Trigger>
+                        <Trigger Property="TabStripPlacement" Value="Left">
+                            <Setter TargetName="HeaderPanel" Property="DockPanel.Dock" Value="Left"/>
+                            <Setter TargetName="HeaderPanel" Property="Margin" Value="0,0,-1,0"/>
+                        </Trigger>
+                        <Trigger Property="TabStripPlacement" Value="Right">
+                            <Setter TargetName="HeaderPanel" Property="DockPanel.Dock" Value="Right"/>
+                            <Setter TargetName="HeaderPanel" Property="Margin" Value="-1,0,0,0"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- TabItem 深色样式 -->
+    <Style TargetType="{x:Type TabItem}">
+        <Setter Property="Background" Value="{StaticResource DarkTab.ItemBackground}"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="1,1,1,0"/>
+        <Setter Property="Foreground" Value="{StaticResource DarkTab.ItemForeground}"/>
+        <Setter Property="Padding" Value="14,7"/>
+        <Setter Property="Margin" Value="0,0,4,0"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type TabItem}">
+                    <Grid>
+                        <Border x:Name="MainBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4,4,0,0"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter x:Name="ContentSite"
+                                              ContentSource="Header"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              RecognizesAccessKey="True"
+                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                        </Border>
+
+                        <!-- 选中态顶部高亮指示条 -->
+                        <Border x:Name="AccentLine"
+                                Height="2"
+                                VerticalAlignment="Top"
+                                CornerRadius="4,4,0,0"
+                                Background="{StaticResource DarkTab.AccentBrush}"
+                                Visibility="Collapsed"/>
+                    </Grid>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="AccentLine" Property="Visibility" Value="Visible"/>
+                            <Setter Property="Panel.ZIndex" Value="1"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="MainBorder" Property="Opacity" Value="0.45"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <!-- 状态颜色切换 -->
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource DarkTab.ItemHoverBackground}"/>
+                <Setter Property="Foreground" Value="{StaticResource DarkTab.ItemHoverForeground}"/>
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="{StaticResource DarkTab.ItemSelectedBackground}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource DarkTab.BorderBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource DarkTab.ItemSelectedForeground}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+</ResourceDictionary>

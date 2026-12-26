@@ -1,0 +1,228 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>LazyCat.Launcher</name>
+  </assembly>
+  <members>
+    <member name="T:LazyCat.Launcher.App">
+      <summary>Logique d'interaction pour App.xaml</summary>
+      <summary>App</summary>
+    </member>
+    <member name="M:LazyCat.Launcher.App.InitializeComponent">
+      <summary>InitializeComponent</summary>
+    </member>
+    <member name="M:LazyCat.Launcher.App.Main">
+      <summary>Point d'entrée de l'application.</summary>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.XmlDoc_SearchResultHeader">
+      <name>Résultats de la recherche : {0}</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Class">
+      <name>Classe</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Name">
+      <name>Nom</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Inherit">
+      <name>Héritage</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Summary">
+      <name>Résumé</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.XmlDoc_NoSummary">
+      <name>(Aucun résumé)</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Remarks">
+      <name>Remarques</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Field">
+      <name>Champ</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Property">
+      <name>Propriété</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Method">
+      <name>Méthode</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.XmlDoc_None">
+      <name>Aucun</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Constructor">
+      <name>Constructeur</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Param">
+      <name>Paramètre</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.XmlDoc_NoDesc">
+      <name>Aucune description</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Returns">
+      <name>Retour</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Override">
+      <name>Redéfinition</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.XmlDoc_BaseClass">
+      <name>Classe de base</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.MainWindow_NewProject">
+      <name>Nouveau projet</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.MainWindow_Title">
+      <name>Moteur de jeu - Gestionnaire de projets</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.MainWindow_RecentProjects">
+      <name>Projets récents</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.MainWindow_LastModified">
+      <name>Dernière modification :</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.MainWindow_OpenProject">
+      <name>Ouvrir un projet</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.MainWindow_Error_EditorNotFound">
+      <name>Chemin de l'éditeur introuvable : {0}</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.MainWindow_Error_EditorTimeout">
+      <name>L'éditeur a mis trop de temps à démarrer ou a planté !</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.MainWindow_Error_LaunchException">
+      <name>Une exception s'est produite lors du lancement : {0}</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.MainWindow_Info_ProjectCreated">
+      <name>Le projet {0} a été créé avec succès !</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Title">
+      <name>Nouveau projet</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_ProjectName">
+      <name>Nom du projet</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_SaveLocation">
+      <name>Emplacement d'enregistrement</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Browse">
+      <name>Parcourir...</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Create">
+      <name>Créer</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Cancel">
+      <name>Annuler</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Error_NameTooLong">
+      <name>Le nom du projet ne peut pas dépasser 100 caractères.</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Error_InvalidFileNameChars">
+      <name>Ne doit pas contenir de caractères interdits par le système de fichiers (par ex. \ / : * ? " &lt; &gt; |).</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Error_WindowsReservedName">
+      <name>Les noms réservés par Windows ne sont pas autorisés ({0}).</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Error_InvalidDots">
+      <name>Ne doit pas commencer ou se terminer par '.', ni contenir '..' consécutifs.</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Error_InvalidCSharpIdentifier">
+      <name>"{0}" ne respecte pas les règles de nommage C# (uniquement des lettres, des chiffres et des traits de soulignement, sans commencer par un chiffre).</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Error_CSharpKeyword">
+      <name>"{0}" est un mot clé réservé C# et ne peut pas être utilisé comme nom de projet ou d'espace de noms.</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Error_EmptyNameOrPath">
+      <name>Veuillez renseigner le nom du projet et le chemin d'accès.</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Error_InvalidProjectName">
+      <name>Nom de projet non valide : {0}</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Error_FolderAlreadyExists">
+      <name>Un dossier du même nom existe déjà dans ce répertoire.</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Error_CreateFailed">
+      <name>Échec de la création du projet : {0}</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.MainWindow_Confirm_DeleteProject">
+      <name>Voulez-vous vraiment retirer le projet \"{0}\" de la liste ? (Les fichiers locaux ne seront pas supprimés)</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.MainWindow_Confirm_Title">
+      <name>Confirmer la suppression</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.MainWindow_DeleteProject">
+      <name>Supprimer</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.MainWindow_AddExistingProject">
+      <name>Ajouter un projet existant</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.MainWindow_AddProjectDialog_Title">
+      <name>Sélectionner un fichier projet LazyCat</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.MainWindow_Error_InvalidLazyCatProject">
+      <name>Le fichier sélectionné n'est pas un projet LazyCat valide : {0}</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.MainWindow_Error_NotCsprojFile">
+      <name>Veuillez sélectionner un fichier .csproj valide.</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.MainWindow_Error_InvalidCsprojXml">
+      <name>Le format XML du fichier projet n'est pas valide.</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.MainWindow_Error_MissingLazyCatReference">
+      <name>Aucune référence au moteur LazyCat n'a été détectée dans le projet.</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.MainWindow_Info_ProjectAlreadyExists">
+      <name>Le projet "{0}" figure déjà dans la liste.</name>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.MainWindow_Info_ProjectAdded">
+      <name>Le projet "{0}" a été ajouté.</name>
+    </member>
+    <member name="T:LazyCat.Launcher.MainWindow">
+      <summary>Logique d'interaction pour MainWindow.xaml</summary>
+      <summary>MainWindow</summary>
+    </member>
+    <member name="M:LazyCat.Launcher.MainWindow.InitializeComponent">
+      <summary>InitializeComponent</summary>
+    </member>
+    <member name="T:LazyCat.Launcher.NewProjectWindow">
+      <summary>Logique d'interaction pour NewProjectWindow.xaml</summary>
+      <summary>NewProjectWindow</summary>
+    </member>
+    <member name="M:LazyCat.Launcher.NewProjectWindow.InitializeComponent">
+      <summary>InitializeComponent</summary>
+    </member>
+    <member name="M:LazyCat.Launcher.XmlDocReader.Init(System.Collections.Generic.IEnumerable{System.String})">
+      <summary>Charge la liste des documents XML spécifiés lors de la première initialisation et met en cache les informations telles que summary et name.</summary>
+    </member>
+    <member name="M:LazyCat.Launcher.XmlDocReader.SearchDoc(System.String)">
+      <summary>Recherche un mot clé dans le cache XML déjà chargé, extrait la description, le nom, les propriétés, les champs et les méthodes de la classe (avec les paramètres et les valeurs de retour), puis tente de compléter les types de données par réflexion.</summary>
+    </member>
+    <member name="M:LazyCat.Launcher.XmlDocReader.SearchDocWithBase(System.Type)">
+      <summary>Extrait, à partir d'un Type, la documentation XML de la classe actuelle et de ses classes de base (copies), en gérant automatiquement la déduplication des membres override, l'héritage inheritdoc et le complément des types de données par réflexion.</summary>
+    </member>
+    <member name="T:XamlGeneratedNamespace.GeneratedInternalTypeHelper">
+      <summary>GeneratedInternalTypeHelper</summary>
+    </member>
+    <member name="M:XamlGeneratedNamespace.GeneratedInternalTypeHelper.CreateInstance(System.Type,System.Globalization.CultureInfo)">
+      <summary>CreateInstance</summary>
+    </member>
+    <member name="M:XamlGeneratedNamespace.GeneratedInternalTypeHelper.GetPropertyValue(System.Reflection.PropertyInfo,System.Object,System.Globalization.CultureInfo)">
+      <summary>GetPropertyValue</summary>
+    </member>
+    <member name="M:XamlGeneratedNamespace.GeneratedInternalTypeHelper.SetPropertyValue(System.Reflection.PropertyInfo,System.Object,System.Object,System.Globalization.CultureInfo)">
+      <summary>SetPropertyValue</summary>
+    </member>
+    <member name="M:XamlGeneratedNamespace.GeneratedInternalTypeHelper.CreateDelegate(System.Type,System.Object,System.String)">
+      <summary>CreateDelegate</summary>
+    </member>
+    <member name="M:XamlGeneratedNamespace.GeneratedInternalTypeHelper.AddEventHandler(System.Reflection.EventInfo,System.Object,System.Delegate)">
+      <summary>AddEventHandler</summary>
+    </member>
+    <member name="M:LazyCat.Launcher.EM.WritePluginReadme(System.String)">
+      <summary>Écrit les instructions d'utilisation du plugin (bilingue chinois/anglais, l'anglais en premier) dans le répertoire Plugin du nouveau projet.</summary>
+    </member>
+    <member name="M:LazyCat.Launcher.EM.ExtractBundledPlugins(System.String)">
+      <summary>Extrait automatiquement le package de plugins intégré distribué avec le Launcher (RedPanda.zip) dans le répertoire Plugin du nouveau projet.
+            Si le package de plugins intégré est absent, l'opération est ignorée silencieusement (le csproj est configuré pour le copier dans le répertoire de sortie).</summary>
+    </member>
+    <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Warning_ExtractPluginFailed">
+      <name>Échec de l'extraction du plugin intégré RedPanda.zip : {0}</name>
+    </member>
+  </members>
+</doc>

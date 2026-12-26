@@ -1,0 +1,360 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>LazyCat.Services</name>
+  </assembly>
+  <members>
+    <member name="T:LazyCat.Services.AnimationRecordService">
+      <summary>Provides the core service for animation recording and frame playback during editing.
+            Manages the keyframe recording lifecycle, frame state operations, track property changes, and animation preview rollback.</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.Open(LazyCat.Core.LCID)">
+      <summary>Opens an animation asset for editing (Mode 0).</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.BeginRecord(LazyCat.Core.LCID,LazyCat.Core.LCID)">
+      <summary>Starts recording animation for the specified node (Mode 1).</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.StopRecord">
+      <summary>Stops recording and restores the initial frame state (Mode 2).</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.SetFrame(System.Int32)">
+      <summary>Sets the current timeline pointer frame (Mode 3).</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.GetRecordingViewData(System.Int64)">
+      <summary>Gets the current recording view data, with support for incremental retrieval by comparing client version numbers (Mode 4).</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.GetRecordableNodes(LazyCat.Core.LCID,LazyCat.Core.LCID)">
+      <summary>Gets the recordable skeleton/animation root nodes in the scene and automatically infers the best matching player for the currently selected node.</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.PlayAnimationFrame(LazyCat.Core.LCID,LazyCat.Core.LCID,LazyCat.Core.LCID,System.Int32,System.String[]@)">
+      <summary>Previews a specific frame of the specified animation in the editor and returns the list of valid tracks currently in effect.</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.FindAnimationPlayerUpward(LazyCat.Core.Node)">
+      <summary>Searches upward through the parent chain for a node that has an AnimationPlayer component.</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.GetValidWorkingTracks(LazyCat.Core.Node,LazyCat.Core.Animation)">
+      <summary>Extracts the paths of all tracks in the current animation that still resolve to valid nodes in the current skeleton hierarchy.</summary>
+    </member>
+    <member name="T:LazyCat.Services.EditorViewportService">
+      <summary>Provides editor viewport camera and spatial geometry interaction services.
+            Manages camera focus positioning (LookAt / Focus), viewport bounding box estimation, and camera redirection.</summary>
+    </member>
+    <member name="M:LazyCat.Services.EditorViewportService.Raycast(LazyCat.Core.LCID,System.Numerics.Vector2)">
+      <summary>Performs ray picking in the viewport using normalized coordinates (UV [0..1]).
+            Picking strategy: UI controls are tested first (UI root nodes are filtered out), with 3D entity models as a fallback.</summary>
+      <param name="sceneId">The scene ID. Specify 0 to fall back to the currently active scene.</param>
+      <param name="uv">The normalized viewport coordinates, from (0,0) at the top-left to (1,1) at the bottom-right.</param>
+      <returns>The list of hit node IDs, or an empty array if nothing is hit.</returns>
+    </member>
+    <member name="M:LazyCat.Services.EditorViewportService.SelectNodeAtSUV(LazyCat.Core.LCID,System.Numerics.Vector2)">
+      <summary>Selects the specified node, automatically synchronizing the UI focus state and broadcasting EditorSelectNodeEvent.</summary>
+      <param name="sceneId">The scene ID. Specify 0 to fall back to the currently active scene.</param>
+      <param name="nodeId">The node ID. Specify 0 to clear the selection.</param>
+      <param name="nodePath">The node path. Optional; allows addressing by path when nodeId is 0.</param>
+      <returns>The node that is actually selected, or null if the selection was cleared or the node was not found.</returns>
+    </member>
+    <member name="M:LazyCat.Services.EditorViewportService.SelectNode(LazyCat.Core.LCID,System.Nullable{LazyCat.Core.LCID},System.String,LazyCat.Core.LCID[])">
+      <summary>Selects the specified node, synchronizing the UI focus state and broadcasting an EditorSelectNodeEvent.</summary>
+      <param name="sceneId">The scene ID. Specify 0 to fall back to the currently active scene.</param>
+      <param name="nodeId">The node ID. Specify 0 to clear the selection.</param>
+      <param name="nodePath">Optional. The node path, used to locate the node when nodeId is 0.</param>
+      <returns>The node that is actually selected, or null if the selection was cleared or the node was not found.</returns>
+    </member>
+    <member name="M:LazyCat.Services.EditorViewportService.UpdateInputState(LazyCat.Core.LCID,LazyCat.Core.Dto.EditorMoveData)">
+      <summary>Synchronizes the viewport mouse position, button states, and modifier keys (Shift/Alt/Ctrl), and broadcasts an EditorDataEvent to the engine.</summary>
+      <param name="sceneId">The scene ID. Specify 0 to fall back to the active scene.</param>
+      <param name="mouseData">The viewport mouse and key snapshot for the current frame.</param>
+    </member>
+    <member name="M:LazyCat.Services.GlobalShaderParameterService.GetAllVisibleParameters">
+      <summary>Gets all visible global shader parameters, applying defensive truncation of oversized objects and clone protection for TypelessObject values.</summary>
+    </member>
+    <member name="M:LazyCat.Services.GlobalShaderParameterService.UpdateParameter(LazyCat.Core.EPData)">
+      <summary>Updates an existing global parameter, synchronizing both the MDB database record and runtime GPU memory.</summary>
+    </member>
+    <member name="M:LazyCat.Services.GlobalShaderParameterService.CreateParameter(LazyCat.Core.EPData,LazyCat.Graphic.BufferType)">
+      <summary>Creates a global parameter, persisting it to MDB and registering it with the runtime manager.</summary>
+    </member>
+    <member name="M:LazyCat.Services.GlobalShaderParameterService.RemoveParameter(System.String)">
+      <summary>Removes the specified global parameter from both the database and the runtime parameter pool.</summary>
+    </member>
+    <member name="M:LazyCat.Services.GlobalShaderParameterService.UpdateParameter2(LazyCat.Reqs.UpdateGlobalShaderParaReq)">
+      <summary>Updates an existing global parameter. This overload accepts the public API request model.</summary>
+    </member>
+    <member name="M:LazyCat.Services.GlobalShaderParameterService.CreateParameter2(LazyCat.Reqs.UpdateGlobalShaderParaReq)">
+      <summary>Creates a global parameter. This overload accepts the public API request model.</summary>
+    </member>
+    <member name="T:LazyCat.Services.HierarchyService">
+      <summary>Provides business-level scene hierarchy management, including hierarchy tree extraction, flat depth-first traversal, safe node moving and reordering, undo/redo, and node duplication.</summary>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.GetFlatHierarchy(LazyCat.Core.SceneBase)">
+      <summary>Gets the scene hierarchy as a flat depth-first list, intended for the front-end Hierarchy panel and RPC calls.</summary>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.MoveNodes(LazyCat.Core.LCID,LazyCat.Core.LCID[],LazyCat.Core.LCID,LazyCat.Reqs.HierarchyMoveType)">
+      <summary>Moves nodes to the specified position relative to a target node, with built-in cycle detection, UI validity checks, and deduplication of multi-selection.</summary>
+      <returns>A snapshot that can be used to undo the move.</returns>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.UndoMove(LazyCat.Reqs.MoveNodeSnapshot)">
+      <summary>Undoes a move, restoring nodes in reverse order to their original parents, sibling order, and original LocalScale.</summary>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.RedoMove(LazyCat.Reqs.MoveNodeSnapshot)">
+      <summary>Redoes a move.</summary>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.ApplyMove(LazyCat.Reqs.HierarchyMoveType,LazyCat.Core.Node,System.Collections.Generic.List{LazyCat.Core.Node})">
+      <summary>Performs the low-level move operation and dispatches the associated notifications.</summary>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.CopyNode(LazyCat.Core.LCID,LazyCat.Core.LCID,LazyCat.Core.LCID,System.Nullable{LazyCat.Core.LCID})">
+      <summary>Duplicates a node, either within the same scene or across scenes.</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.ResolveTarget(LazyCat.Core.Node,LazyCat.Core.LCID)">
+      <summary>Resolves the target on a node for reading or writing property values. Supports Node, UIElement, and regular components.</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.ReadPropertyValue(System.Object,System.String,System.String)">
+      <summary>Reads a single property value, either a nested container property or a regular property.</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.GetNodeDetail(LazyCat.Core.LCID,System.String,System.Nullable{LazyCat.Core.LCID})">
+      <summary>Gets the full details of a node, including the flattened properties of the Node, UIElement, and all components. Shared by GetNodeDetailCMD and the front-end property panel.</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.ExtractFlattenedProperties(LazyCat.Core.Node,LazyCat.Core.IComponent)">
+      <summary>Extracts the properties of the specified component via reflection and flattens them, expanding GroupEPData and DictEPData.</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.SetPropertyValue(LazyCat.Core.Node,System.String,System.String,LazyCat.Core.EPData,System.Boolean)">
+      <summary>Writes a property value from structured EPData. Used by the network protocol and undo/redo.</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.ConvertToTypelessObject(System.String,System.String)">
+      <summary>Converts a string or JSON value to the engine's underlying TypelessObject.</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.NotifyNodeKeyPropertyChanged(LazyCat.Core.Node,System.Object,System.String)">
+      <summary>Broadcasts a change notification for a core built-in Node property.</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.GetNodeComponentDtos(LazyCat.Core.Node)">
+      <summary>Gets the DTOs for all components attached to a node, including Node (type=2), UI (type=1), and regular components (type=0). Intended for rendering the front-end Inspector panel.</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.GetComponentDto(LazyCat.Core.Node,LazyCat.Core.LCID)">
+      <summary>Gets the ComponentDataDto for a single specified component (or the Node / UIElement) on a node.</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.ResolveScene(LazyCat.Core.LCID,System.Boolean)">
+      <summary>Resolves a scene, defaulting to the currently active scene when 0 is specified, and optionally loading it if it is not yet loaded.</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.FindNode(LazyCat.Core.SceneBase,System.Nullable{LazyCat.Core.LCID},System.String,System.Boolean)">
+      <summary>Locates a node by either node ID or node path.</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.CreateNode(LazyCat.Core.LCID,System.String,System.Nullable{LazyCat.Core.LCID},System.String,System.Boolean,System.Boolean)">
+      <summary>Creates a node, supporting UI nodes, root or child placement, and location by either ID or path.</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.DeleteNode(LazyCat.Core.LCID,LazyCat.Core.LCID)">
+      <summary>Deletes a node, with validation that protects prefab root nodes.</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.RenameNode(LazyCat.Core.LCID,LazyCat.Core.LCID,System.String)">
+      <summary>Renames a node and broadcasts the corresponding change notification.</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.AddComponent(LazyCat.Core.LCID,System.String,LazyCat.Core.CopyComInfo,System.Nullable{LazyCat.Core.LCID},System.String,System.Boolean)">
+      <summary>Adds a component to a node, resolving the component from a type name string.</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.RemoveComponent(LazyCat.Core.LCID,LazyCat.Core.LCID,LazyCat.Core.LCID)">
+      <summary>Removes the specified component from a node. Supports both regular components and LostComponent.</summary>
+    </member>
+    <member name="T:LazyCat.Services.PackageService">
+      <summary>Provides core asset packaging services, handling export of assets into .package files and import and extraction of .package files.</summary>
+    </member>
+    <member name="M:LazyCat.Services.PackageService.Export(System.String[],System.String)">
+      <summary>Exports the specified assets and saves them as a .package file.</summary>
+    </member>
+    <member name="M:LazyCat.Services.PackageService.Import(System.String,LazyCat.Core.ImportConfig,System.String[])">
+      <summary>Imports assets by unpacking a .package file.</summary>
+    </member>
+    <member name="T:LazyCat.Services.PrefabService">
+      <summary>Provides the core prefab service.
+            Handles saving nodes as prefab assets, unpacking prefab instances, and reverting overrides on prefab instances.</summary>
+    </member>
+    <member name="M:LazyCat.Services.PrefabService.SaveAsPrefab(LazyCat.Core.LCID,System.String,System.Nullable{LazyCat.Core.LCID},System.String)">
+      <summary>Saves the specified scene node as a new prefab asset file.</summary>
+      <param name="sceneId">The ID of the target scene.</param>
+      <param name="path">The asset path to save to, for example "Prefabs/Player.prefab".</param>
+      <param name="nodeId">The node ID. Takes precedence over nodePath.</param>
+      <param name="nodePath">The node path, used as a fallback when nodeId is not specified.</param>
+      <returns>The saved prefab asset.</returns>
+    </member>
+    <member name="M:LazyCat.Services.PrefabService.RevertPrefabInstance(LazyCat.Core.LCID,System.Nullable{LazyCat.Core.LCID},System.String)">
+      <summary>Reverts all overrides on a prefab instance, restoring it to the original state of its source prefab asset.</summary>
+    </member>
+    <member name="M:LazyCat.Services.PrefabService.UnpackPrefabInstance(LazyCat.Core.LCID,System.Nullable{LazyCat.Core.LCID},System.String)">
+      <summary>Unpacks a prefab instance, removing the prefab link and converting it into ordinary scene nodes.</summary>
+    </member>
+    <member name="M:LazyCat.Services.PrefabService.NotifyPrefabHierarchyChanged(LazyCat.Core.Node)">
+      <summary>Broadcasts hierarchy-changed events for the specified node and all of its descendants.</summary>
+    </member>
+    <member name="M:LazyCat.Services.REM.ExtractFlattenedProps(System.Object,System.Byte)">
+      <summary>Extracts a flattened view of a resource's properties, expanding DictEPData and GroupEPData.</summary>
+      <param name="mode">The extraction mode: 0 = all properties; 1 = exclude functions; 2 = functions only.</param>
+    </member>
+    <member name="M:LazyCat.Services.REM.GetHierarchyNodeDto(LazyCat.Core.Node)">
+      <summary>Initializes a hierarchy DTO from a node instance.</summary>
+      <param name="node">The source node.</param>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.GetRecordableNodesReq.scene_id">
+      <summary>The scene ID. Specify 0 to fall back to the currently active scene.</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.GetRecordableNodesReq.selected_node">
+      <summary>The ID of the currently selected reference node, used to determine the most suitable recording root node for it.</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.UpdateGlobalParaReq.mode">
+      <summary>The operation mode: 0 = update; 1 = create; 2 = remove; 3 = save.</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.GetHierarchyTreeFlatReq.scene_id">
+      <summary>The scene ID.</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.GetResDataReq.mode">
+      <summary>The data mode: 0 = full data; 1 = updated data only.</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.GetResDataRes.mode">
+      <summary>The data mode: 0 = full data; 1 = updated data only.</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.SelectNodeAtSUVReq.uv">
+      <summary>The normalized UV coordinates, in the range [0..1].</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.ShareViewReq.SharedHandle">
+      <summary>1</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.ShareViewReq.mode">
+      <summary>The operation mode: 0 = get information; 1 = bind.</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.ToolReq.mode">
+      <summary>The operation mode: 0 = set value; 1 = close.</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceCreationService.CreateResource(System.String,LazyCat.Core.ResPath)">
+      <summary>Creates a resource, automatically routing to scene, script, shader, or basic asset creation based on its type.</summary>
+      <param name="typeName">The type name, resolved through TypeMaper.</param>
+      <param name="path">The relative path of the resource to create.</param>
+      <returns>The resource ID (RID) of the asset, or 0 for code files, which have no asset RID.</returns>
+    </member>
+    <member name="T:LazyCat.Services.ResourceService">
+      <summary>Provides the core resource service.
+            Handles resource queries and list filtering, property extraction and preview injection, property modification and persistence, and tag and group maintenance.</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.LoadResource(LazyCat.Core.LCID,System.Boolean)">
+      <summary>Loads the resource instance for the specified RID.</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.QueryResources(System.String,System.String)">
+      <summary>Searches the resource library by resource type, keyword, and directory level.
+            Fixes a legacy defect in GetResourceListCMD where parameters were declared but never applied to filtering.</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.GetResourceDetail(LazyCat.Core.LCID)">
+      <summary>Gets the fully flattened property details of a resource, for use by the console, AI, or the property inspector.</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.GetInspectorPropertiesWithPreview(LazyCat.Core.Resource)">
+      <summary>Gets the inspector property list for a resource and automatically injects preview card information for the associated material, mesh, texture, audio, or scene.</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.ReadPropertyValue(LazyCat.Core.Resource,System.String,System.String)">
+      <summary>Reads a single property value from a resource.</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.UpdatePropertyValue(LazyCat.Core.LCID,System.String,LazyCat.Core.EPData,System.Boolean)">
+      <summary>Updates a resource property, optionally flushing the change to disk asynchronously.</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.UpdateResourceTag(LazyCat.Core.LCID,System.Byte,System.String,System.String)">
+      <summary>Maintains resource tags and groups: 0 = add a tag; 1 = remove a tag; 2 = remove a group.</summary>
+    </member>
+    <member name="M:LazyCat.Services.ScenePlacementService.SpawnAsset(LazyCat.Core.LCID,System.String,System.Nullable{LazyCat.Core.LCID},System.Boolean,System.Nullable{System.Numerics.Vector3},System.Nullable{System.Numerics.Vector3},System.Nullable{System.Numerics.Vector3},System.String)">
+      <summary>Instantiates the asset at the specified path and places it in the scene.</summary>
+      <param name="sceneId">The ID of the target scene. Takes precedence over the scene path.</param>
+      <param name="assetPath">The relative asset path, for example "Prefabs/Player.prefab" or "Texs/Icon.png".</param>
+      <param name="parentNodeId">The ID of the parent node; 0 indicates the scene root.</param>
+      <param name="useMousePos">true to align the asset to the mouse ray hit point in the current editor viewport; otherwise, false.</param>
+      <param name="pos">The manually specified local position. Used when useMousePos is false.</param>
+      <param name="roat">The manually specified local rotation.</param>
+      <param name="scale">The manually specified local scale.</param>
+      <param name="scenePath">The scene asset path, used as a fallback when sceneId is 0.</param>
+      <returns>The newly created node.</returns>
+    </member>
+    <member name="M:LazyCat.Services.ScenePlacementService.CreateOrGetSpriteMaterial(LazyCat.Core.Texture2D)">
+      <summary>Automatically creates a SpriteShader material for the specified texture and saves it as an asset.</summary>
+    </member>
+    <member name="T:LazyCat.Services.SceneService">
+      <summary>Provides core scene services.
+            Centralizes scene lookup, loading, activation, closing, saving, and thumbnail generation
+            for reuse by both Req handlers and console commands.</summary>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.GetScene(LazyCat.Core.LCID,System.Boolean)">
+      <summary>Gets a scene.</summary>
+      <param name="sceneId">The scene ID; 0 returns the currently active scene.</param>
+      <param name="fallbackToActive">true to fall back to the active scene if the specified ID is not found; otherwise, false.</param>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.GetActiveScene">
+      <summary>Gets the currently active scene.</summary>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.LoadAndOpenScene(LazyCat.Core.LCID,System.Boolean)">
+      <summary>Loads a scene by its asset RID, optionally activating it automatically.</summary>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.ActivateScene(LazyCat.Core.LCID)">
+      <summary>Activates the specified scene.</summary>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.CloseScene(LazyCat.Core.LCID)">
+      <summary>Closes the specified scene and broadcasts the corresponding event.</summary>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.SaveScene(LazyCat.Core.LCID,System.Boolean,System.Boolean)">
+      <summary>Saves the specified scene.</summary>
+      <param name="sceneId">The scene ID; pass 0 to save the currently active scene.</param>
+      <param name="force">true to force the save regardless of the AnyChaned dirty flag; otherwise, false.</param>
+      <param name="generateThumbnail">true to capture and update the asset thumbnail at the same time; otherwise, false.</param>
+      <returns>true if the scene was actually saved; otherwise, false.</returns>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.SaveScene(LazyCat.Core.SceneBase,System.Boolean,System.Boolean)">
+      <summary>Saves the specified scene instance.</summary>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.SaveAllScenes(System.Boolean,System.Boolean)">
+      <summary>Saves all loaded scenes that have changed.</summary>
+      <returns>The number of scenes actually saved.</returns>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.GenerateAndSaveThumbnail(LazyCat.Core.SceneBase)">
+      <summary>Captures a square image from the center of the viewport and downsamples it to a 64x64 BMP for use as the scene asset thumbnail.</summary>
+    </member>
+    <member name="T:LazyCat.Services.UIWidgetType">
+      <summary>Specifies the standard UI widget types that can be created.</summary>
+    </member>
+    <member name="T:LazyCat.Services.UICreationService">
+      <summary>Provides UI widget creation and assembly services.
+            Centralizes widget factory creation, automatic UI parent/root resolution, and dirty-flag maintenance.</summary>
+    </member>
+    <member name="M:LazyCat.Services.UICreationService.CreateWidget(LazyCat.Core.LCID,LazyCat.Services.UIWidgetType,System.Nullable{LazyCat.Core.LCID},System.String,System.String)">
+      <summary>Creates a UI widget, with strongly typed enum support, automatic attachment to the UI root, renaming, and dirty-flag maintenance.</summary>
+    </member>
+    <member name="M:LazyCat.Services.UICreationService.CreateWidget(LazyCat.Core.LCID,System.String,System.Nullable{LazyCat.Core.LCID},System.String,System.String)">
+      <summary>Overload: creates a widget by type name, for use by the console or AI drivers.
+            For example, "Button", "UIImage", "Label", or "ScrollView".</summary>
+    </member>
+    <member name="M:LazyCat.Services.UICreationService.CreateWidget(LazyCat.Core.LCID,System.Int32,System.Nullable{LazyCat.Core.LCID},System.String,System.String)">
+      <summary>Overload: accepts an integer magic-number widget type for compatibility with legacy protocols.</summary>
+    </member>
+    <member name="M:LazyCat.Services.UICreationService.ResolveUIParentNode(LazyCat.Core.SceneBase,System.Nullable{LazyCat.Core.LCID},System.String)">
+      <summary>Resolves the UI parent node, either from an explicitly specified node or by automatically locating the UI root in the scene.</summary>
+    </member>
+    <member name="M:LazyCat.Services.UndoRedoService.Undo">
+      <summary>Triggers a global undo.</summary>
+    </member>
+    <member name="M:LazyCat.Services.UndoRedoService.Redo">
+      <summary>Triggers a global redo.</summary>
+    </member>
+    <member name="M:LazyCat.Services.EditorViewportService.FocusOnNode(LazyCat.Core.LCID,System.Nullable{LazyCat.Core.LCID},System.String,System.Nullable{System.Single},System.Nullable{System.Byte})">
+      <summary>Points the editor's main camera at the specified 3D node and automatically adjusts the viewing distance based on the size of its bounding box.</summary>
+      <param name="sceneId">The ID of the target scene.</param>
+      <param name="nodeId">The ID of the target node. Takes precedence over <paramref name="nodePath" />.</param>
+      <param name="nodePath">The path of the target node, used as a fallback when <paramref name="nodeId" /> is not specified.</param>
+      <param name="dis">The viewing distance.</param>
+      <param name="view">The viewing angle: 0 = front, 1 = left, 2 = right, 3 = back, 4 = top, 5 = bottom.</param>
+      <returns>The calculated world-space coordinates of the camera target.</returns>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.GetHierarchyTree(LazyCat.Core.LCID,System.String,System.Nullable{LazyCat.Core.LCID},System.Int32,System.Boolean)">
+      <summary>Gets the hierarchy as a tree, built recursively from an optional root node up to a specified maximum depth.</summary>
+      <param name="sceneId">The scene ID. Specify 0 for the currently active scene.</param>
+      <param name="rootPath">The path of the root node.</param>
+      <param name="rootNodeId">The ID of the root node. Takes precedence over <paramref name="rootPath" />.</param>
+      <param name="maxDepth">The maximum traversal depth. Specify -1 for no limit.</param>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.BuildSubTree(LazyCat.Core.SceneBase,LazyCat.Core.NodeSysID,LazyCat.Reqs.HierarchyNodeDto,System.Int32,System.Int32,System.Boolean)">
+      <summary>Recursively builds a subtree.</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.SetPropertyByPath(LazyCat.Core.LCID,LazyCat.Core.LCID,System.String,System.String,System.String,System.Boolean)">
+      <summary>Approach B: writes a value using a full property path and a string (used by console commands and AI).
+            Example propPath: "UI/MainMenu/属性装备卡/Weapon&lt;UIText&gt;Text"</summary>
+    </member>
+  </members>
+</doc>

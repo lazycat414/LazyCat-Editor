@@ -1,0 +1,1083 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>LazyCat.Reqs</name>
+  </assembly>
+  <members>
+    <member name="T:LazyCat.Reqs.AddComponentReq">
+      <summary>Represents a request to add a component.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AddComponentReq.scene_id">
+      <summary>The scene ID. If omitted, the currently active scene is used.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AddComponentReq.node_id">
+      <summary>The ID of the target node.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AddComponentReq.component_type">
+      <summary>The name of the component type.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.CopyComponentReq">
+      <summary>Represents a request to copy a component.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyComponentReq.scene_id">
+      <summary>The scene ID. If omitted, the currently active scene is used.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyComponentReq.node_id">
+      <summary>The ID of the target node.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyComponentReq.copy_source">
+      <summary>The source information for the copy operation.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.AnimaRecordReq">
+      <summary>Represents a request for an animation recording or editing operation.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.mode">
+      <summary>The operation mode:
+            0 open, 1 begin, 2 stop, 3 set frame, 4 getdata, 5 del track,
+            6 del kf, 7 move, 8 copy, 9 change inter, 10 new kf, 11 change fps,
+            12 open anima_edior, 13 close anima_edior</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.scene_id">
+      <summary>Required in mode 1: the scene ID.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.node_id">
+      <summary>Required in mode 1: the ID of the node to record.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.frame">
+      <summary>Required in mode 3: the timeline frame pointer.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.anima_rid">
+      <summary>Required in mode 0: the RID of the animation resource to open.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.version">
+      <summary>Required in mode 4: the client version number, used for incremental fetching.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.kfs">
+      <summary>Required in modes 6, 7, 8, and 10: the array of keyframe markers to operate on.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.path">
+      <summary>Required in modes 5 and 9: the property path of the track.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.delta">
+      <summary>Required for mode 7: The frame offset.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.inter">
+      <summary>Required for mode 9: The keyframe interpolation mode.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.fps">
+      <summary>Required for mode 11: The frame rate.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.dur">
+      <summary>Required for mode 11: The duration.</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.AnimaRecordReq.WorkonPlayMode">
+      <summary>Not available in Play Mode.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.AnimaRecordRes">
+      <summary>Represents the response to an animation recording or editing operation.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordRes.mode">
+      <summary>The operation mode this response corresponds to:
+            0 open, 1 begin, 2 stop, 3 set frame, 4 getdata, 5 del track,
+            6 del kf, 7 move, 8 copy, 9 change inter, 10 new kf, 11 change fps,
+            12 open anima_edior, 13 close anima_edior</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordRes.data">
+      <summary>Output for mode 4: The recording view data.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordRes.recording">
+      <summary>Output for mode 4: Indicates whether recording is currently in progress.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.CopyNodeReq">
+      <summary>Represents a request to copy a node within the same scene or across scenes.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyNodeReq.sou_scene_id">
+      <summary>The source scene ID.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyNodeReq.sou_node_id">
+      <summary>The source node ID.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyNodeReq.to_scene_id">
+      <summary>The destination scene ID.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyNodeReq.to_parent_id">
+      <summary>The destination parent node ID. If omitted, the node is attached to the root of the destination scene.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.CreateUIReq">
+      <summary>Represents a request to create a UI node.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CreateUIReq.scene_id">
+      <summary>The scene ID. If omitted, the currently active scene is used.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CreateUIReq.parent_node_id">
+      <summary>The parent node ID. If omitted, the node is attached to the scene root.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CreateUIReq.type">
+      <summary>The UI control type code:
+            0 UIImage, 1 UICheckbox, 2/10 UISlider, 3 UITextBox, 4 UIScrollView,
+            5 UIDropdown, 6 UILabel, 7 UIPanel, 8 VerticalScrollBar, 9 HorizontalScrollBar, 11 UIButton</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.CreateUIRes">
+      <summary>Represents the response returned when a UI node is created.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CreateUIRes.new_node_id">
+      <summary>The ID of the newly created node, returned when creation succeeds.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetSubTreeReq">
+      <summary>Represents a request to retrieve the hierarchy of a node subtree.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetSubTreeReq.scene_id">
+      <summary>The scene ID. If omitted, the currently active scene is used.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetSubTreeReq.root_node">
+      <summary>The ID of the root node to start from. If omitted, the entire scene tree is returned.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetSubTreeReq.max_depth">
+      <summary>The maximum recursion depth. If omitted or set to -1, the maximum depth is used.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetSubTreeRes">
+      <summary>Represents the response containing the hierarchy of a node subtree.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetSubTreeRes.scene_id">
+      <summary>The ID of the scene the subtree belongs to.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetSubTreeRes.node">
+      <summary>The DTO of the subtree root node.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetNodeDetailReq">
+      <summary>Represents a request to retrieve detailed information about a node.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodeDetailReq.node_path">
+      <summary>The path of the target node. Specify either node_id or node_path.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodeDetailReq.scene_id">
+      <summary>The scene ID. If omitted, the currently active scene is used.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetNodeDetailRes">
+      <summary>Represents the response containing detailed information about a node.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodeDetailRes.detail">
+      <summary>The DTO containing the node details.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.HierarchyMoveType">
+      <summary>Specifies the relative placement mode used when moving a node.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.HierarchyMoveType.Before">
+      <summary>Moves the node before the target node, inserting it as a preceding sibling.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.HierarchyMoveType.After">
+      <summary>Moves the node after the target node, inserting it as a following sibling.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.HierarchyMoveType.Inside">
+      <summary>Moves the node inside the target node, appending it as the last child.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.HierarchyNodeDto">
+      <summary>Represents a node in a tree hierarchy, used for console, AI, and partial hierarchy views.</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.HierarchyNodeDto.node_id">
+      <summary>The node ID.</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.HierarchyNodeDto.path">
+      <summary>The hierarchy path of the node within the scene.</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.HierarchyNodeDto.is_ui_node">
+      <summary>Indicates whether the node is a UI node.</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.HierarchyNodeDto.children">
+      <summary>Gets or sets the list of child nodes. Not serialized when null.</summary>
+    </member>
+    <member name="M:LazyCat.Reqs.HierarchyNodeDto.#ctor">
+      <summary>Initializes a new instance of the HierarchyNodeDto class.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.MoveNodeSnapshot">
+      <summary>Represents a snapshot of a node move operation, used to restore the exact state during undo or redo.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.scene_id">
+      <summary>The ID of the scene that the nodes belong to.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.move_type">
+      <summary>The relative move mode.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.tar_node_id">
+      <summary>The ID of the target reference node.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.moved_node_ids">
+      <summary>The IDs of the moved nodes.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.old_parents">
+      <summary>The original parent node ID of each node before the move.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.old_next_siblings">
+      <summary>The original next sibling node ID of each node before the move, used to restore the exact sort position.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.old_local_scales">
+      <summary>The original local scale of each node before the move.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.NodeDetailDto">
+      <summary>Represents a data transfer object (DTO) that contains node details.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeDetailDto.node_id">
+      <summary>The node ID.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeDetailDto.name">
+      <summary>The node name.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeDetailDto.path">
+      <summary>The hierarchical path of the node.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeDetailDto.components">
+      <summary>The data of the components attached to the node.</summary>
+    </member>
+    <member name="M:LazyCat.Reqs.NodeDetailDto.#ctor(LazyCat.Core.Node,System.String)">
+      <summary>Initializes a new instance of the NodeDetailDto class from the specified node and path.</summary>
+      <param name="node">The source node.</param>
+      <param name="path">The node path.</param>
+    </member>
+    <member name="T:LazyCat.Reqs.ComData">
+      <summary>Represents a data transfer object (DTO) that contains component data.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ComData.com_name">
+      <summary>The component type name.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ComData.com_id">
+      <summary>The component ID.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ComData.pros">
+      <summary>The property data of the component.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ProData">
+      <summary>Represents a data transfer object (DTO) that contains property data.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ProData.path">
+      <summary>The path or name of the property.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ProData.type">
+      <summary>The type name of the property value.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ProData.value">
+      <summary>The current value of the property.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetOpenedSceneReq">
+      <summary>Represents a request to get the list of currently open scenes.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetOpenedSceneRes">
+      <summary>Represents a response that contains the list of currently open scenes.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetOpenedSceneRes.scenes">
+      <summary>The basic information of the open scenes.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetOpenedSceneRes.active_scene_id">
+      <summary>The ID of the currently active main scene.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SceneBasicInfo">
+      <summary>Represents basic information about a scene.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneBasicInfo.scene_id">
+      <summary>The scene ID.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneBasicInfo.name">
+      <summary>The scene name.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneBasicInfo.AnyChanged">
+      <summary>Indicates whether the scene has unsaved changes.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceDetailReq">
+      <summary>Represents a request to get detailed information about a resource.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetResourceDetailReq.res_id">
+      <summary>The ID of the target resource.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceDetailRes">
+      <summary>Represents a response that contains detailed information about a resource.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetResourceDetailRes.detail">
+      <summary>The data transfer object (DTO) that contains the resource details.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceListReq">
+      <summary>Represents a request to get a list of resources.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetResourceListReq.res_type">
+      <summary>The resource type to filter by.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetResourceListReq.search">
+      <summary>The search keyword.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceListRes">
+      <summary>The response for retrieving the resource list.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetResourceListRes.list">
+      <summary>The list of resource items that match the search criteria.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceDirReq">
+      <summary>The request for retrieving the list of resource directories.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ResourceItemDto">
+      <summary>A data transfer object (DTO) that represents a resource list item.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceItemDto.res_id">
+      <summary>The asset ID.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceItemDto.name">
+      <summary>The resource name.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceItemDto.path">
+      <summary>The relative path of the resource.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceItemDto.res_type">
+      <summary>The resource type.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ResourceDetailDto">
+      <summary>A data transfer object (DTO) that represents detailed resource information.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceDetailDto.res_id">
+      <summary>The asset ID.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceDetailDto.name">
+      <summary>The resource name.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceDetailDto.res_type">
+      <summary>The resource type.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceDetailDto.pros">
+      <summary>The list of resource properties.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ImportTexture2DArrayReq">
+      <summary>The request for importing a Texture2DArray texture array resource.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DArrayReq.urls">
+      <summary>The source image file paths. Separate multiple paths with a comma (`,`).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DArrayReq.save">
+      <summary>The destination path (resource URL).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DArrayReq.size">
+      <summary>The texture size.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DArrayReq.sync">
+      <summary>Specifies whether to import in synchronous blocking mode. Use this when issuing multiple commands in sequence to ensure that an import required by a subsequent command completes first.</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.ImportTexture2DArrayReq.WorkonPlayMode">
+      <summary>Not available in Play Mode.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ImportTexture2DReq">
+      <summary>The request for importing a 2D texture (type = 0).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DReq.path">
+      <summary>The source image file path.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DReq.save">
+      <summary>The destination path (resource URL). Optional when path is already inside the project resource directory (a .res file is generated at the same path by default); required when path refers to an external location.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DReq.sync">
+      <summary>Specifies whether to import in synchronous blocking mode.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ImportAudioReq">
+      <summary>The request for importing an audio resource (type = 1).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportAudioReq.path">
+      <summary>The source audio file path.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportAudioReq.save">
+      <summary>The destination path (resource URL). Optional when path is already inside the project resource directory (a .res file is generated at the same path by default); required when path refers to an external location.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportAudioReq.sync">
+      <summary>Specifies whether to import in synchronous blocking mode.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ImportSkyboxReq">
+      <summary>The request for importing a skybox resource (type = 2).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportSkyboxReq.urls">
+      <summary>The source image file paths. Separate multiple paths with a comma (,).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportSkyboxReq.save">
+      <summary>The destination path (resource URL).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportSkyboxReq.ibl">
+      <summary>Specifies whether to generate an image-based lighting (IBL) resource.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportSkyboxReq.sync">
+      <summary>Specifies whether to import in synchronous blocking mode.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ImportMeshReq">
+      <summary>The request for importing a mesh model (type = 3). The model is saved as a prefab, materials are imported as engine PBR materials, and only a single mesh per node is supported.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportMeshReq.path">
+      <summary>The source model file path (for example, D:/model.glb).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportMeshReq.save_dir">
+      <summary>The destination directory as a resource URL (for example, res://Resources/NewPrefab001).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportMeshReq.mesh_optimize_target_error">
+      <summary>The target error for mesh optimization. When set to 0 or omitted, no additional decimation is performed; the exact behavior depends on the importer's conventions.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportMeshReq.sync">
+      <summary>Specifies whether to import in synchronous blocking mode.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ImportFontReq">
+      <summary>The request for importing a font resource (type = 4).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportFontReq.path">
+      <summary>The source font file path.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportFontReq.save">
+      <summary>The save path (resource URL).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportFontReq.sync">
+      <summary>Specifies whether to import in synchronous blocking mode.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SimplifyMeshReq">
+      <summary>Represents a mesh simplification (triangle reduction) request (type = 6).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SimplifyMeshReq.rid">
+      <summary>The asset ID of the target mesh resource.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SimplifyMeshReq.mesh_optimize_target_error">
+      <summary>The target error for mesh simplification.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SimplifyMeshReq.sync">
+      <summary>Specifies whether to execute in synchronous blocking mode.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.LookAtReq">
+      <summary>Represents a request to focus the editor viewport (LookAt) on a specified node.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LookAtReq.scene_id">
+      <summary>The scene ID. Falls back to the currently active scene when omitted.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LookAtReq.node_id">
+      <summary>The ID of the target node.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.LookAtRes">
+      <summary>Represents the response to an editor viewport focus (LookAt) request.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LookAtRes.pos">
+      <summary>The new camera position.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LookAtRes.scene_id">
+      <summary>The ID of the scene that owns the node.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.MoveNodeReq">
+      <summary>Represents a request to move a node within the hierarchy. Supports undo and redo.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeReq.scene_id">
+      <summary>The scene ID. Falls back to the currently active scene when omitted.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeReq.node_ids">
+      <summary>The array of node IDs to move.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeReq.tar_node_id">
+      <summary>The ID of the reference node to move relative to.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeReq.type">
+      <summary>The relative move mode: Before = 1, After = 2, Inside = 3.</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.MoveNodeReq.LazyCat#Core#IUndoType#Info">
+      <summary>The description of the undo record.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.NodeCURD">
+      <summary>Represents a node create/update/delete (CRUD) request.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeCURD.mode">
+      <summary>The operation mode: 0 = create, 2 = remove.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeCURD.scene_id">
+      <summary>The scene ID. Falls back to the currently active scene when omitted.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeCURD.node_id">
+      <summary>The ID of the target node. Required when mode is 2.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeCURD.parent_node_id">
+      <summary>The ID of the parent node. Required when mode is 0.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeCURD.is_ui_node">
+      <summary>Specifies whether the node is a UI node. Required when mode is 0.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.PackageReq">
+      <summary>Represents a resource package export or import request.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PackageReq.mode">
+      <summary>The operation mode: 0 = export, 1 = import.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PackageReq.files">
+      <summary>The list of files involved. Applies to both mode 0 and mode 1.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PackageReq.config">
+      <summary>The import configuration. Applies only to mode 1.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PackageReq.package_path">
+      <summary>The path of the source package to import. Applies only to mode 1.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PackageReq.export_path">
+      <summary>The full destination path for the export. Applies only to mode 0.</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.PackageReq.WorkonPlayMode">
+      <summary>Not available in Play Mode.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RaycastReq">
+      <summary>Represents a viewport raycast request.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RaycastReq.scene_id">
+      <summary>The scene ID. Falls back to the currently active scene when omitted.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RaycastReq.uv">
+      <summary>The normalized viewport coordinates (UV).</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RaycastRes">
+      <summary>The response for a viewport raycast.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RaycastRes.node_ids">
+      <summary>The IDs of the nodes hit by the ray.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RemoveComponentReq">
+      <summary>A request to remove a component from a node.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RemoveComponentReq.scene_id">
+      <summary>The scene ID. Falls back to the currently active scene when omitted.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RemoveComponentReq.node_id">
+      <summary>The node ID.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RemoveComponentReq.component_id">
+      <summary>The ID of the component to remove.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SaveAsPrefabReq">
+      <summary>A request to save a node as a prefab.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SaveAsPrefabReq.save_path">
+      <summary>The path to save the prefab to, for example "Prefabs/UI/Dialog.prefab".</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SaveAsPrefabReq.scene_id">
+      <summary>The scene ID. Falls back to the currently active scene when omitted.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SaveAsPrefabReq.node_id">
+      <summary>The ID of the target node. Specify either node_id or node_path.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SaveAsPrefabReq.node_path">
+      <summary>The path of the target node. Specify either node_id or node_path.</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.SaveAsPrefabReq.WorkonPlayMode">
+      <summary>Not available in Play Mode.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.InstancePrefabReq">
+      <summary>A request to unpack (disconnect) a prefab instance.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.InstancePrefabReq.scene_id">
+      <summary>The scene ID. Falls back to the currently active scene when omitted.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.InstancePrefabReq.node_id">
+      <summary>The ID of the target prefab instance node.</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.InstancePrefabReq.WorkonPlayMode">
+      <summary>Not available in Play Mode.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RevertPrefabInstanceReq">
+      <summary>A request to revert changes made to a prefab instance.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RevertPrefabInstanceReq.scene_id">
+      <summary>The scene ID. Falls back to the currently active scene when omitted.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RevertPrefabInstanceReq.node_id">
+      <summary>The ID of the target prefab instance node.</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.RevertPrefabInstanceReq.WorkonPlayMode">
+      <summary>Not available in Play Mode.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.OpenPrefabReq.prefab_rid">
+      <summary>The resource ID of the prefab. A prefab is itself a scene, so prefab_rid equals scene_id.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SceneReq">
+      <summary>A request to perform a scene state operation (save, close, activate, or open). A prefab is also a scene.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneReq.mode">
+      <summary>The operation mode: 1 = save scene, 2 = close, 3 = activate, 4 = open.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneReq.scene_id">
+      <summary>Used by modes 1, 2, 3, and 4: the scene ID. When 0, falls back to the currently active scene.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneReq.active">
+      <summary>Mode 4 only: whether to activate the loaded scene as the current main scene immediately.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneReq.save_all">
+      <summary>Mode 1 only: whether to save all open scenes.</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.SceneReq.WorkonPlayMode">
+      <summary>Not available in Play Mode.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SelectNodeReq">
+      <summary>A request to select a node.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SelectNodeReq.main">
+      <summary>The ID of the node to select.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SelectNodeReq.scene_id">
+      <summary>The scene ID. Falls back to the currently active scene when omitted.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SetNodePropertyReq">
+      <summary>A request to modify a property value on a node or component.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetNodePropertyReq.scene_id">
+      <summary>The scene ID. Falls back to the currently active scene when omitted.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetNodePropertyReq.prop_path">
+      <summary>The path of the target property. When node_id is valid, the node part may be arbitrary, for example AnyName&lt;Node&gt;Name.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetNodePropertyReq.val_type">
+      <summary>The data type of the value.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetNodePropertyReq.val">
+      <summary>The new property value, serialized as a string.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SetResPropertyReq">
+      <summary>A request to modify a property value of a resource asset.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetResPropertyReq.res_path">
+      <summary>The path of the target resource.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetResPropertyReq.pro_name">
+      <summary>The property name.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetResPropertyReq.container_name">
+      <summary>The name of the owning container or child object. Optional.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetResPropertyReq.val_type">
+      <summary>The data type of the value.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetResPropertyReq.val">
+      <summary>The new property value, serialized as a string.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SpawnAssetReq">
+      <summary>Represents a request to instantiate (spawn) asset nodes in a scene.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.scene_id">
+      <summary>The ID of the target scene. If omitted, falls back to the currently active scene.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.asset_path">
+      <summary>The paths of the assets to spawn, for example "res://Resources/Prefabs/Monster.res".</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.parent_id">
+      <summary>The ID of the parent node to attach the spawned nodes to.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.pos">
+      <summary>The initial local position of the spawned nodes.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.use_mouse_pos">
+      <summary>Indicates whether to use the current mouse world position as the spawn position.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.move_to">
+      <summary>The ID of the reference node in the scene tree to align the spawned nodes against.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.move_type">
+      <summary>The insertion mode relative to <see cref="F:LazyCat.Reqs.SpawnAssetReq.move_to" />. See <see cref="T:LazyCat.Reqs.HierarchyMoveType" />.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SpawnAssetRes">
+      <summary>Represents a response to a request to spawn asset nodes in a scene.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetRes.scene_id">
+      <summary>The ID of the scene that contains the spawned nodes.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetRes.new_res_node_id">
+      <summary>The ID of the newly spawned node.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.TagReq">
+      <summary>Represents a request to manage resource tags and groups.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.TagReq.rid">
+      <summary>The RID of the target resource asset.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.TagReq.mode">
+      <summary>The operation mode: 0 = add a tag or group; 1 = remove a tag; 2 = remove a group.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.TagReq.tag">
+      <summary>The tag name. Required when mode is 0 or 1.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.TagReq.group">
+      <summary>The group name. Optional.</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.TagReq.WorkonPlayMode">
+      <summary>Not available in Play Mode.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.UndoReq">
+      <summary>Represents a request to undo the last operation.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RedoReq">
+      <summary>Represents a request to redo the last undone operation.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GlobalShaderParaDto">
+      <summary>Represents a data transfer object (DTO) that describes a global shader parameter.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GlobalShaderParaDto.name">
+      <summary>The parameter name.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GlobalShaderParaDto.glsl_type">
+      <summary>The GLSL type name of the parameter, such as float, vec3, or sampler2D.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GlobalShaderParaDto.buffer_type">
+      <summary>The buffer type: 0 = Uniform, 1 = UBO, 2 = SSBO. See <see cref="T:LazyCat.Graphic.BufferType" />.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GlobalShaderParaDto.value">
+      <summary>The current value of the parameter, or the resource LCID for texture types.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GlobalShaderParaDto.value_type">
+      <summary>The data type of the value. Same as glsl_type, except LCID when value is a texture.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetGlobalShaderParasReq">
+      <summary>Represents a request to retrieve the list of visible global shader parameters.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetGlobalShaderParasRes">
+      <summary>Represents a response that contains the list of visible global shader parameters.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetGlobalShaderParasRes.paras">
+      <summary>The list of global shader parameters.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.UpdateGlobalShaderParaReq">
+      <summary>Represents a request to create, update, remove, or save a global shader parameter.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.UpdateGlobalShaderParaReq.mode">
+      <summary>The operation mode: 0 = update the value; 1 = create; 2 = remove; 3 = save.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.UpdateGlobalShaderParaReq.name">
+      <summary>The name of the global shader parameter. Required for modes 0, 1, and 2.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.UpdateGlobalShaderParaReq.glsl_type">
+      <summary>The shader parameter type, such as float, vec3, or sampler2D. Required for mode 1; the type of an existing parameter cannot be changed in mode 0.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.UpdateGlobalShaderParaReq.buffer_type">
+      <summary>The buffer type: 0 = Uniform, 1 = UBO, 2 = SSBO. Required for mode 1. See <see cref="T:LazyCat.Graphic.BufferType" />.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.UpdateGlobalShaderParaReq.value">
+      <summary>The parameter value as a JSON string, or the resource LCID for textures. Required for mode 0; optional for mode 1, where omitting it uses the default initial value.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.UpdateGlobalShaderParaReq.value_type">
+      <summary>The data type of the value for modes 0 and 1. Same as glsl_type, except LCID when value is a texture.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetLogReq">
+      <summary>Represents a request to retrieve the log list.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetLogReq.level">
+      <summary>The log level filter. Use -1 for all levels; -1 is recommended as the default to avoid falling back to 0 when the value is omitted.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetLogReq.max_count">
+      <summary>The maximum number of entries to return in a single request. The server should also enforce an upper bound (for example, no more than 500).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetLogReq.reverse">
+      <summary>Indicates whether entries are returned in reverse order. The default is true, which returns the most recent logs first.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetLogRes">
+      <summary>Represents the response to a request for the log list.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetLogRes.logs">
+      <summary>The list of log entries returned.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetLogRes.total_count">
+      <summary>The total number of log entries currently in the buffer. Corresponds to ILogger.LogCount.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.LogItemDto">
+      <summary>A lightweight log entry DTO that omits UI-only fields such as Header and Remote.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LogItemDto.caller_file">
+      <summary>The call site. The full path may be kept only for Error and Warning entries, or trimmed as needed.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ClearLogReq">
+      <summary>Represents a request to clear the console log. Corresponds to ILogger.Clear.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.TypeItemDto">
+      <summary>A DTO that describes a type entry.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.TypeItemDto.name">
+      <summary>The type name.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.TypeItemDto.kind">
+      <summary>The category code:
+            Component: 0 = script (Script), 1 = other components;
+            Shader: 0 = RenderShaderScript, 1 = UIShaderScript, 2 = FullScreenShaderScript, 3 = ComputeShaderScript (-1 if the type does not belong to any of these categories).</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetComponentTypesReq">
+      <summary>Represents a request for the list of attachable component types.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetComponentTypesReq.kind">
+      <summary>The category filter: -1 = all, 0 = scripts (Script) only, 1 = other components only.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetComponentTypesRes">
+      <summary>Represents the response that returns the list of attachable component types.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetComponentTypesRes.types">
+      <summary>The list of component types.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetShaderTypesReq">
+      <summary>Represents a request for the list of shader script types.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetShaderTypesReq.kind">
+      <summary>The category filter: -1 = all, 0 = RenderShaderScript, 1 = UIShaderScript, 2 = FullScreenShaderScript, 3 = ComputeShaderScript.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetShaderTypesRes">
+      <summary>Represents the response that returns the list of shader script types.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetShaderTypesRes.types">
+      <summary>The list of shader types.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceTypesReq">
+      <summary>Represents a request for the list of resource types that can be created.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceTypesRes">
+      <summary>Represents the response that returns the list of resource types that can be created.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetResourceTypesRes.types">
+      <summary>The list of resource type names.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.FolderReq">
+      <summary>Represents a request to operate on a resource folder (create, move, rename, copy, or delete).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.FolderReq.mode">
+      <summary>The operation mode: 0 = create, 1 = move, 2 = rename, 3 = copy, 4 = del.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.FolderReq.path">
+      <summary>The target folder path. Must be located within CONS.ResDir, for example "res://Resources/Textures/UI".</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.FolderReq.new_name">
+      <summary>Required for mode 2: the new folder name (name only, without a path).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.FolderReq.new_path">
+      <summary>Required for modes 1 and 3: the destination folder path, for example "res://Resources/Textures/UI_New".</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ResourceReq">
+      <summary>Represents a request to operate on a single resource file (move, rename, copy, or delete).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceReq.mode">
+      <summary>The operation mode: 0 = create, 1 = move, 2 = rename, 3 = copy, 4 = del.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceReq.path">
+      <summary>The target resource path. Must be located within CONS.ResDir, for example "res://Resources/Textures/wood.res".</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceReq.type">
+      <summary>Required for mode 0: the resource type name.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceReq.new_name">
+      <summary>Required for mode 2: the new file name, including the extension (name only, without a directory).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceReq.new_path">
+      <summary>Required for modes 1 and 3: the destination path (a res URL), for example "res://Resources/Textures/wood_copy.res".</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SetEditorCameraReq">
+      <summary>Represents a request to set the position and orientation of the editor viewport camera.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetEditorCameraReq.scene_id">
+      <summary>The scene ID. If omitted, the currently active scene is used.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetEditorCameraReq.pos">
+      <summary>The position, or the relative offset.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetEditorCameraReq.rot">
+      <summary>The rotation as Euler angles, or the relative rotation delta.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetEditorCameraReq.mode">
+      <summary>The mode: 0 = relative delta (rela), 1 = absolute assignment (abs).</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ToolCmdReq">
+      <summary>Represents a general-purpose tool query and execution request. Supports both built-in and plug-in-provided ToolModel instances.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdReq.mode">
+      <summary>The operation mode: 0 = get list (retrieves the available tools), 1 = get schema (retrieves the parameters and executable actions), 2 = execute (sets the parameters and runs an action).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdReq.type">
+      <summary>Required for modes 1 and 2: the ToolModel type name (for example, "TerrCreateTool").</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdReq.scene_id">
+      <summary>Optional for mode 2: the ID of the target scene. Falls back to the currently active scene when omitted.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdReq.model_json">
+      <summary>Optional for mode 2: a JSON object of tool parameter key-value pairs (for example, {"Name":"Terrain1","Size":{"X":300,"Y":300},"CreateCollider":true}). Pass the resource LCID for fields marked with [ResourceEP].</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdReq.action">
+      <summary>Optional for mode 2: the name of the [FunCallEP] action to invoke (for example, "Create").</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ToolCmdRes">
+      <summary>Response for a general tool query.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdRes.types">
+      <summary>Returned in mode 0: the list of available ToolModel type names.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdRes.model">
+      <summary>Returned in mode 1: the tool's property list, including current default values.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdRes.actions">
+      <summary>Returned in mode 1: the list of executable tool actions ([FunCallEP]).</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ResourceRes">
+      <summary>Response for a single resource file operation.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceRes.rid">
+      <summary>The resource ID returned when mode 0 (create) succeeds.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RunGameInstanceReq">
+      <summary>Request to start a game instance (enter Play Mode).</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.RunGameInstanceReq.WorkonPlayMode">
+      <summary>Not available in Play Mode.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.StopGameInstanceReq">
+      <summary>Request to stop the running game instance (exit Play Mode).</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.BuildProjectReq">
+      <summary>Request to rebuild the user script project and hot-reload the DLL.</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.BuildProjectReq.WorkonPlayMode">
+      <summary>Not available in Play Mode.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.DocReq">
+      <summary>Request to query type documentation (reads XML comments and enum value descriptions).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.DocReq.t">
+      <summary>The target type name. Classes, structs, components, and enums are supported.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.DocRes">
+      <summary>Response for a type documentation query.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.DocRes.doc">
+      <summary>The formatted type documentation text.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SettingReq">
+      <summary>Request to query or modify editor and engine settings, including viewport display and debug mode configuration.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SettingReq.mode">
+      <summary>The operation mode: 0 get list (retrieve setting type names), 1 get detail (retrieve setting details), 2 update (update settings).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SettingReq.type">
+      <summary>Required for modes 1 and 2: the setting type name.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SettingReq.value_json">
+      <summary>Required for mode 2: a JSON string containing the updated settings.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SettingRes">
+      <summary>Response for an editor and engine settings query.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SettingRes.types">
+      <summary>Returned in mode 0: the list of available setting type names. Not serialized when null.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SettingRes.detail">
+      <summary>Returned in mode 1: the current configuration details of the specified setting type. Not serialized when null.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.PackageGameReq">
+      <summary>Request to package the project as a standalone game.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PackageGameReq.folder">
+      <summary>The target folder path for the package output.</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.PackageGameReq.WorkonPlayMode">
+      <summary>Not available in Play Mode.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetEditorStateReq">
+      <summary>Request to get the current editor state (play state, active scene, and selected nodes).</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetEditorStateRes">
+      <summary>Response for a current editor state query.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetEditorStateRes.is_playing">
+      <summary>Indicates whether the editor is currently in Play Mode.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetEditorStateRes.active_scene_id">
+      <summary>The ID of the currently active main scene.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetEditorStateRes.selected_node_ids">
+      <summary>The list of node IDs currently selected in the editor.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetCSListReq">
+      <summary>Request to get the list of .cs code files in the project.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetCSListReq.keyword">
+      <summary>The keyword to filter by. No filtering is applied when empty.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetCSContentReq">
+      <summary>Request to get code content.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetCSContentReq.url">
+      <summary>The file URL.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetSubTreeReq.get_editor_node">
+      <summary>Whether to include editor-only nodes.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodeDetailReq.node_id">
+      <summary>The node ID. Specify either node_id or node_path.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RoatFromAxisAngleReq">
+      <summary>Rotates a node around a world-space axis.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RoatFromAxisAngleReq.scene_id">
+      <summary>The scene ID. Falls back to the currently active scene when omitted.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RoatFromAxisAngleReq.axis">
+      <summary>The rotation axis.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RoatFromAxisAngleReq.angle">
+      <summary>The rotation angle, in degrees by default (for example, 90 specifies 90°).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LookAtReq.dis">
+      <summary>The viewing distance. Calculated automatically when omitted.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LookAtReq.view">
+      <summary>The viewing angle. The current view is preserved when omitted.
+            0 = front, 1 = left, 2 = right, 3 = back, 4 = top, 5 = bottom.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.OpenPrefabReq">
+      <summary>Opens a prefab scene. Equivalent to SceneReq with mode = 4.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ScreenshootReq">
+      <summary>A request to capture and save a viewport screenshot.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ScreenshootReq.pixel">
+      <summary>The pixel count, in megapixels. Optional; defaults to 1 (float).</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SelectNodeReq.nodes">
+      <summary>The nodes to select. Used for multiple selection.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetNodePropertyReq.node_id">
+      <summary>The ID of the target node. Can be omitted when prop_path is a full path.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetNodePropertyReq">
+      <summary>A request to retrieve the value of a node or component property.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodePropertyReq.scene_id">
+      <summary>The scene ID. Falls back to the currently active scene when omitted.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodePropertyReq.node_id">
+      <summary>The ID of the target node. Can be omitted when prop_path is a full path.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodePropertyReq.prop_path">
+      <summary>The path of the target property. When node_id is valid, the node portion may be arbitrary, for example AnyName&lt;Node&gt;Name.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodePropertyRes.type">
+      <summary>The name of the property's data type.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodePropertyRes.value">
+      <summary>The current value of the property.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.roat">
+      <summary>The initial local rotation applied after spawning. Optional.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.scale">
+      <summary>The initial local scale applied after spawning. Optional.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.PlayAnimationFrameReq">
+      <summary>Request to preview playback of a specified animation frame.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PlayAnimationFrameReq.anime">
+      <summary>The animation resource ID.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PlayAnimationFrameReq.scene_id">
+      <summary>The scene ID.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PlayAnimationFrameReq.node_id">
+      <summary>The target node ID.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PlayAnimationFrameReq.frame">
+      <summary>The frame number to preview.</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.PlayAnimationFrameReq.WorkonPlayMode">
+      <summary>Not available in Play Mode.</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.PlayAnimationFrameRes">
+      <summary>Response for previewing playback of a specified animation frame.</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PlayAnimationFrameRes.work_tarcks">
+      <summary>The list of currently active animation track paths.</summary>
+    </member>
+  </members>
+</doc>

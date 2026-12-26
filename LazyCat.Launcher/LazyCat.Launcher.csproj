@@ -1,0 +1,45 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <Platforms>AnyCPU;x64;x86</Platforms>
+    <Configurations>Debug;Release;DevRun;Editor</Configurations>
+  </PropertyGroup>
+
+	<PropertyGroup>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<ApplicationIcon>Icon.ico</ApplicationIcon>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <None Remove="RedPanda.zip" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Content Include="RedPanda.zip">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Update="Icon.ico">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	</ItemGroup>
+
+	<!-- 多语言 XML 文档（Launcher.xml）：构建时复制到输出目录的各语言子目录。
+		 XmlDocReader 会按 CurrentUICulture 查找 <语言目录>\LazyCat.Launcher.xml（见 XmlDocReader.ResolveLocalizedXmlPath）。
+		 用构建 target 而不是项目项（None/Content），这样这些文件不会显示在解决方案资源管理器里。 -->
+	<Target Name="CopyLocalizedXmlDocs" AfterTargets="Build">
+		<ItemGroup>
+			<_LocalizedXmlDocs Include="..\docs\**\LazyCat.Launcher.xml" />
+		</ItemGroup>
+		<Copy SourceFiles="@(_LocalizedXmlDocs)" DestinationFiles="@(_LocalizedXmlDocs->'$(OutDir)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+	</Target>
+	
+	
+</Project>

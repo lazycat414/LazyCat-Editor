@@ -1,0 +1,28 @@
+﻿<UserControl x:Class="LazyCat.Editor.Controls.YamlControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:LazyCat.Editor.Controls"
+             mc:Ignorable="d" 
+             x:Name="Root">
+    <Grid HorizontalAlignment="Left" Width="340">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Style="{StaticResource PropertyItemHeaderStyle}" />
+            <TextBlock Margin="0,3,0,3" Text="Yaml:" Foreground="Gray"/>
+        </StackPanel>
+        <TextBlock Grid.Row="1" x:Name="TooLongTB" Text="too long for show"></TextBlock>
+        <local:SyncSafeTextBox 
+            Grid.Row="1" 
+            Text="{Binding Yaml, Mode=OneWay, RelativeSource={RelativeSource AncestorType=UserControl}}" 
+            x:Name="YamlTB" 
+            AcceptsReturn="True"
+            />
+        <Button Grid.Row="1" x:Name="BTN" Height="20" Width="20" HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="Button_Click" Margin="0,0,5,5"></Button>
+    </Grid>
+</UserControl>

@@ -1,0 +1,65 @@
+﻿<Window x:Class="LazyCat.Editor.Controls.SettingDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LazyCat.Editor.Controls"
+        xmlns:ext="clr-namespace:LazyCat.Editor.Exts"
+        Title="{ext:L Editor_SettingDialog_Title}" 
+        WindowStartupLocation="CenterOwner"
+        mc:Ignorable="d"
+        Background="{StaticResource EditorBackground}"
+        Height="450" Width="700">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <!-- 左侧 TreeView 宽度 -->
+            <ColumnDefinition Width="250" MinWidth="150"/>
+            <!-- 分割线 -->
+            <ColumnDefinition Width="Auto" />
+            <!-- 右侧内容区域 -->
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- 1. 左侧选项列表 -->
+        <TreeView Grid.Column="0" 
+                  Margin="5" 
+                  BorderThickness="0" 
+                  Background="Transparent"
+                  x:Name="tv"
+                  SelectedItemChanged="tv_SelectedItemChanged"
+                  ItemsSource="{Binding Children,RelativeSource={RelativeSource AncestorType=local:SettingDialog}}">
+            <TreeView.ItemTemplate>
+                <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                    <TextBlock Text="{Binding ShowName}" Padding="0,3">
+                    </TextBlock>
+                </HierarchicalDataTemplate>
+            </TreeView.ItemTemplate>
+        </TreeView>
+
+        <!-- 2. 中间分割线 (可选，提升用户体验) -->
+        <GridSplitter Grid.Column="1" 
+                      Width="4" 
+                      HorizontalAlignment="Center" 
+                      VerticalAlignment="Stretch" 
+                      Background="Transparent"/>
+
+        <!-- 3. 右侧详情区域 -->
+        <Border Grid.Column="2" 
+                BorderBrush="#DDD" 
+                BorderThickness="1,0,0,0">
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="ic">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <GroupBox Header="{Binding Header}" Margin="5" Style="{StaticResource EditorGroupBoxStyle}">
+                                <local:NAdaptiveControl DataContext="{Binding}" />
+                            </GroupBox>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+    </Grid>
+</Window>

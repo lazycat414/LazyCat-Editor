@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>LazyCat.Base</name>
+  </assembly>
+  <members>
+    <member name="T:LazyCat.Base.TextureWrap">
+      <summary>紋理座標（UV/UVW）超出 [0, 1] 標準定址範圍時的平鋪與環繞模式（Texture Wrap Mode）。</summary>
+      <remarks>對應底層 OpenGL 的 <c>GL_TEXTURE_WRAP_S</c>、<c>GL_TEXTURE_WRAP_T</c> 與 <c>GL_TEXTURE_WRAP_R</c> 常數值。
+            控制取樣的紋理座標小於 0.0 或大於 1.0 時，圖形硬體的像素取樣行為。</remarks>
+    </member>
+    <member name="F:LazyCat.Base.TextureWrap.Repeat">
+      <summary>重複平鋪模式（Repeat / Tile，對應 <c>GL_REPEAT</c>）。
+            紋理依原樣連續重複平鋪（忽略座標的整數部分，僅取小數部分進行取樣）。
+            常用於地面、牆面地磚、布料等需要無縫重複平鋪的材質紋理。</summary>
+    </member>
+    <member name="F:LazyCat.Base.TextureWrap.ClampToEdge">
+      <summary>邊緣夾限模式（Clamp to Edge，對應 <c>GL_CLAMP_TO_EDGE</c>）。
+            將超出 [0, 1] 範圍的紋理座標強制夾限至 0.0 或 1.0，超出部分會持續延伸並拉伸邊緣的單一像素顏色。
+            常用於天空盒接縫消除、UI 圖片（避免四邊環繞產生黑邊或異色縫隙），以及深度／陰影貼圖取樣。</summary>
+    </member>
+    <member name="F:LazyCat.Base.TextureWrap.MirroredRepeat">
+      <summary>鏡像重複平鋪模式（Mirrored Repeat，對應 <c>GL_MIRRORED_REPEAT</c>）。
+            紋理超出邊界後以鏡像翻轉的方式重複平鋪。
+            奇數整數區間反向對應，偶數區間正向對應，常用於消除非無縫平鋪紋理邊界處的生硬接縫。</summary>
+    </member>
+    <member name="T:LazyCat.Base.TextureFilter">
+      <summary>紋理取樣的篩選模式（Texture Filtering Mode）。</summary>
+      <remarks>對應底層 OpenGL 的 <c>GL_TEXTURE_MIN_FILTER</c>（縮小篩選）與 <c>GL_TEXTURE_MAG_FILTER</c>（放大篩選）常數值。
+            控制紋理像素（Texel）與螢幕像素（Pixel）尺寸不相符，或於不同 Mipmap 層級之間切換時所使用的插值平滑演算法。</remarks>
+    </member>
+    <member name="F:LazyCat.Base.TextureFilter.Nearest">
+      <summary>鄰近取樣／點篩選（Nearest Neighbor / Point Filtering，對應 <c>GL_NEAREST</c>）。
+            取距離取樣點最近的單一紋素顏色，不進行平滑插值。
+            具有高對比與銳利邊緣，常用於像素風格遊戲、UI 像素圖，或需避免插值污染的整數／ID 緩衝貼圖。</summary>
+    </member>
+    <member name="F:LazyCat.Base.TextureFilter.Linear">
+      <summary>雙線性篩選（Bilinear Filtering，對應 <c>GL_LINEAR</c>）。
+            在目前的單一 Mipmap 層級影像上，對最接近取樣點的 4 個相鄰紋素進行加權平均雙線性插值。
+            放大顯示時畫面平滑而不產生馬賽克，但不包含 Mipmap 層級之間的混合（放大篩選的最高標準）。</summary>
+    </member>
+    <member name="F:LazyCat.Base.TextureFilter.LinearMipmapNearest">
+      <summary>雙線性取樣搭配鄰近 Mipmap 層級切換（Linear within Mipmap, Nearest across Mipmaps，對應 <c>GL_LINEAR_MIPMAP_NEAREST</c>）。
+            優先選取與目前視距最相符的單一 Mipmap 層級，並在該層級內執行雙線性插值。
+            效能優於三線性篩選，但相機移動跨越兩個 Mipmap 層級分界時，可能察覺輕微的畫質跳變。</summary>
+    </member>
+    <member name="F:LazyCat.Base.TextureFilter.LinearMipmapLinear">
+      <summary>三線性篩選（Trilinear Filtering，對應 <c>GL_LINEAR_MIPMAP_LINEAR</c>）。
+            先於相鄰的兩個 Mipmap 層級內各自進行雙線性插值取樣，再依視距於這兩個層級之間進行第三次線性插值混合。
+            可徹底消除遠景 Mipmap 層級切換時的跳躍感與鋸齒條紋，是 3D 複雜場景與寫實材質品質最高的標準篩選模式。</summary>
+    </member>
+    <member name="F:LazyCat.Base.EPAttribute.show_if_value">
+      <summary>僅適用於 bool、byte、char、double、float、int、long、sbyte、short、uint、ulong、ushort、string、System.Enum 與 System.Type。</summary>
+    </member>
+    <member name="F:LazyCat.Base.EPAttribute.default_value_getter">
+      <summary>指定同一類別中靜態方法或靜態屬性的名稱。</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.R8">
+      <summary>GL_R8</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.R16">
+      <summary>GL_R16</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.R16f">
+      <summary>GL_R16F</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.RG8">
+      <summary>GL_RG8</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.Rgba8">
+      <summary>GL_RGBA8</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.Rgb10A2">
+      <summary>GL_RGB10_A2</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.R32f">
+      <summary>GL_R32F</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.Rgba16f">
+      <summary>GL_RGBA16F</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.Rgba32f">
+      <summary>GL_RGBA32F</summary>
+    </member>
+  </members>
+</doc>

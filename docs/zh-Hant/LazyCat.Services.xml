@@ -1,0 +1,364 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>LazyCat.Services</name>
+  </assembly>
+  <members>
+    <member name="T:LazyCat.Services.AnimationRecordService">
+      <summary>動畫編輯錄製與影格播放核心服務
+            統一管理關鍵影格錄製生命週期、影格狀態操作、軌道屬性變更，以及動畫預覽復原</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.Open(LazyCat.Core.LCID)">
+      <summary>開啟動畫資產以準備編輯（Mode 0）</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.BeginRecord(LazyCat.Core.LCID,LazyCat.Core.LCID)">
+      <summary>開始錄製指定節點的動畫（Mode 1）</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.StopRecord">
+      <summary>停止錄製並還原初始影格狀態（Mode 2）</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.SetFrame(System.Int32)">
+      <summary>設定目前時間軸指標影格（Mode 3）</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.GetRecordingViewData(System.Int64)">
+      <summary>取得目前錄製檢視資料（支援依用戶端版本號比對進行增量拉取）（Mode 4）</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.GetRecordableNodes(LazyCat.Core.LCID,LazyCat.Core.LCID)">
+      <summary>取得場景內可錄製的骨骼/動畫根節點，並自動推導目前選取節點所屬的最佳 Player</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.PlayAnimationFrame(LazyCat.Core.LCID,LazyCat.Core.LCID,LazyCat.Core.LCID,System.Int32,System.String[]@)">
+      <summary>在編輯器中預覽播放指定動畫的特定影格，並傳回目前生效的有效軌道清單</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.FindAnimationPlayerUpward(LazyCat.Core.Node)">
+      <summary>沿父系鏈自底向上尋找具有 AnimationPlayer 元件的節點</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.GetValidWorkingTracks(LazyCat.Core.Node,LazyCat.Core.Animation)">
+      <summary>擷取目前動畫中所有於目前骨骼階層內仍有效存在的軌道路徑</summary>
+    </member>
+    <member name="T:LazyCat.Services.EditorViewportService">
+      <summary>編輯器視口相機與空間幾何互動服務
+            統一管理相機對焦定位（LookAt / Focus）、視口包圍盒估算與相機重新導向</summary>
+    </member>
+    <member name="M:LazyCat.Services.EditorViewportService.Raycast(LazyCat.Core.LCID,System.Numerics.Vector2)">
+      <summary>在視口中依正規化座標（UV [0..1]）執行射線拾取
+            拾取策略：優先偵測 UI 控制項（篩選 UI 根節點），回退偵測 3D 實體模型</summary>
+      <param name="sceneId">場景 ID（0 會自動回退為目前作用中場景）</param>
+      <param name="uv">視口正規化座標，左上角 (0,0) ~ 右下角 (1,1)</param>
+      <returns>命中的節點 ID 清單（無命中則傳回空陣列）</returns>
+    </member>
+    <member name="M:LazyCat.Services.EditorViewportService.SelectNodeAtSUV(LazyCat.Core.LCID,System.Numerics.Vector2)">
+      <summary>選取指定節點（自動同步 UI 焦點狀態並廣播 EditorSelectNodeEvent）</summary>
+      <param name="sceneId">場景 ID（0 會自動回退為目前作用中場景）</param>
+      <param name="nodeId">節點 ID（傳入 0 表示清除選取）</param>
+      <param name="nodePath">節點路徑（選用；當 nodeId 為 0 時支援依路徑定址）</param>
+      <returns>目前實際選取的節點物件（清除選取或找不到時傳回 null）</returns>
+    </member>
+    <member name="M:LazyCat.Services.EditorViewportService.SelectNode(LazyCat.Core.LCID,System.Nullable{LazyCat.Core.LCID},System.String,LazyCat.Core.LCID[])">
+      <summary>選取指定節點（自動同步 UI 焦點狀態並廣播 EditorSelectNodeEvent）</summary>
+      <param name="sceneId">場景 ID（0 會自動回退為目前作用中場景）</param>
+      <param name="nodeId">節點 ID（傳入 0 表示清除選取）</param>
+      <param name="nodePath">節點路徑（選用；當 nodeId 為 0 時支援依路徑定址）</param>
+      <returns>目前實際選取的節點物件（清除選取或找不到時傳回 null）</returns>
+    </member>
+    <member name="M:LazyCat.Services.EditorViewportService.UpdateInputState(LazyCat.Core.LCID,LazyCat.Core.Dto.EditorMoveData)">
+      <summary>同步視口滑鼠位置、按鍵狀態及修飾鍵（Shift/Alt/Ctrl），並向引擎廣播 EditorDataEvent</summary>
+      <param name="sceneId">場景 ID（0 會自動回退為作用中場景）</param>
+      <param name="mouseData">目前影格的視口滑鼠與按鍵快照</param>
+    </member>
+    <member name="M:LazyCat.Services.GlobalShaderParameterService.GetAllVisibleParameters">
+      <summary>取得所有可見的全域 Shader 參數清單（包含大型物件尺寸的防禦性截斷與 TypelessObject 複製保護）</summary>
+    </member>
+    <member name="M:LazyCat.Services.GlobalShaderParameterService.UpdateParameter(LazyCat.Core.EPData)">
+      <summary>更新已存在的全域參數（同步 MDB 資料庫記錄與執行階段顯示記憶體）</summary>
+    </member>
+    <member name="M:LazyCat.Services.GlobalShaderParameterService.CreateParameter(LazyCat.Core.EPData,LazyCat.Graphic.BufferType)">
+      <summary>建立全域參數（持久化至 MDB 並註冊至執行階段管理員）</summary>
+    </member>
+    <member name="M:LazyCat.Services.GlobalShaderParameterService.RemoveParameter(System.String)">
+      <summary>刪除指定的全域參數（同步移除資料庫記錄與執行階段參數池）</summary>
+    </member>
+    <member name="M:LazyCat.Services.GlobalShaderParameterService.UpdateParameter2(LazyCat.Reqs.UpdateGlobalShaderParaReq)">
+      <summary>更新已存在的全域參數（開放介面輸入參數版本）</summary>
+    </member>
+    <member name="M:LazyCat.Services.GlobalShaderParameterService.CreateParameter2(LazyCat.Reqs.UpdateGlobalShaderParaReq)">
+      <summary>建立全域參數（開放介面輸入參數版本）</summary>
+    </member>
+    <member name="T:LazyCat.Services.HierarchyService">
+      <summary>場景階層管理業務服務層
+            統一處理階層樹擷取、扁平化 DFS 檢索、節點安全移動與重新排序、復原與重做，以及節點複製</summary>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.GetFlatHierarchy(LazyCat.Core.SceneBase)">
+      <summary>取得場景的扁平化 DFS 階層清單（專供前端 Hierarchy 面板與 RPC 使用）</summary>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.MoveNodes(LazyCat.Core.LCID,LazyCat.Core.LCID[],LazyCat.Core.LCID,LazyCat.Reqs.HierarchyMoveType)">
+      <summary>將節點移動至目標節點的指定相對位置（內建成環攔截、UI 合規性攔截與多選去重）</summary>
+      <returns>傳回用於復原（Undo）的快照資訊</returns>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.UndoMove(LazyCat.Reqs.MoveNodeSnapshot)">
+      <summary>復原移動（依反向順序放回，還原原父節點、同層順序與原始 LocalScale）</summary>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.RedoMove(LazyCat.Reqs.MoveNodeSnapshot)">
+      <summary>重做移動</summary>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.ApplyMove(LazyCat.Reqs.HierarchyMoveType,LazyCat.Core.Node,System.Collections.Generic.List{LazyCat.Core.Node})">
+      <summary>底層實體移動與訊息派送</summary>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.CopyNode(LazyCat.Core.LCID,LazyCat.Core.LCID,LazyCat.Core.LCID,System.Nullable{LazyCat.Core.LCID})">
+      <summary>複製節點（支援同場景或跨場景複製）</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.ResolveTarget(LazyCat.Core.Node,LazyCat.Core.LCID)">
+      <summary>取得節點上的設值／讀值目標（支援 Node、UIElement 與一般 Component）</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.ReadPropertyValue(System.Object,System.String,System.String)">
+      <summary>讀取單一屬性值（支援容器內部屬性或一般屬性）</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.GetNodeDetail(LazyCat.Core.LCID,System.String,System.Nullable{LazyCat.Core.LCID})">
+      <summary>擷取節點完整詳細資料（包含 Node、UIElement 及所有元件的扁平化屬性）
+            供 GetNodeDetailCMD 與前端屬性面板共用</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.ExtractFlattenedProperties(LazyCat.Core.Node,LazyCat.Core.IComponent)">
+      <summary>透過反射擷取指定元件的屬性並統一扁平化（展開 GroupEPData 與 DictEPData）</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.SetPropertyValue(LazyCat.Core.Node,System.String,System.String,LazyCat.Core.EPData,System.Boolean)">
+      <summary>方式 A：透過 EPData 結構化寫入屬性（供網路通訊協定、Undo/Redo 使用）</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.ConvertToTypelessObject(System.String,System.String)">
+      <summary>將字串／JSON 轉換為引擎底層的 TypelessObject</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.NotifyNodeKeyPropertyChanged(LazyCat.Core.Node,System.Object,System.String)">
+      <summary>針對 Node 核心內建屬性觸發事件廣播</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.GetNodeComponentDtos(LazyCat.Core.Node)">
+      <summary>取得節點上掛載的所有元件 DTO 清單（包含 Node(type=2)、UI(type=1) 與一般元件(type=0)）
+            專供前端 Inspector 檢視面板轉譯使用</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.GetComponentDto(LazyCat.Core.Node,LazyCat.Core.LCID)">
+      <summary>取得節點上單一指定元件（或 Node／UIElement）的 ComponentDataDto</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.ResolveScene(LazyCat.Core.LCID,System.Boolean)">
+      <summary>解析場景：0 預設為目前作用中的場景；支援尚未載入時自動載入</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.FindNode(LazyCat.Core.SceneBase,System.Nullable{LazyCat.Core.LCID},System.String,System.Boolean)">
+      <summary>統一支援依 NodeID 或 NodePath 兩種模式定址</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.CreateNode(LazyCat.Core.LCID,System.String,System.Nullable{LazyCat.Core.LCID},System.String,System.Boolean,System.Boolean)">
+      <summary>建立節點（支援 UI 節點、根節點／子節點，以及 ID 與 Path 雙重定位）</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.DeleteNode(LazyCat.Core.LCID,LazyCat.Core.LCID)">
+      <summary>刪除節點（包含預製體根節點保護驗證）</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.RenameNode(LazyCat.Core.LCID,LazyCat.Core.LCID,System.String)">
+      <summary>重新命名節點並同步發出通知事件</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.AddComponent(LazyCat.Core.LCID,System.String,LazyCat.Core.CopyComInfo,System.Nullable{LazyCat.Core.LCID},System.String,System.Boolean)">
+      <summary>為節點新增元件（支援依型別字串解析）</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.RemoveComponent(LazyCat.Core.LCID,LazyCat.Core.LCID,LazyCat.Core.LCID)">
+      <summary>移除節點的指定元件（支援一般元件與 LostComponent）</summary>
+    </member>
+    <member name="T:LazyCat.Services.PackageService">
+      <summary>資產打包與解包核心服務
+            統一處理 .package 資源包的匯出打包與匯入解壓縮</summary>
+    </member>
+    <member name="M:LazyCat.Services.PackageService.Export(System.String[],System.String)">
+      <summary>匯出指定的資產清單並儲存為 .package 檔案</summary>
+    </member>
+    <member name="M:LazyCat.Services.PackageService.Import(System.String,LazyCat.Core.ImportConfig,System.String[])">
+      <summary>從 .package 檔案解包匯入資產</summary>
+    </member>
+    <member name="T:LazyCat.Services.PrefabService">
+      <summary>預製體業務核心服務
+            統一管理將節點儲存為預製體資產、解除預製體關聯（執行個體化），以及預製體執行個體的覆寫重設（Revert）</summary>
+    </member>
+    <member name="M:LazyCat.Services.PrefabService.SaveAsPrefab(LazyCat.Core.LCID,System.String,System.Nullable{LazyCat.Core.LCID},System.String)">
+      <summary>將場景中的指定節點儲存為新的 Prefab 資產檔案</summary>
+      <param name="sceneId">目標場景 ID</param>
+      <param name="path">目標資產儲存路徑（例如 "Prefabs/Player.prefab"）</param>
+      <param name="nodeId">節點 ID（優先）</param>
+      <param name="nodePath">節點路徑（後援）</param>
+      <returns>儲存的預製體資產物件</returns>
+    </member>
+    <member name="M:LazyCat.Services.PrefabService.RevertPrefabInstance(LazyCat.Core.LCID,System.Nullable{LazyCat.Core.LCID},System.String)">
+      <summary>重設預製體執行個體的所有覆寫資料（Revert），還原至預製體來源資產的初始狀態</summary>
+    </member>
+    <member name="M:LazyCat.Services.PrefabService.UnpackPrefabInstance(LazyCat.Core.LCID,System.Nullable{LazyCat.Core.LCID},System.String)">
+      <summary>解除預製體關聯（Unpack／執行個體化為一般場景節點）</summary>
+    </member>
+    <member name="M:LazyCat.Services.PrefabService.NotifyPrefabHierarchyChanged(LazyCat.Core.Node)">
+      <summary>串聯廣播指定節點及其所有子孫節點的階層變更事件</summary>
+    </member>
+    <member name="M:LazyCat.Services.REM.ExtractFlattenedProps(System.Object,System.Byte)">
+      <summary>扁平化擷取資源的屬性結構（展開 DictEPData 與 GroupEPData）</summary>
+      <param name="mode">0 全部、1 不含函式、2 僅函式</param>
+    </member>
+    <member name="M:LazyCat.Services.REM.GetHierarchyNodeDto(LazyCat.Core.Node)">
+      <summary>依節點執行個體初始化階層 DTO</summary>
+      <param name="node">來源節點物件</param>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.GetRecordableNodesReq.scene_id">
+      <summary>場景 ID（0 會自動後援為目前作用中的場景）</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.GetRecordableNodesReq.selected_node">
+      <summary>目前選取的參考節點 ID（用於推導所屬的最佳錄製根節點）</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.UpdateGlobalParaReq.mode">
+      <summary>0 更新、1 建立、2 移除、3 儲存</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.GetHierarchyTreeFlatReq.scene_id">
+      <summary>場景 ID</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.GetResDataReq.mode">
+      <summary>0 取得完整資料、1 取得更新資料</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.GetResDataRes.mode">
+      <summary>0 取得完整資料、1 取得更新資料</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.SelectNodeAtSUVReq.uv">
+      <summary>正規化 UV [0..1]</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.ShareViewReq.SharedHandle">
+      <summary>1</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.ShareViewReq.mode">
+      <summary>0 取得資訊、1 繫結</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.ToolReq.mode">
+      <summary>0 設值、1 關閉</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceCreationService.CreateResource(System.String,LazyCat.Core.ResPath)">
+      <summary>建立資源（自動依型別分流為場景／指令碼／Shader／基礎資產）</summary>
+      <param name="typeName">型別名稱（透過 TypeMaper 對應）</param>
+      <param name="path">目標資源相對路徑</param>
+      <returns>資產資源 RID（程式碼類檔案沒有資產 RID，傳回 0）</returns>
+    </member>
+    <member name="T:LazyCat.Services.ResourceService">
+      <summary>資源核心業務服務層
+            統一管理資源查詢與清單篩選、屬性擷取與預覽注入、屬性修改與持久化、標籤與群組維護</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.LoadResource(LazyCat.Core.LCID,System.Boolean)">
+      <summary>載入指定 RID 的資源執行個體</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.QueryResources(System.String,System.String)">
+      <summary>綜合檢索資源庫（支援資源型別、關鍵字搜尋、目錄階層篩選）
+            已修正原 GetResourceListCMD 中定義了參數卻未實際篩選的遺留缺陷</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.GetResourceDetail(LazyCat.Core.LCID)">
+      <summary>取得資源的完整扁平化屬性詳細資料（供主控台／AI／屬性檢視器讀取）</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.GetInspectorPropertiesWithPreview(LazyCat.Core.Resource)">
+      <summary>取得資源的 Inspector 屬性清單，並自動注入對應材質、網格、貼圖、音訊或場景的預覽卡片資訊</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.ReadPropertyValue(LazyCat.Core.Resource,System.String,System.String)">
+      <summary>讀取資源的單一屬性</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.UpdatePropertyValue(LazyCat.Core.LCID,System.String,LazyCat.Core.EPData,System.Boolean)">
+      <summary>更新資源屬性，並可選擇非同步寫入磁碟</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.UpdateResourceTag(LazyCat.Core.LCID,System.Byte,System.String,System.String)">
+      <summary>維護資源的 Tag 與群組（0 新增、1 刪除標籤、2 刪除群組）</summary>
+    </member>
+    <member name="M:LazyCat.Services.ScenePlacementService.SpawnAsset(LazyCat.Core.LCID,System.String,System.Nullable{LazyCat.Core.LCID},System.Boolean,System.Nullable{System.Numerics.Vector3},System.Nullable{System.Numerics.Vector3},System.Nullable{System.Numerics.Vector3},System.String)">
+      <summary>將指定路徑的資產執行個體化並放置到場景中</summary>
+      <param name="sceneId">場景 ID（優先使用）</param>
+      <param name="assetPath">資源相對路徑（例如 "Prefabs/Player.prefab"、"Texs/Icon.png"）</param>
+      <param name="parentNodeId">父節點 ID，0 表示場景根節點</param>
+      <param name="useMousePos">是否使用目前編輯器視區的滑鼠射線交點對齊</param>
+      <param name="pos">手動指定的局部位置（useMousePos 為 false 時生效）</param>
+      <param name="roat">手動指定的局部旋轉</param>
+      <param name="scale">手動指定的局部縮放</param>
+      <param name="scenePath">場景資源路徑（sceneId 為 0 時後援使用）</param>
+      <returns>產生的節點物件</returns>
+    </member>
+    <member name="M:LazyCat.Services.ScenePlacementService.CreateOrGetSpriteMaterial(LazyCat.Core.Texture2D)">
+      <summary>自動為貼圖產生 SpriteShader 材質並儲存為資源</summary>
+    </member>
+    <member name="T:LazyCat.Services.SceneService">
+      <summary>場景核心業務服務層
+            統一管理場景的尋找、載入、啟用、關閉、儲存及縮圖產生
+            供 Req 與 ConsoleCMD 共同重複使用</summary>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.GetScene(LazyCat.Core.LCID,System.Boolean)">
+      <summary>取得場景物件</summary>
+      <param name="sceneId">場景 ID，為 0 時傳回目前作用中的場景</param>
+      <param name="fallbackToActive">若找不到指定 ID，是否後援為目前作用中的場景</param>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.GetActiveScene">
+      <summary>取得目前作用中的場景</summary>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.LoadAndOpenScene(LazyCat.Core.LCID,System.Boolean)">
+      <summary>依資源 RID 載入場景，可選擇自動啟用</summary>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.ActivateScene(LazyCat.Core.LCID)">
+      <summary>啟用指定的場景</summary>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.CloseScene(LazyCat.Core.LCID)">
+      <summary>關閉指定的場景並廣播事件</summary>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.SaveScene(LazyCat.Core.LCID,System.Boolean,System.Boolean)">
+      <summary>儲存指定的場景</summary>
+      <param name="sceneId">場景 ID，傳入 0 預設儲存目前作用中的場景</param>
+      <param name="force">是否強制儲存（忽略 AnyChaned 已變更旗標）</param>
+      <param name="generateThumbnail">是否同步擷取並更新資源縮圖</param>
+      <returns>是否實際執行了儲存</returns>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.SaveScene(LazyCat.Core.SceneBase,System.Boolean,System.Boolean)">
+      <summary>儲存指定的場景執行個體</summary>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.SaveAllScenes(System.Boolean,System.Boolean)">
+      <summary>儲存所有已載入且已變更的場景</summary>
+      <returns>實際儲存的場景數目</returns>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.GenerateAndSaveThumbnail(LazyCat.Core.SceneBase)">
+      <summary>擷取視區中心的正方形影像，降採樣為 64x64 BMP 作為場景資源縮圖</summary>
+    </member>
+    <member name="T:LazyCat.Services.UIWidgetType">
+      <summary>支援建立的標準 UI 控制項型別</summary>
+    </member>
+    <member name="T:LazyCat.Services.UICreationService">
+      <summary>UI 控制項建立與組裝業務服務
+            統一管理 UI 控制項的工廠產生、UI 父層／Root 自動定址、已變更旗標維護</summary>
+    </member>
+    <member name="M:LazyCat.Services.UICreationService.CreateWidget(LazyCat.Core.LCID,LazyCat.Services.UIWidgetType,System.Nullable{LazyCat.Core.LCID},System.String,System.String)">
+      <summary>建立 UI 控制項（支援強型別列舉、自動掛載至 UI Root、重新命名與已變更旗標維護）</summary>
+    </member>
+    <member name="M:LazyCat.Services.UICreationService.CreateWidget(LazyCat.Core.LCID,System.String,System.Nullable{LazyCat.Core.LCID},System.String,System.String)">
+      <summary>多載：透過字串名稱建立控制項（供主控台 / AI 驅動）。
+            例如 "Button"、"UIImage"、"Label"、"ScrollView"。</summary>
+    </member>
+    <member name="M:LazyCat.Services.UICreationService.CreateWidget(LazyCat.Core.LCID,System.Int32,System.Nullable{LazyCat.Core.LCID},System.String,System.String)">
+      <summary>多載：以整數魔數表示型別，用以相容舊通訊協定。</summary>
+    </member>
+    <member name="M:LazyCat.Services.UICreationService.ResolveUIParentNode(LazyCat.Core.SceneBase,System.Nullable{LazyCat.Core.LCID},System.String)">
+      <summary>解析 UI 父節點（支援明確指定，或自動尋找場景內的 UI 根節點）。</summary>
+    </member>
+    <member name="M:LazyCat.Services.UndoRedoService.Undo">
+      <summary>觸發全域復原。</summary>
+    </member>
+    <member name="M:LazyCat.Services.UndoRedoService.Redo">
+      <summary>觸發全域重做。</summary>
+    </member>
+    <member name="M:LazyCat.Services.EditorViewportService.FocusOnNode(LazyCat.Core.LCID,System.Nullable{LazyCat.Core.LCID},System.String,System.Nullable{System.Single},System.Nullable{System.Byte})">
+      <summary>將編輯器主相機對準指定的 3D 節點，並依其包圍盒大小自動調整觀察距離。</summary>
+      <param name="sceneId">目標場景 ID。</param>
+      <param name="nodeId">目標節點 ID（優先使用）。</param>
+      <param name="nodePath">目標節點路徑（備援）。</param>
+      <param name="dis">觀察距離。</param>
+      <param name="view">觀察視角：0 前方、1 左方、2 右方、3 後方、4 上方、5 下方。</param>
+      <returns>計算所得的相機目標世界座標。</returns>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.GetHierarchyTree(LazyCat.Core.LCID,System.String,System.Nullable{LazyCat.Core.LCID},System.Int32,System.Boolean)">
+      <summary>取得樹狀階層結構（遞迴樹狀，支援指定根節點與最大遞迴深度）。</summary>
+      <param name="sceneId">場景 ID；0 表示目前作用中的場景。</param>
+      <param name="rootPath">指定的根節點路徑。</param>
+      <param name="rootNodeId">指定的根節點 ID（優先於 rootPath）。</param>
+      <param name="maxDepth">最大走訪深度；-1 表示不限制。</param>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.BuildSubTree(LazyCat.Core.SceneBase,LazyCat.Core.NodeSysID,LazyCat.Reqs.HierarchyNodeDto,System.Int32,System.Int32,System.Boolean)">
+      <summary>遞迴建置子樹。</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.SetPropertyByPath(LazyCat.Core.LCID,LazyCat.Core.LCID,System.String,System.String,System.String,System.Boolean)">
+      <summary>方式 B：透過完整屬性路徑與字串寫入（主控台命令、AI 使用）
+            範例 propPath: "UI/MainMenu/属性装备卡/Weapon&lt;UIText&gt;Text"</summary>
+    </member>
+  </members>
+</doc>

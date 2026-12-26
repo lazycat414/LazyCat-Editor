@@ -1,0 +1,69 @@
+﻿<UserControl x:Class="LazyCat.Editor.Controls.InterpolationSelector"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:LazyCat.Editor.Controls"
+             mc:Ignorable="d" 
+             Width="40" Height="30"
+             x:Name="Root">
+    <UserControl.Resources>
+        <!-- 插值曲线的几何图形定义 -->
+        <Geometry x:Key="Icon.Step">M 0,18 H 10 V 2 H 20</Geometry>
+        <Geometry x:Key="Icon.Linear">M 0,18 L 20,2</Geometry>
+        <Geometry x:Key="Icon.SineIn">M 0,18 C 10,18 18,15 20,2</Geometry>
+        <Geometry x:Key="Icon.SineOut">M 0,18 C 2,5 10,2 20,2</Geometry>
+        <Geometry x:Key="Icon.SineInOut">M 0,18 C 8,18 12,2 20,2</Geometry>
+
+        <!-- 转换器逻辑：根据 Enum 返回对应的 Geometry -->
+        <!-- 如果不想写 C# Converter，可以直接在 DataTemplate 用 DataTrigger -->
+    </UserControl.Resources>
+
+    <Grid>
+        <ComboBox 
+                  ItemsSource="{Binding Values ,ElementName=Root}"
+                  SelectedValue="{Binding SelectedInterpolation, ElementName=Root}"
+                  HorizontalContentAlignment="Stretch">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Margin="2">
+                        <!-- 图标容器 -->
+                        <Border Width="20" Height="20" Background="#33000000" CornerRadius="2" Margin="0,0,0,0">
+                            <Viewbox Margin="2">
+                                <Path x:Name="IconPath" 
+                                      Stroke="{Binding RelativeSource={RelativeSource AncestorType=ContentPresenter}, Path=(TextElement.Foreground)}" 
+                                      StrokeThickness="2" 
+                                      StrokeLineJoin="Round" 
+                                      StrokeStartLineCap="Round" 
+                                      StrokeEndLineCap="Round"
+                                      Data="{StaticResource Icon.Linear}"/>
+                            </Viewbox>
+                        </Border>
+
+                        <!-- 文本 -->
+                        <!--<TextBlock Text="{Binding}" VerticalAlignment="Center" FontWeight="Medium"/>-->
+                    </StackPanel>
+
+                    <!-- 根据 Enum 值切换 Path Data -->
+                    <DataTemplate.Triggers>
+                        <DataTrigger Binding="{Binding}" Value="Step">
+                            <Setter TargetName="IconPath" Property="Data" Value="{StaticResource Icon.Step}"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding}" Value="Linear">
+                            <Setter TargetName="IconPath" Property="Data" Value="{StaticResource Icon.Linear}"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding}" Value="SineIn">
+                            <Setter TargetName="IconPath" Property="Data" Value="{StaticResource Icon.SineIn}"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding}" Value="SineOut">
+                            <Setter TargetName="IconPath" Property="Data" Value="{StaticResource Icon.SineOut}"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding}" Value="SineInOut">
+                            <Setter TargetName="IconPath" Property="Data" Value="{StaticResource Icon.SineInOut}"/>
+                        </DataTrigger>
+                    </DataTemplate.Triggers>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+    </Grid>
+</UserControl>

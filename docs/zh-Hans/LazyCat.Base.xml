@@ -1,0 +1,130 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LazyCat.Base</name>
+    </assembly>
+    <members>
+        <member name="T:LazyCat.Base.TextureWrap">
+            <summary>
+            纹理坐标（UV/UVW）超出 [0, 1] 标准寻址范围时的平铺与包裹模式（Texture Wrap Mode）。
+            </summary>
+            <remarks>
+            映射底层 OpenGL 的 <c>GL_TEXTURE_WRAP_S</c>、<c>GL_TEXTURE_WRAP_T</c> 及 <c>GL_TEXTURE_WRAP_R</c> 常量值。
+            控制当采样的纹理坐标小于 0.0 或大于 1.0 时图形硬件的像素取样行为。
+            </remarks>
+        </member>
+        <member name="F:LazyCat.Base.TextureWrap.Repeat">
+            <summary>
+            重复平铺模式（Repeat / Tile，对应 <c>GL_REPEAT</c>）。
+            纹理按原样重复连续平铺铺开（忽略坐标整数部分，仅保留小数部分取样）。
+            常用于地面、墙壁地砖、织物等需要无缝重复平铺的材质纹理。
+            </summary>
+        </member>
+        <member name="F:LazyCat.Base.TextureWrap.ClampToEdge">
+            <summary>
+            截取/边缘拉伸模式（Clamp to Edge，对应 <c>GL_CLAMP_TO_EDGE</c>）。
+            将超出 [0, 1] 范围的纹理坐标强行截断钳制到 0.0 或 1.0，超出部分持续延伸并拉伸边缘的一像素颜色。
+            常用于天空盒接缝消除、UI 图片（防止四边环绕产生黑边或异色缝隙）及深度/阴影贴图采样。
+            </summary>
+        </member>
+        <member name="F:LazyCat.Base.TextureWrap.MirroredRepeat">
+            <summary>
+            镜像重复平铺模式（Mirrored Repeat，对应 <c>GL_MIRRORED_REPEAT</c>）。
+            纹理在超出边界后以镜像翻转（倒影）的方式重复平铺。
+            奇数整数区间反向映射，偶数区间正向映射，常用于消除非无缝平铺纹理边界处的生硬拼接缝。
+            </summary>
+        </member>
+        <member name="T:LazyCat.Base.TextureFilter">
+            <summary>
+            纹理采样的滤波模式（Texture Filtering Mode）。
+            </summary>
+            <remarks>
+            映射底层 OpenGL 的 <c>GL_TEXTURE_MIN_FILTER</c>（缩小过滤）与 <c>GL_TEXTURE_MAG_FILTER</c>（放大过滤）常量值。
+            控制当纹理像素（Texel）与屏幕屏幕像素（Pixel）尺寸不匹配，或者在不同 Mipmap 层级之间进行切换时的插值平滑算法。
+            </remarks>
+        </member>
+        <member name="F:LazyCat.Base.TextureFilter.Nearest">
+            <summary>
+            邻近采样/点过滤（Nearest Neighbor / Point Filtering，对应 <c>GL_NEAREST</c>）。
+            取距离采样点最近的单个纹素颜色，不进行平滑插值。
+            具有高对比度和锐利边缘，常用于像素风游戏、UI 像素图或避免插值污染的整数/ID 缓冲贴图。
+            </summary>
+        </member>
+        <member name="F:LazyCat.Base.TextureFilter.Linear">
+            <summary>
+            双线性过滤（Bilinear Filtering，对应 <c>GL_LINEAR</c>）。
+            在当前 Mipmap 单层图像上，对最接近采样点的 4 个相邻纹素进行加权平均双线性插值。
+            放大显示时画面平滑不产生马赛克，但不包含 Mipmap 之间的层级混合（放大过滤时的最高标准）。
+            </summary>
+        </member>
+        <member name="F:LazyCat.Base.TextureFilter.LinearMipmapNearest">
+            <summary>
+            双线性采样配合邻近 Mipmap 层级切换（Linear within Mipmap, Nearest across Mipmaps，对应 <c>GL_LINEAR_MIPMAP_NEAREST</c>）。
+            优先选取与当前视距最匹配的单个 Mipmap 层级，并在该层级内部执行双线性插值。
+            性能优于三线性过滤，但在相机移动跨越两个 Mipmap 层级分界线时可能会观察到轻微的画质跳变。
+            </summary>
+        </member>
+        <member name="F:LazyCat.Base.TextureFilter.LinearMipmapLinear">
+            <summary>
+            三线性过滤（Trilinear Filtering，对应 <c>GL_LINEAR_MIPMAP_LINEAR</c>）。
+            先在相邻的两个 Mipmap 层级内部各自进行双线性插值采样，然后再根据视距在这两个层级之间进行第三次线性插值混合。
+            彻底消除远景 Mipmap 层级切换时的跳跃感与走样条纹，是 3D 复杂场景与写实材质质量最高的标准滤波模式。
+            </summary>
+        </member>
+        <member name="F:LazyCat.Base.EPAttribute.show_if_value">
+            <summary>
+            only for  bool, byte, char, double, float, int, long, sbyte, short, uint, ulong, ushort,string,System.Enum,System.Type
+            </summary>
+        </member>
+        <member name="F:LazyCat.Base.EPAttribute.default_value_getter">
+            <summary>
+            指定同类下的静态方法或静态属性名称
+            </summary>
+        </member>
+        <member name="F:LazyCat.Base.format.R8">
+            <summary>
+            GL_R8
+            </summary>
+        </member>
+        <member name="F:LazyCat.Base.format.R16">
+            <summary>
+            GL_R16
+            </summary>
+        </member>
+        <member name="F:LazyCat.Base.format.R16f">
+            <summary>
+            GL_R16F
+            </summary>
+        </member>
+        <member name="F:LazyCat.Base.format.RG8">
+            <summary>
+            GL_RG8
+            </summary>
+        </member>
+        <member name="F:LazyCat.Base.format.Rgba8">
+            <summary>
+            GL_RGBA8
+            </summary>
+        </member>
+        <member name="F:LazyCat.Base.format.Rgb10A2">
+            <summary>
+            GL_RGB10_A2
+            </summary>
+        </member>
+        <member name="F:LazyCat.Base.format.R32f">
+            <summary>
+            GL_R32F
+            </summary>
+        </member>
+        <member name="F:LazyCat.Base.format.Rgba16f">
+            <summary>
+            GL_RGBA16F
+            </summary>
+        </member>
+        <member name="F:LazyCat.Base.format.Rgba32f">
+            <summary>
+            GL_RGBA32F
+            </summary>
+        </member>
+    </members>
+</doc>

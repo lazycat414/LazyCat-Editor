@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>LazyCat.Base</name>
+  </assembly>
+  <members>
+    <member name="T:LazyCat.Base.TextureWrap">
+      <summary>Kachel- und Umbruchmodus (Texture Wrap Mode) für Texturkoordinaten (UV/UVW), die den Standardadressbereich [0, 1] überschreiten.</summary>
+      <remarks>Bildet die Konstantenwerte <c>GL_TEXTURE_WRAP_S</c>, <c>GL_TEXTURE_WRAP_T</c> und <c>GL_TEXTURE_WRAP_R</c> der zugrunde liegenden OpenGL-Schnittstelle ab.
+            Steuert das Abtastverhalten der Grafikhardware, wenn Texturkoordinaten kleiner als 0.0 oder größer als 1.0 sind.</remarks>
+    </member>
+    <member name="F:LazyCat.Base.TextureWrap.Repeat">
+      <summary>Wiederholender Kachelmodus (Repeat/Tile, entspricht <c>GL_REPEAT</c>).
+            Die Textur wird unverändert fortlaufend gekachelt (der ganzzahlige Anteil der Koordinate wird ignoriert, abgetastet wird nur der Nachkommaanteil).
+            Wird häufig für Boden-, Wand-, Fliesen- und Stofftexturen verwendet, die sich nahtlos wiederholen müssen.</summary>
+    </member>
+    <member name="F:LazyCat.Base.TextureWrap.ClampToEdge">
+      <summary>Begrenzungs- und Kantenstreckungsmodus (Clamp to Edge, entspricht <c>GL_CLAMP_TO_EDGE</c>).
+            Texturkoordinaten außerhalb des Bereichs [0, 1] werden auf 0.0 bzw. 1.0 begrenzt; darüber hinaus wird die Farbe des Randpixels fortlaufend gestreckt.
+            Wird häufig verwendet, um Nähte bei Skyboxen zu vermeiden, für UI-Bilder (verhindert schwarze Ränder oder farbige Nähte durch Umlauf an den Kanten) sowie für die Abtastung von Tiefen- und Schattenmaps.</summary>
+    </member>
+    <member name="F:LazyCat.Base.TextureWrap.MirroredRepeat">
+      <summary>Gespiegelter Wiederholungsmodus (Mirrored Repeat, entspricht <c>GL_MIRRORED_REPEAT</c>).
+            Außerhalb der Grenzen wird die Textur gespiegelt wiederholt gekachelt.
+            Ungerade ganzzahlige Intervalle werden rückwärts, gerade Intervalle vorwärts abgebildet. Wird häufig verwendet, um harte Übergänge an den Rändern nicht nahtloser Texturen zu vermeiden.</summary>
+    </member>
+    <member name="T:LazyCat.Base.TextureFilter">
+      <summary>Filtermodus für die Texturabtastung (Texture Filtering Mode).</summary>
+      <remarks>Bildet die Konstantenwerte <c>GL_TEXTURE_MIN_FILTER</c> (Verkleinerungsfilter) und <c>GL_TEXTURE_MAG_FILTER</c> (Vergrößerungsfilter) der zugrunde liegenden OpenGL-Schnittstelle ab.
+            Steuert den Interpolationsalgorithmus, wenn die Größe eines Texels nicht der Größe eines Bildschirmpixels entspricht oder zwischen verschiedenen Mipmap-Ebenen gewechselt wird.</remarks>
+    </member>
+    <member name="F:LazyCat.Base.TextureFilter.Nearest">
+      <summary>Abtastung des nächstliegenden Texels/Punktfilterung (Nearest Neighbor/Point Filtering, entspricht <c>GL_NEAREST</c>).
+            Verwendet die Farbe des einzelnen Texels, das dem Abtastpunkt am nächsten liegt; es erfolgt keine Interpolation.
+            Liefert hohe Kontraste und scharfe Kanten. Wird häufig für Pixel-Art-Spiele, UI-Pixelgrafiken oder Ganzzahl-/ID-Puffertexturen verwendet, bei denen Interpolationsartefakte vermieden werden müssen.</summary>
+    </member>
+    <member name="F:LazyCat.Base.TextureFilter.Linear">
+      <summary>Bilineare Filterung (Bilinear Filtering, entspricht <c>GL_LINEAR</c>).
+            Führt innerhalb der aktuellen Mipmap-Ebene eine gewichtete bilineare Interpolation über die vier dem Abtastpunkt nächstliegenden Texel aus.
+            Beim Vergrößern entsteht ein weiches Bild ohne Blockartefakte; ein Mischen zwischen Mipmap-Ebenen ist nicht enthalten (höchster Standard beim Vergrößerungsfilter).</summary>
+    </member>
+    <member name="F:LazyCat.Base.TextureFilter.LinearMipmapNearest">
+      <summary>Bilineare Abtastung mit Auswahl der nächstliegenden Mipmap-Ebene (Linear within Mipmap, Nearest across Mipmaps, entspricht <c>GL_LINEAR_MIPMAP_NEAREST</c>).
+            Wählt die einzelne Mipmap-Ebene, die der aktuellen Betrachtungsentfernung am besten entspricht, und führt innerhalb dieser Ebene eine bilineare Interpolation aus.
+            Leistungsfähiger als trilineare Filterung; beim Kamerabewegen über die Grenze zwischen zwei Mipmap-Ebenen können jedoch leichte Qualitätssprünge sichtbar werden.</summary>
+    </member>
+    <member name="F:LazyCat.Base.TextureFilter.LinearMipmapLinear">
+      <summary>Trilineare Filterung (Trilinear Filtering, entspricht <c>GL_LINEAR_MIPMAP_LINEAR</c>).
+            Führt zunächst in zwei benachbarten Mipmap-Ebenen jeweils eine bilineare Interpolation aus und mischt die Ergebnisse anschließend entsprechend der Betrachtungsentfernung durch eine dritte lineare Interpolation.
+            Beseitigt Sprünge und Aliasing-Streifen beim Wechsel der Mipmap-Ebene in der Ferne vollständig und ist der Standardfiltermodus mit der höchsten Qualität für komplexe 3D-Szenen und realistische Materialien.</summary>
+    </member>
+    <member name="F:LazyCat.Base.EPAttribute.show_if_value">
+      <summary>Nur für bool, byte, char, double, float, int, long, sbyte, short, uint, ulong, ushort, string, System.Enum und System.Type.</summary>
+    </member>
+    <member name="F:LazyCat.Base.EPAttribute.default_value_getter">
+      <summary>Gibt den Namen einer statischen Methode oder einer statischen Eigenschaft in derselben Klasse an.</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.R8">
+      <summary>GL_R8</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.R16">
+      <summary>GL_R16</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.R16f">
+      <summary>GL_R16F</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.RG8">
+      <summary>GL_RG8</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.Rgba8">
+      <summary>GL_RGBA8</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.Rgb10A2">
+      <summary>GL_RGB10_A2</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.R32f">
+      <summary>GL_R32F</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.Rgba16f">
+      <summary>GL_RGBA16F</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.Rgba32f">
+      <summary>GL_RGBA32F</summary>
+    </member>
+  </members>
+</doc>

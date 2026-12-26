@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>LazyCat.Base</name>
+  </assembly>
+  <members>
+    <member name="T:LazyCat.Base.TextureWrap">
+      <summary>Specifies the texture wrapping mode for texture coordinates (UV/UVW) that fall outside the standard [0, 1] addressing range.</summary>
+      <remarks>Maps to the underlying OpenGL <c>GL_TEXTURE_WRAP_S</c>, <c>GL_TEXTURE_WRAP_T</c>, and <c>GL_TEXTURE_WRAP_R</c> constants.
+ Controls how the graphics hardware samples pixels when texture coordinates are less than 0.0 or greater than 1.0.</remarks>
+    </member>
+    <member name="F:LazyCat.Base.TextureWrap.Repeat">
+      <summary>Repeat (tile) wrapping mode, corresponding to <c>GL_REPEAT</c>.
+ The texture repeats seamlessly by discarding the integer part of the coordinate and sampling only the fractional part.
+ Commonly used for ground, wall tiles, fabric, and other materials that require seamless tiling.</summary>
+    </member>
+    <member name="F:LazyCat.Base.TextureWrap.ClampToEdge">
+      <summary>Clamp-to-edge wrapping mode, corresponding to <c>GL_CLAMP_TO_EDGE</c>.
+ Clamps texture coordinates outside the [0, 1] range to 0.0 or 1.0, extending the color of the edge pixel indefinitely.
+ Commonly used to eliminate seams in skyboxes, for UI images (to prevent black borders or artifacts from edge wrapping), and for depth or shadow map sampling.</summary>
+    </member>
+    <member name="F:LazyCat.Base.TextureWrap.MirroredRepeat">
+      <summary>Mirrored repeat wrapping mode, corresponding to <c>GL_MIRRORED_REPEAT</c>.
+ Repeats the texture with a mirror flip at each boundary.
+ Odd integer intervals are mapped in reverse and even intervals are mapped forward. Commonly used to eliminate visible seams at the boundaries of non-seamless textures.</summary>
+    </member>
+    <member name="T:LazyCat.Base.TextureFilter">
+      <summary>Specifies the texture filtering mode used during sampling.</summary>
+      <remarks>Maps to the underlying OpenGL <c>GL_TEXTURE_MIN_FILTER</c> (minification) and <c>GL_TEXTURE_MAG_FILTER</c> (magnification) constants.
+ Controls the interpolation smoothing algorithm used when texel size does not match screen pixel size, or when transitioning between mipmap levels.</remarks>
+    </member>
+    <member name="F:LazyCat.Base.TextureFilter.Nearest">
+      <summary>Nearest-neighbor (point) filtering, corresponding to <c>GL_NEAREST</c>.
+ Samples the color of the single texel closest to the sampling point without smooth interpolation.
+ Produces high contrast and sharp edges. Commonly used for pixel art games, UI pixel graphics, or integer/ID buffer maps where interpolation artifacts must be avoided.</summary>
+    </member>
+    <member name="F:LazyCat.Base.TextureFilter.Linear">
+      <summary>Bilinear filtering, corresponding to <c>GL_LINEAR</c>.
+ Performs weighted bilinear interpolation across the four nearest adjacent texels within the current mipmap level.
+ Produces smooth results without pixelation during magnification, but does not blend between mipmap levels (the highest standard for magnification filtering).</summary>
+    </member>
+    <member name="F:LazyCat.Base.TextureFilter.LinearMipmapNearest">
+      <summary>Linear filtering within a mipmap level, with nearest selection across mipmap levels, corresponding to <c>GL_LINEAR_MIPMAP_NEAREST</c>.
+ Selects the single mipmap level that best matches the current view distance and applies bilinear interpolation within that level.
+ More performant than trilinear filtering, but slight visual popping may occur when camera movement crosses the boundary between two mipmap levels.</summary>
+    </member>
+    <member name="F:LazyCat.Base.TextureFilter.LinearMipmapLinear">
+      <summary>Trilinear filtering, corresponding to <c>GL_LINEAR_MIPMAP_LINEAR</c>.
+ Applies bilinear interpolation within two adjacent mipmap levels, then performs a third linear interpolation to blend between those two levels based on view distance.
+ Completely eliminates popping and aliasing banding during distant mipmap transitions. This is the highest-quality standard filtering mode for complex 3D scenes and realistic materials.</summary>
+    </member>
+    <member name="F:LazyCat.Base.EPAttribute.show_if_value">
+      <summary>Applicable only to bool, byte, char, double, float, int, long, sbyte, short, uint, ulong, ushort, string, System.Enum, and System.Type.</summary>
+    </member>
+    <member name="F:LazyCat.Base.EPAttribute.default_value_getter">
+      <summary>Specifies the name of a static method or static property within the same class.</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.R8">
+      <summary>GL_R8</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.R16">
+      <summary>GL_R16</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.R16f">
+      <summary>GL_R16F</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.RG8">
+      <summary>GL_RG8</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.Rgba8">
+      <summary>GL_RGBA8</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.Rgb10A2">
+      <summary>GL_RGB10_A2</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.R32f">
+      <summary>GL_R32F</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.Rgba16f">
+      <summary>GL_RGBA16F</summary>
+    </member>
+    <member name="F:LazyCat.Base.format.Rgba32f">
+      <summary>GL_RGBA32F</summary>
+    </member>
+  </members>
+</doc>

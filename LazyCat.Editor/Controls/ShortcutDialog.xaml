@@ -1,0 +1,352 @@
+﻿<Window x:Class="LazyCat.Editor.Controls.ShortcutDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LazyCat.Editor.Controls"
+        xmlns:ext="clr-namespace:LazyCat.Editor.Exts"
+        Title="{ext:L Editor_ShortcutDialog_Title}"
+        WindowStartupLocation="CenterOwner"
+        mc:Ignorable="d"
+        Background="{StaticResource EditorBackground}"
+        Foreground="#DCDCDC"
+        Height="520" Width="760">
+    <Window.Resources>
+        <!-- 暗色搜索框样式 -->
+        <Style x:Key="DarkTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="#252528"/>
+            <Setter Property="Foreground" Value="#E0E0E0"/>
+            <Setter Property="BorderBrush" Value="#3A3A3F"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CaretBrush" Value="#E0E0E0"/>
+            <Setter Property="SelectionBrush" Value="#0078D7"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3"
+                                SnapsToDevicePixels="True">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Focusable="False"
+                                          HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Hidden"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#52525A"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#0078D7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 暗色快捷键录制框样式 -->
+        <Style x:Key="HotkeyBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="#1E1E21"/>
+            <Setter Property="Foreground" Value="#E0E0E0"/>
+            <Setter Property="BorderBrush" Value="#3A3A3F"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="6,0"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3"
+                                SnapsToDevicePixels="True">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Focusable="False"
+                                          HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Hidden"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#242428"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#52525A"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding HasConflict}" Value="True">
+                    <Setter Property="Foreground" Value="#FF6B6B"/>
+                    <Setter Property="BorderBrush" Value="#9E4242"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsRecording}" Value="True">
+                    <Setter Property="Background" Value="#182C3F"/>
+                    <Setter Property="BorderBrush" Value="#4FA8FF"/>
+                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- 行内清除/重置按钮样式（修复禁用状态变白的问题） -->
+        <Style x:Key="RowIconButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#303035"/>
+            <Setter Property="Foreground" Value="#D4D4D8"/>
+            <Setter Property="BorderBrush" Value="#424248"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Width" Value="24"/>
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#3E3E45"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#585862"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#252529"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 左侧分类列表项样式（对齐左边设置窗口的蓝底选中风格） -->
+        <Style x:Key="CategoryItemStyle" TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="#D4D4D4"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="0,1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="2"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#2A2D30"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#0078D7"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <!-- 顶部搜索栏 -->
+            <RowDefinition Height="Auto"/>
+            <!-- 主内容区 -->
+            <RowDefinition Height="*"/>
+            <!-- 底部状态与全局按钮 -->
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 顶部：搜索 -->
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{ext:L Editor_ShortcutDialog_Search}"
+                       Foreground="#CCCCCC"
+                       VerticalAlignment="Center"
+                       Margin="2,0,6,0"/>
+            <TextBox Grid.Column="1"
+                     x:Name="SearchBox"
+                     Style="{StaticResource DarkTextBoxStyle}"
+                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+        </Grid>
+
+        <!-- 主体：左侧分类 + 右侧快捷键列表 -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="165" MinWidth="120"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧分类 -->
+            <ListBox Grid.Column="0"
+                     x:Name="CategoryList"
+                     ItemsSource="{Binding Categories}"
+                     SelectedItem="{Binding SelectedCategory}"
+                     ItemContainerStyle="{StaticResource CategoryItemStyle}"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     Padding="0,0,6,0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Name}"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <GridSplitter Grid.Column="1"
+                          Width="4"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Stretch"
+                          Background="Transparent"/>
+
+            <!-- 右侧快捷键条目（与左边设置项一致的圆角深色卡片） -->
+            <Border Grid.Column="2"
+                    BorderBrush="#333337"
+                    BorderThickness="1,0,0,0"
+                    Padding="10,0,0,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding FilteredItems}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#27272A"
+                                        BorderBrush="#36363B"
+                                        BorderThickness="1"
+                                        CornerRadius="4"
+                                        Margin="0,0,4,4"
+                                        Padding="10,5">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <!-- 命令名 + 分类标签 -->
+                                            <ColumnDefinition Width="*"/>
+                                            <!-- 冲突提示标记 -->
+                                            <ColumnDefinition Width="Auto"/>
+                                            <!-- 快捷键录制框 -->
+                                            <ColumnDefinition Width="165"/>
+                                            <!-- 清除按钮 -->
+                                            <ColumnDefinition Width="Auto"/>
+                                            <!-- 单条重置按钮 -->
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <DockPanel Grid.Column="0"
+                                                   VerticalAlignment="Center"
+                                                   Margin="0,0,8,0">
+                                            <Border DockPanel.Dock="Right"
+                                                    Background="#202023"
+                                                    BorderBrush="#333338"
+                                                    BorderThickness="1"
+                                                    CornerRadius="3"
+                                                    Padding="5,1"
+                                                    Margin="8,0,0,0"
+                                                    VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding CategoryName}"
+                                                           FontSize="11"
+                                                           Foreground="#8C8C94"/>
+                                            </Border>
+                                            <TextBlock Text="{Binding DisplayName}"
+                                                       Foreground="#E0E0E0"
+                                                       VerticalAlignment="Center"
+                                                       TextTrimming="CharacterEllipsis"/>
+                                        </DockPanel>
+
+                                        <!-- 冲突警告 -->
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{ext:L Editor_ShortcutDialog_Conflict}"
+                                                   Foreground="#FF6B6B"
+                                                   FontSize="12"
+                                                   VerticalAlignment="Center"
+                                                   Margin="0,0,8,0"
+                                                   ToolTip="{Binding ConflictTooltip}"
+                                                   Visibility="{Binding ConflictVisibility}"/>
+
+                                        <!-- 点击录制快捷键 -->
+                                        <TextBox Grid.Column="2"
+                                                 Style="{StaticResource HotkeyBoxStyle}"
+                                                 Text="{Binding DisplayShortcut, Mode=OneWay}"
+                                                 IsReadOnly="True"
+                                                 Cursor="Hand"
+                                                 InputMethod.IsInputMethodEnabled="False"
+                                                 PreviewMouseLeftButtonDown="HotkeyBox_PreviewMouseLeftButtonDown"
+                                                 PreviewKeyDown="HotkeyBox_PreviewKeyDown"
+                                                 PreviewKeyUp="HotkeyBox_PreviewKeyUp"
+                                                 LostKeyboardFocus="HotkeyBox_LostKeyboardFocus"/>
+
+                                        <!-- 清空 -->
+                                        <Button Grid.Column="3"
+                                                Style="{StaticResource RowIconButtonStyle}"
+                                                Content="✕"
+                                                Margin="6,0,0,0"
+                                                ToolTip="{ext:L Editor_ShortcutDialog_Clear}"
+                                                Click="ClearItem_Click"/>
+
+                                        <!-- 恢复默认 -->
+                                        <Button Grid.Column="4"
+                                                Style="{StaticResource RowIconButtonStyle}"
+                                                Content="↺"
+                                                Margin="8,0,0,0"
+                                                ToolTip="{ext:L Editor_ShortcutDialog_Reset}"
+                                                IsEnabled="{Binding IsModified}"
+                                                Click="ResetItem_Click"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- 底部栏 -->
+        <DockPanel Grid.Row="2" Margin="0,10,0,0">
+            <TextBlock DockPanel.Dock="Left"
+                       Text="{ext:L Editor_ShortcutDialog_Tip}"
+                       Foreground="#8C8C94"
+                       FontSize="12"
+                       VerticalAlignment="Center"/>
+            <StackPanel DockPanel.Dock="Right"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+                <Button Content="{ext:L Editor_ShortcutDialog_ResetAll}"
+                        Padding="12,5"
+                        Margin="0,0,8,0"
+                        Click="ResetAll_Click"/>
+                <Button Content="{ext:L Editor_ShortcutDialog_Close}"
+                        Padding="16,5"
+                        IsCancel="True"
+                        Click="Close_Click"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,378 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LazyCat.Launcher</name>
+    </assembly>
+    <members>
+        <member name="T:LazyCat.Launcher.App">
+            <summary>
+            Interaction logic for App.xaml
+            </summary>
+            <summary>
+            App
+            </summary>
+        </member>
+        <member name="M:LazyCat.Launcher.App.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="M:LazyCat.Launcher.App.Main">
+            <summary>
+            Application Entry Point.
+            </summary>
+        </member>
+        <member name="M:LazyCat.Launcher.EM.WritePluginReadme(System.String)">
+            <summary>
+            将插件使用说明（中英双语，英文在前）写入新建工程的 Plugin 目录。
+            </summary>
+        </member>
+        <member name="M:LazyCat.Launcher.EM.ExtractBundledPlugins(System.String)">
+            <summary>
+            将随 Launcher 分发的内置插件包（RedPanda.zip）自动解压到新建工程的 Plugin 目录。
+            内置插件包不存在时静默跳过（csproj 已配置将其复制到输出目录）。
+            </summary>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.XmlDoc_SearchResultHeader">
+            <name>
+            查询结果:{0}
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Class">
+            <name>
+            类
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Name">
+            <name>
+            名称
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Inherit">
+            <name>
+            继承
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Summary">
+            <name>
+            说明
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.XmlDoc_NoSummary">
+            <name>
+            (暂无说明)
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Remarks">
+            <name>
+            备注
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Field">
+            <name>
+            字段
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Property">
+            <name>
+            属性
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Method">
+            <name>
+            方法
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.XmlDoc_None">
+            <name>
+            无
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Constructor">
+            <name>
+            构造函数
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Param">
+            <name>
+            参数
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.XmlDoc_NoDesc">
+            <name>
+            无说明
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Returns">
+            <name>
+            返回
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.XmlDoc_Override">
+            <name>
+            重写
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.XmlDoc_BaseClass">
+            <name>
+            基类
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.MainWindow_NewProject">
+            <name>
+            新建项目
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.MainWindow_Title">
+            <name>
+            游戏引擎 - 项目管理器
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.MainWindow_RecentProjects">
+            <name>
+            最近项目
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.MainWindow_LastModified">
+            <name>
+            最后修改:
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.MainWindow_OpenProject">
+            <name>
+            打开项目
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.MainWindow_Error_EditorNotFound">
+            <name>
+            找不到编辑器路径: {0}
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.MainWindow_Error_EditorTimeout">
+            <name>
+            编辑器启动超时或崩溃！
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.MainWindow_Error_LaunchException">
+            <name>
+            启动过程抛出异常: {0}
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.MainWindow_Info_ProjectCreated">
+            <name>
+            项目 {0} 已成功创建！
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Title">
+            <name>
+            新建项目
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_ProjectName">
+            <name>
+            项目名称
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_SaveLocation">
+            <name>
+            保存位置
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Browse">
+            <name>
+            浏览...
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Create">
+            <name>
+            创建
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Cancel">
+            <name>
+            取消
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Error_NameTooLong">
+            <name>
+            项目名称长度不能超过 100 个字符。
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Error_InvalidFileNameChars">
+            <name>
+            不能包含文件系统非法字符（如 \ / : * ? " &lt; &gt; |）。
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Error_WindowsReservedName">
+            <name>
+            不能使用 Windows 系统保留名称（{0}）。
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Error_InvalidDots">
+            <name>
+            不能以 '.' 开头或结尾，也不能包含连续的 '..'。
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Error_InvalidCSharpIdentifier">
+            <name>
+            "{0}" 不符合 C# 命名规范（只能包含字母、数字、下划线，且不能以数字开头）。
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Error_CSharpKeyword">
+            <name>
+            "{0}" 是 C# 保留关键字，不能作为项目或命名空间名称。
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Error_EmptyNameOrPath">
+            <name>
+            请填写完整的项目名称和路径。
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Error_InvalidProjectName">
+            <name>
+            项目名称不合法：{0}
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Error_FolderAlreadyExists">
+            <name>
+            该目录下已存在同名文件夹。
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Error_CreateFailed">
+            <name>
+            创建项目失败: {0}
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.NewProjectWindow_Warning_ExtractPluginFailed">
+            <name>
+            解压内置插件 RedPanda.zip 失败: {0}
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.MainWindow_Confirm_DeleteProject">
+            <name>
+            确定要从列表中移除项目 \"{0}\" 吗？（不会删除本地文件）
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.MainWindow_Confirm_Title">
+            <name>
+            确认删除
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.MainWindow_DeleteProject">
+            <name>
+            删除
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.MainWindow_AddExistingProject">
+            <name>
+            添加现有项目
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.MainWindow_AddProjectDialog_Title">
+            <name>
+            选择 LazyCat 项目文件
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.MainWindow_Error_InvalidLazyCatProject">
+            <name>
+            所选文件不是有效的 LazyCat 项目：{0}
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.MainWindow_Error_NotCsprojFile">
+            <name>
+            请选择有效的.csproj 文件。
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.MainWindow_Error_InvalidCsprojXml">
+            <name>
+            项目文件 XML 格式无效。
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.MainWindow_Error_MissingLazyCatReference">
+            <name>
+            未在项目中检测到 LazyCat 引擎引用。
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.MainWindow_Info_ProjectAlreadyExists">
+            <name>
+            项目 "{0}" 已在列表中。
+            </name>
+        </member>
+        <member name="F:LazyCat.Launcher.LangKey.MainWindow_Info_ProjectAdded">
+            <name>
+            已添加项目 "{0}"。
+            </name>
+        </member>
+        <member name="T:LazyCat.Launcher.MainWindow">
+            <summary>
+            Interaction logic for MainWindow.xaml
+            </summary>
+            <summary>
+            MainWindow
+            </summary>
+        </member>
+        <member name="M:LazyCat.Launcher.MainWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:LazyCat.Launcher.NewProjectWindow">
+            <summary>
+            NewProjectWindow.xaml 的交互逻辑
+            </summary>
+            <summary>
+            NewProjectWindow
+            </summary>
+        </member>
+        <member name="M:LazyCat.Launcher.NewProjectWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="M:LazyCat.Launcher.XmlDocReader.Init(System.Collections.Generic.IEnumerable{System.String})">
+            <summary>
+            首次初始化加载指定的 XML 文档列表，并缓存 summary 与 name 等信息
+            </summary>
+        </member>
+        <member name="M:LazyCat.Launcher.XmlDocReader.SearchDoc(System.String)">
+            <summary>
+            根据关键字在已加载的 XML 缓存中搜索，提取类说明、名称、属性、字段、方法（含参数和返回值），并尝试通过反射补充数据类型
+            </summary>
+        </member>
+        <member name="M:LazyCat.Launcher.XmlDocReader.SearchDocWithBase(System.Type)">
+            <summary>
+            根据 Type 提取当前类及基类（副本）的 XML 文档，自动处理 override 去重、inheritdoc 继承与反射数据类型补充
+            </summary>
+        </member>
+        <member name="T:XamlGeneratedNamespace.GeneratedInternalTypeHelper">
+            <summary>
+            GeneratedInternalTypeHelper
+            </summary>
+        </member>
+        <member name="M:XamlGeneratedNamespace.GeneratedInternalTypeHelper.CreateInstance(System.Type,System.Globalization.CultureInfo)">
+            <summary>
+            CreateInstance
+            </summary>
+        </member>
+        <member name="M:XamlGeneratedNamespace.GeneratedInternalTypeHelper.GetPropertyValue(System.Reflection.PropertyInfo,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            GetPropertyValue
+            </summary>
+        </member>
+        <member name="M:XamlGeneratedNamespace.GeneratedInternalTypeHelper.SetPropertyValue(System.Reflection.PropertyInfo,System.Object,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            SetPropertyValue
+            </summary>
+        </member>
+        <member name="M:XamlGeneratedNamespace.GeneratedInternalTypeHelper.CreateDelegate(System.Type,System.Object,System.String)">
+            <summary>
+            CreateDelegate
+            </summary>
+        </member>
+        <member name="M:XamlGeneratedNamespace.GeneratedInternalTypeHelper.AddEventHandler(System.Reflection.EventInfo,System.Object,System.Delegate)">
+            <summary>
+            AddEventHandler
+            </summary>
+        </member>
+    </members>
+</doc>

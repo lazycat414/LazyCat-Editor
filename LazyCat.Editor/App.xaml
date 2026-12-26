@@ -1,0 +1,194 @@
+﻿<Application x:Class="LazyCat.Editor.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:local="clr-namespace:LazyCat.Editor"
+             xmlns:lc="clr-namespace:LazyCat.Editor.Controls"
+             xmlns:dock="https://github.com/Dirkster99/AvalonDock"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Xamls/Geometry.xaml"/>
+                <ResourceDictionary Source="/Xamls/Brush.xaml"/>
+                <ResourceDictionary Source="/Xamls/IconButton.xaml" />
+                <ResourceDictionary Source="/Xamls/MenuItem.xaml" />
+                <ResourceDictionary Source="/Xamls/LayerCheckBoxStyle.xaml" />
+                <ResourceDictionary Source="/Xamls/EditorGroupBoxStyle.xaml" />
+                <ResourceDictionary Source="/Xamls/ComboBox.xaml" />
+                <ResourceDictionary Source="/Xamls/ScrollBar.xaml" />
+                <ResourceDictionary Source="/Xamls/SearchTextBoxStyle.xaml" />
+                <ResourceDictionary Source="/Xamls/ContextMenu.xaml" />
+                <ResourceDictionary Source="/Xamls/FilterToggleButtonStyle.xaml" />
+                <ResourceDictionary Source="/Xamls/MarkToggleButtonStyle.xaml" />
+                <ResourceDictionary Source="/Xamls/DarkTabStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+            <lc:InverseBooleanToVisibilityConverter x:Key="InvBoolToVis"/>
+            <lc:IRTNodeToIconConverter x:Key="IconConverter"/>
+            <lc:DynamicFormatConverter x:Key="DynamicFormatConverter" />
+
+            <lc:EPControlSelector x:Key="ControlSelector"/>
+
+            <BitmapImage x:Key="DefaultImage" UriSource="/Assets/FileLost.png" />
+
+
+            <Style x:Key="CustomButtonStyle1" TargetType="Button">
+                <Setter Property="Padding" Value="8,4"/>
+                <Setter Property="Margin" Value="0,0,2,0"/>
+                <Setter Property="Background" Value="#333333"/>
+                <Setter Property="Foreground" Value="#CCCCCC"/>
+                <Setter Property="BorderBrush" Value="#222222"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Border" 
+                        Background="{TemplateBinding Background}" 
+                        BorderThickness="{TemplateBinding BorderThickness}" 
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        CornerRadius="2"
+                        Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <!-- 鼠标悬停 -->
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Border" Property="Background" Value="#444444"/>
+                                </Trigger>
+                                <!-- 鼠标按下时高亮（注意：必须写在 IsMouseOver 后面，才能覆盖悬停颜色） -->
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Border" Property="Background" Value="#007ACC"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter TargetName="Border" Property="BorderBrush" Value="#0099FF"/>
+                                </Trigger>
+                                <!-- 禁用状态（可选，建议加上） -->
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.5"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style TargetType="ToolTip">
+                <Setter Property="Background" Value="#2B2B2B" />
+                <!-- 深灰色背景 -->
+                <Setter Property="Foreground" Value="#F0F0F0" />
+                <!-- 浅白前景色 -->
+                <Setter Property="BorderBrush" Value="#444444" />
+                <!-- 边框颜色 -->
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="8,4" />
+            </Style>
+
+            <Style TargetType="{x:Type Control}">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+            </Style>
+
+            <Style x:Key="ToolbarButtonStyle" TargetType="Button">
+                <Setter Property="Width" Value="30"/>
+                <Setter Property="Height" Value="25"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Margin" Value="2,0"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="#444"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style TargetType="{x:Type UserControl}">
+                <Setter Property="Background" Value="Transparent"/>
+            </Style>
+
+            <!-- 强制所有 TextBlock 默认颜色 -->
+            <Style TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{StaticResource PrimaryForeground}"/>
+            </Style>
+
+            <Style TargetType="TreeView">
+                <Setter Property="Background"  Value="Transparent"/>
+            </Style>
+
+            <Style x:Key="PropertyItemStyle" TargetType="UserControl">
+                <Setter Property="Width" Value="400"/>
+            </Style>
+
+            <Style x:Key="PropertyItemHeaderStyle" TargetType="TextBlock">
+                <Setter Property="Width" Value="80"/>
+                <Setter Property="ToolTip" Value="{Binding Tip}" />
+                <Setter Property="Text" Value="{Binding Header}" />
+                <Setter Property="HorizontalAlignment" Value="Left"></Setter>
+                <Setter Property="VerticalAlignment" Value="Center"></Setter>
+                <Setter Property="Margin" Value="0,0,10,0"></Setter>
+            </Style>
+
+            <!-- 统一样式：按钮 -->
+            <Style TargetType="Button">
+                <Setter Property="Background" Value="{StaticResource ControlBackground}"/>
+                <Setter Property="Foreground" Value="{StaticResource PrimaryForeground}"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Padding" Value="8,3"/>
+            </Style>
+
+            <Style x:Key="WindowControlButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="Margin" Value="5,0,0,0"/>
+                <Setter Property="Height" Value="20"/>
+                <!--<Setter Property="Width" Value="100"/>-->
+                <!--<Setter Property="Height" Value="32"/>-->
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="#444444"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <BooleanToVisibilityConverter x:Key="DockBoolToVis"/>
+
+            <!-- 标题栏右侧极简矢量按钮样式 -->
+            <Style x:Key="PaneTitleButtonStyle" TargetType="Button">
+                <Setter Property="Width" Value="20"/>
+                <Setter Property="Height" Value="20"/>
+                <Setter Property="Margin" Value="1,0"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="#8E8E93"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="btnBg" Background="{TemplateBinding Background}" CornerRadius="3">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="btnBg" Property="Background" Value="#3E3E42"/>
+                                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="btnBg" Property="Background" Value="#505054"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+
+
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,17 @@
+﻿<UserControl x:Class="LazyCat.Editor.Controls.boolControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:LazyCat.Editor.Controls"
+             mc:Ignorable="d" 
+             d:MaxHeight="20" 
+             Style="{StaticResource PropertyItemStyle}"
+             x:Name="Root">
+    <StackPanel Orientation="Horizontal">
+        <TextBlock Style="{StaticResource PropertyItemHeaderStyle}" />
+        <StackPanel Orientation="Horizontal" Margin="2" >
+            <CheckBox IsChecked="{Binding Value, RelativeSource={RelativeSource AncestorType=local:boolControl}, UpdateSourceTrigger=PropertyChanged}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

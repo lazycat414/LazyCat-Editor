@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+	  <Platforms>AnyCPU;x64;x86</Platforms>
+    <Configurations>Debug;Release;DevRun;Editor</Configurations>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\LazyCat-Core\LazyCat.Implement\LazyCat.Implement.csproj" />
+    <ProjectReference Include="..\..\LazyCat-Core\LazyCat.Shared\LazyCat.Shared.csproj" />
+    <ProjectReference Include="..\LazyCat.EditorImplement\LazyCat.EditorImplement.csproj" />
+    <ProjectReference Include="..\LazyCat.Interop\LazyCat.Interop.csproj" />
+    <ProjectReference Include="..\LazyCat.Services\LazyCat.Services.csproj" />
+  </ItemGroup>
+
+	<!-- 原生 DLL（joltc / yoga）：构建时复制到输出目录根。
+		 用构建 target 而不是项目项（Content），这样这些文件不会显示在解决方案资源管理器里。 -->
+	<Target Name="CopyNativeDlls" AfterTargets="Build">
+		<ItemGroup>
+			<_NativeDlls Include="..\runtimes\win-x64\native\joltc_double.dll;..\runtimes\win-x64\native\yogacore.dll" />
+		</ItemGroup>
+		<Copy SourceFiles="@(_NativeDlls)"
+				DestinationFolder="$(OutDir)"
+				SkipUnchangedFiles="true" />
+	</Target>
+
+	<!-- 多语言 XML 文档：构建时复制到输出目录的各语言子目录（Base / Core / Reqs / Services）。
+		 用构建 target 而不是项目项（None/Content），这样这些文件不会显示在解决方案资源管理器里。 -->
+	<Target Name="CopyLocalizedXmlDocs" AfterTargets="Build">
+		<ItemGroup>
+			<_LocalizedXmlDocs Include="..\docs\**\LazyCat.Base.xml;..\docs\**\LazyCat.Core.xml;..\docs\**\LazyCat.Reqs.xml;..\docs\**\LazyCat.Services.xml" />
+		</ItemGroup>
+		<Copy SourceFiles="@(_LocalizedXmlDocs)"
+				DestinationFiles="@(_LocalizedXmlDocs->'$(OutDir)%(RecursiveDir)%(Filename)%(Extension)')"
+				SkipUnchangedFiles="true" />
+	</Target>
+
+</Project>

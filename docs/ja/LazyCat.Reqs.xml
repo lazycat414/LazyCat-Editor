@@ -1,0 +1,1084 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>LazyCat.Reqs</name>
+  </assembly>
+  <members>
+    <member name="T:LazyCat.Reqs.AddComponentReq">
+      <summary>コンポーネントの追加要求を表します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AddComponentReq.scene_id">
+      <summary>シーン ID。省略した場合は現在のアクティブ シーンにフォールバックします。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AddComponentReq.node_id">
+      <summary>対象ノードの ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AddComponentReq.component_type">
+      <summary>コンポーネントの型名。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.CopyComponentReq">
+      <summary>コンポーネントのコピー要求を表します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyComponentReq.scene_id">
+      <summary>シーン ID。省略した場合は現在のアクティブ シーンにフォールバックします。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyComponentReq.node_id">
+      <summary>対象ノードの ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyComponentReq.copy_source">
+      <summary>コピー元の情報。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.AnimaRecordReq">
+      <summary>アニメーションの記録および編集操作の要求を表します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.mode">
+      <summary>操作モード:
+            0 open, 1 begin, 2 stop, 3 set frame, 4 getdata, 5 del track,
+            6 del kf, 7 move, 8 copy, 9 change inter, 10 new kf, 11 change fps,
+            12 open anima_edior, 13 close anima_edior</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.scene_id">
+      <summary>モード 1 (必須): シーン ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.node_id">
+      <summary>モード 1 (必須): 記録対象のノード ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.frame">
+      <summary>モード 3 (必須): タイムラインのフレーム ポインター。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.anima_rid">
+      <summary>モード 0 (必須): 開くアニメーション リソースの RID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.version">
+      <summary>モード 4 (必須): クライアントのバージョン番号 (差分取得に使用)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.kfs">
+      <summary>モード 6、7、8、10 (必須): 操作対象のキーフレーム マーカーの配列。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.path">
+      <summary>モード 5、9 (必須): トラックのプロパティ パス。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.delta">
+      <summary>モード 7 (必須): フレームのオフセット量。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.inter">
+      <summary>モード 9 (必須): キーフレームの補間モード。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.fps">
+      <summary>モード 11 (必須): フレームレート。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.dur">
+      <summary>モード 11 (必須): 継続時間。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.AnimaRecordReq.WorkonPlayMode">
+      <summary>プレイ モード (Play Mode) では使用できません。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.AnimaRecordRes">
+      <summary>アニメーションの記録および編集操作の応答を表します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordRes.mode">
+      <summary>対応する操作モード:
+            0 open, 1 begin, 2 stop, 3 set frame, 4 getdata, 5 del track,
+            6 del kf, 7 move, 8 copy, 9 change inter, 10 new kf, 11 change fps,
+            12 open anima_edior, 13 close anima_edior</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordRes.data">
+      <summary>モード 4 の出力パラメーター: 記録ビューのデータ。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordRes.recording">
+      <summary>モード 4 の出力パラメーター: 現在記録中かどうかを示す値。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.CopyNodeReq">
+      <summary>シーンをまたぐ、または同一シーン内でのノードのコピー要求を表します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyNodeReq.sou_scene_id">
+      <summary>コピー元のシーン ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyNodeReq.sou_node_id">
+      <summary>コピー元のノード ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyNodeReq.to_scene_id">
+      <summary>コピー先のシーン ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyNodeReq.to_parent_id">
+      <summary>コピー先の親ノード ID (省略した場合はコピー先シーンのルート ノードに配置されます)。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.CreateUIReq">
+      <summary>UI ノードの作成要求を表します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CreateUIReq.scene_id">
+      <summary>シーン ID。省略した場合は現在のアクティブ シーンにフォールバックします。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CreateUIReq.parent_node_id">
+      <summary>親ノードの ID。省略した場合はシーンのルート ノードに配置されます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CreateUIReq.type">
+      <summary>UI コントロールの種別コード:
+            0 UIImage, 1 UICheckbox, 2/10 UISlider, 3 UITextBox, 4 UIScrollView,
+            5 UIDropdown, 6 UILabel, 7 UIPanel, 8 VerticalScrollBar, 9 HorizontalScrollBar, 11 UIButton</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.CreateUIRes">
+      <summary>UI ノードの作成応答を表します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CreateUIRes.new_node_id">
+      <summary>作成に成功した場合に返される新しいノードの ID。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetSubTreeReq">
+      <summary>ノードのサブツリー階層構造を取得する要求を表します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetSubTreeReq.scene_id">
+      <summary>シーン ID。省略した場合は現在のアクティブ シーンにフォールバックします。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetSubTreeReq.root_node">
+      <summary>取得の起点となるルート ノードの ID。省略した場合はシーン ツリー全体を取得します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetSubTreeReq.max_depth">
+      <summary>再帰の最大深度。省略した場合または -1 の場合は最大深度を使用します。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetSubTreeRes">
+      <summary>ノードのサブツリー階層構造の取得応答を表します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetSubTreeRes.scene_id">
+      <summary>所属するシーンの ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetSubTreeRes.node">
+      <summary>サブツリーのルート ノードの DTO。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetNodeDetailReq">
+      <summary>ノードの詳細情報を取得する要求を表します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodeDetailReq.node_path">
+      <summary>対象ノードのパス。node_id と node_path のいずれか一方を指定します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodeDetailReq.scene_id">
+      <summary>シーン ID。省略した場合は現在のアクティブ シーンにフォールバックします。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetNodeDetailRes">
+      <summary>ノードの詳細情報の取得応答を表します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodeDetailRes.detail">
+      <summary>ノードの詳細情報の DTO。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.HierarchyMoveType">
+      <summary>ノード移動の相対モードを定義します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.HierarchyMoveType.Before">
+      <summary>対象ノードの前に移動します (同じ階層での前方挿入)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.HierarchyMoveType.After">
+      <summary>対象ノードの後に移動します (同じ階層での後方挿入)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.HierarchyMoveType.Inside">
+      <summary>対象ノードの内部に移動します (末尾の子ノードとして追加)。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.HierarchyNodeDto">
+      <summary>ツリー階層を表す DTO (コンソール、AI、部分的な階層表示に使用します)。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.HierarchyNodeDto.node_id">
+      <summary>ノード ID。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.HierarchyNodeDto.path">
+      <summary>シーン内におけるノードの階層パス。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.HierarchyNodeDto.is_ui_node">
+      <summary>UI ノードかどうかを示す値。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.HierarchyNodeDto.children">
+      <summary>子ノードのリスト (null の場合はシリアル化されません)。</summary>
+    </member>
+    <member name="M:LazyCat.Reqs.HierarchyNodeDto.#ctor">
+      <summary>既定のコンストラクター。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.MoveNodeSnapshot">
+      <summary>ノード移動時のスナップショット データ (Undo / Redo で正確に復元するために使用します)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.scene_id">
+      <summary>所属するシーンの ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.move_type">
+      <summary>移動の相対モード。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.tar_node_id">
+      <summary>基準となる対象ノードの ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.moved_node_ids">
+      <summary>移動されたノードの ID のリスト。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.old_parents">
+      <summary>移動前の各ノードに対応する元の親ノード ID のリスト。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.old_next_siblings">
+      <summary>移動前の各ノードに対応する元の後続の兄弟ノード ID のリスト (並び順を正確に復元するために使用します)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.old_local_scales">
+      <summary>移動前の各ノードに対応する元のローカル スケール値。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.NodeDetailDto">
+      <summary>ノード詳細の DTO。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeDetailDto.node_id">
+      <summary>ノード ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeDetailDto.name">
+      <summary>ノード名。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeDetailDto.path">
+      <summary>ノードの階層パス。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeDetailDto.components">
+      <summary>ノードにアタッチされているコンポーネント データのリスト。</summary>
+    </member>
+    <member name="M:LazyCat.Reqs.NodeDetailDto.#ctor(LazyCat.Core.Node,System.String)">
+      <summary>ノード インスタンスとパスを指定して、ノード詳細 DTO を初期化します。</summary>
+      <param name="node">元のノード オブジェクト。</param>
+      <param name="path">ノードのパス。</param>
+    </member>
+    <member name="T:LazyCat.Reqs.ComData">
+      <summary>コンポーネント データの DTO。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ComData.com_name">
+      <summary>コンポーネントの型名。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ComData.com_id">
+      <summary>コンポーネント ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ComData.pros">
+      <summary>コンポーネントのプロパティ データのリスト。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ProData">
+      <summary>プロパティ データの DTO。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ProData.path">
+      <summary>プロパティのパスまたは名前。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ProData.type">
+      <summary>プロパティ データの型名。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ProData.value">
+      <summary>プロパティの現在の値。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetOpenedSceneReq">
+      <summary>現在開かれているシーンの一覧を取得する要求を表します。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetOpenedSceneRes">
+      <summary>現在開かれているシーンの一覧の取得応答を表します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetOpenedSceneRes.scenes">
+      <summary>開かれているシーンの基本情報のリスト。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetOpenedSceneRes.active_scene_id">
+      <summary>現在アクティブなメイン シーンの ID。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SceneBasicInfo">
+      <summary>シーンの基本情報。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneBasicInfo.scene_id">
+      <summary>シーン ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneBasicInfo.name">
+      <summary>シーン名。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneBasicInfo.AnyChanged">
+      <summary>シーンに未保存の変更があるかどうか。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceDetailReq">
+      <summary>リソースの詳細情報の取得要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetResourceDetailReq.res_id">
+      <summary>対象のリソース ID。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceDetailRes">
+      <summary>リソースの詳細情報の取得応答。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetResourceDetailRes.detail">
+      <summary>リソースの詳細情報の DTO。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceListReq">
+      <summary>リソース一覧の取得要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetResourceListReq.res_type">
+      <summary>絞り込みに使用するリソースの種類。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetResourceListReq.search">
+      <summary>検索キーワード。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceListRes">
+      <summary>リソース一覧の取得応答。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetResourceListRes.list">
+      <summary>条件に一致するリソース項目の一覧。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceDirReq">
+      <summary>リソース フォルダー一覧の取得要求。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ResourceItemDto">
+      <summary>リソース一覧の項目の DTO。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceItemDto.res_id">
+      <summary>アセット ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceItemDto.name">
+      <summary>リソース名。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceItemDto.path">
+      <summary>リソースの相対パス。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceItemDto.res_type">
+      <summary>リソースの種類。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ResourceDetailDto">
+      <summary>リソースの詳細情報の DTO。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceDetailDto.res_id">
+      <summary>アセット ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceDetailDto.name">
+      <summary>リソース名。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceDetailDto.res_type">
+      <summary>リソースの種類。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceDetailDto.pros">
+      <summary>リソースのプロパティ一覧。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ImportTexture2DArrayReq">
+      <summary>Texture2DArray テクスチャ配列リソースをインポートする要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DArrayReq.urls">
+      <summary>インポート元の画像ファイルのパス。複数の場合はカンマ `,` で区切ります。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DArrayReq.save">
+      <summary>保存先のパス (res url)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DArrayReq.size">
+      <summary>テクスチャのサイズ。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DArrayReq.sync">
+      <summary>同期ブロッキング モードでインポートするかどうか。複数のコマンドを連続して実行する際に、後続のコマンドが依存するインポートを先に完了させるために使用します。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.ImportTexture2DArrayReq.WorkonPlayMode">
+      <summary>プレイ モード (Play Mode) では使用できません。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ImportTexture2DReq">
+      <summary>2D テクスチャをインポートする要求 (type = 0)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DReq.path">
+      <summary>インポート元の画像ファイルのパス。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DReq.save">
+      <summary>保存先のパス (res url)。path がプロジェクトのリソース ディレクトリ内にある場合は省略できます (既定では同じパスに .res を生成します)。外部パスの場合は必須です。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DReq.sync">
+      <summary>同期ブロッキング モードでインポートするかどうか。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ImportAudioReq">
+      <summary>オーディオ リソースをインポートする要求 (type = 1)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportAudioReq.path">
+      <summary>インポート元のオーディオ ファイルのパス。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportAudioReq.save">
+      <summary>保存先のパス (res url)。path がプロジェクトのリソース ディレクトリ内にある場合は省略できます (既定では同じパスに .res を生成します)。外部パスの場合は必須です。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportAudioReq.sync">
+      <summary>同期ブロッキング モードでインポートするかどうか。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ImportSkyboxReq">
+      <summary>スカイボックス リソースをインポートする要求 (type = 2)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportSkyboxReq.urls">
+      <summary>インポート元の画像ファイルのパス。複数の場合は半角カンマ , で区切ります。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportSkyboxReq.save">
+      <summary>保存先のパス (res url)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportSkyboxReq.ibl">
+      <summary>環境光リソース (IBL) を生成するかどうか。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportSkyboxReq.sync">
+      <summary>同期ブロッキング モードでインポートするかどうか。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ImportMeshReq">
+      <summary>メッシュ モデルをインポートする要求 (type = 3)。プレハブとして保存され、マテリアルはエンジンの PBR マテリアルとしてインポートされます。1 ノードにつき単一の mesh のみサポートします。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportMeshReq.path">
+      <summary>インポート元のモデル ファイルのパス (例: D:/model.glb)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportMeshReq.save_dir">
+      <summary>保存先ディレクトリの res_url (例: res://Resources/NewPrefab001)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportMeshReq.mesh_optimize_target_error">
+      <summary>メッシュ最適化の目標誤差。0 または省略した場合は追加のポリゴン削減を行いません (詳細はインポーターの規約に従います)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportMeshReq.sync">
+      <summary>同期ブロッキング モードでインポートするかどうか。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ImportFontReq">
+      <summary>フォント リソースをインポートする要求 (type = 4)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportFontReq.path">
+      <summary>インポート元のフォント ファイルのパス。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportFontReq.save">
+      <summary>保存先のパス (res url)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportFontReq.sync">
+      <summary>同期ブロッキング モードでインポートするかどうか。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SimplifyMeshReq">
+      <summary>メッシュを簡略化 (三角形ポリゴンを削減) する要求 (type = 6)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SimplifyMeshReq.rid">
+      <summary>対象の Mesh リソースのアセット ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SimplifyMeshReq.mesh_optimize_target_error">
+      <summary>メッシュ簡略化の目標誤差。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SimplifyMeshReq.sync">
+      <summary>同期ブロッキング モードで実行するかどうか。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.LookAtReq">
+      <summary>エディターのビューポートを指定ノードにフォーカス (LookAt) する要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LookAtReq.scene_id">
+      <summary>シーン ID。省略した場合は現在アクティブなシーンが使用されます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LookAtReq.node_id">
+      <summary>対象のノード ID。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.LookAtRes">
+      <summary>エディターのビューポートのフォーカス (LookAt) の応答。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LookAtRes.pos">
+      <summary>カメラの新しい位置。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LookAtRes.scene_id">
+      <summary>所属するシーンの ID。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.MoveNodeReq">
+      <summary>ノードの階層内の位置を移動する要求 (元に戻す/やり直しに対応)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeReq.scene_id">
+      <summary>シーン ID。省略した場合は現在アクティブなシーンが使用されます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeReq.node_ids">
+      <summary>移動するノード ID の配列。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeReq.tar_node_id">
+      <summary>基準となる対象ノードの ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeReq.type">
+      <summary>移動の相対モード: Before = 1、After = 2、Inside = 3。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.MoveNodeReq.LazyCat#Core#IUndoType#Info">
+      <summary>元に戻す操作の記録の説明情報。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.NodeCURD">
+      <summary>ノードの作成・削除・変更 (CRUD) の要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeCURD.mode">
+      <summary>操作モード: 0 = create、2 = remove。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeCURD.scene_id">
+      <summary>シーン ID。省略した場合は現在アクティブなシーンが使用されます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeCURD.node_id">
+      <summary>モード 2 で必須。対象のノード ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeCURD.parent_node_id">
+      <summary>モード 0 で必須。親ノードの ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeCURD.is_ui_node">
+      <summary>モード 0 で必須。UI ノードかどうか。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.PackageReq">
+      <summary>リソース パッケージのエクスポート/インポートの要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PackageReq.mode">
+      <summary>操作モード: 0 = export (エクスポート)、1 = import (インポート)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PackageReq.files">
+      <summary>モード 0 と 1 で共通。対象となるファイルの一覧。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PackageReq.config">
+      <summary>モード 1 専用。インポート設定。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PackageReq.package_path">
+      <summary>モード 1 専用。インポート元のパッケージのパス。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PackageReq.export_path">
+      <summary>モード 0 専用。エクスポート先のフル パス。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.PackageReq.WorkonPlayMode">
+      <summary>プレイ モード (Play Mode) では使用できません。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RaycastReq">
+      <summary>ビューポートのレイキャスト要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RaycastReq.scene_id">
+      <summary>シーン ID。省略した場合は現在アクティブなシーンが使用されます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RaycastReq.uv">
+      <summary>正規化されたビューポート座標 (UV)。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RaycastRes">
+      <summary>ビューポートのレイキャストの応答。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RaycastRes.node_ids">
+      <summary>レイがヒットしたノード ID の一覧。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RemoveComponentReq">
+      <summary>ノードからコンポーネントを削除する要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RemoveComponentReq.scene_id">
+      <summary>シーン ID。省略した場合は現在アクティブなシーンが使用されます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RemoveComponentReq.node_id">
+      <summary>ノード ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RemoveComponentReq.component_id">
+      <summary>削除するコンポーネントの ID。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SaveAsPrefabReq">
+      <summary>ノードをプレハブ (Prefab) として保存する要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SaveAsPrefabReq.save_path">
+      <summary>プレハブの保存パス。例: "Prefabs/UI/Dialog.prefab"</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SaveAsPrefabReq.scene_id">
+      <summary>シーン ID。省略した場合は現在のアクティブ シーンが使用されます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SaveAsPrefabReq.node_id">
+      <summary>対象ノードの ID (node_id または node_path のいずれかを指定します)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SaveAsPrefabReq.node_path">
+      <summary>対象ノードのパス (node_id または node_path のいずれかを指定します)。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.SaveAsPrefabReq.WorkonPlayMode">
+      <summary>プレイ モード (Play Mode) では使用できません。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.InstancePrefabReq">
+      <summary>プレハブ インスタンスの切断/展開 (Unpack / Instance) 要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.InstancePrefabReq.scene_id">
+      <summary>シーン ID。省略した場合は現在のアクティブ シーンが使用されます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.InstancePrefabReq.node_id">
+      <summary>対象のプレハブ インスタンス ノードの ID。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.InstancePrefabReq.WorkonPlayMode">
+      <summary>プレイ モード (Play Mode) では使用できません。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RevertPrefabInstanceReq">
+      <summary>プレハブ インスタンスの変更を元に戻す (Revert) 要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RevertPrefabInstanceReq.scene_id">
+      <summary>シーン ID。省略した場合は現在のアクティブ シーンが使用されます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RevertPrefabInstanceReq.node_id">
+      <summary>対象のプレハブ インスタンス ノードの ID。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.RevertPrefabInstanceReq.WorkonPlayMode">
+      <summary>プレイ モード (Play Mode) では使用できません。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.OpenPrefabReq.prefab_rid">
+      <summary>プレハブのリソース ID。プレハブ自体もシーンであるため、prefab_rid = scene_id となります。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SceneReq">
+      <summary>シーンの状態操作 (保存、クローズ、アクティブ化、オープン) 要求。プレハブもシーンとして扱われます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneReq.mode">
+      <summary>操作モード: 1 = シーンの保存、2 = クローズ、3 = アクティブ化、4 = オープン。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneReq.scene_id">
+      <summary>モード 1、2、3、4 で使用: シーン ID。0 の場合は現在のアクティブ シーンが自動的に使用されます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneReq.active">
+      <summary>モード 4 専用: 読み込み後に直ちに現在のメイン シーンとしてアクティブ化するかどうか。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneReq.save_all">
+      <summary>モード 1 専用: 開いているすべてのシーンを保存するかどうか。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.SceneReq.WorkonPlayMode">
+      <summary>プレイ モード (Play Mode) では使用できません。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SelectNodeReq">
+      <summary>ノードの選択要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SelectNodeReq.main">
+      <summary>選択するノードの ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SelectNodeReq.scene_id">
+      <summary>シーン ID。省略した場合は現在のアクティブ シーンが使用されます。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SetNodePropertyReq">
+      <summary>ノードまたはコンポーネントのプロパティ値を変更する要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetNodePropertyReq.scene_id">
+      <summary>シーン ID。省略した場合は現在のアクティブ シーンが使用されます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetNodePropertyReq.prop_path">
+      <summary>対象プロパティのパス。node_id が有効な場合、ノード部分には任意の名前を指定できます (例: AnyName&lt;Node&gt;Name)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetNodePropertyReq.val_type">
+      <summary>値のデータ型。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetNodePropertyReq.val">
+      <summary>シリアライズされた新しいプロパティ値の文字列。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SetResPropertyReq">
+      <summary>リソース アセットのプロパティ値を変更する要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetResPropertyReq.res_path">
+      <summary>対象リソースのパス。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetResPropertyReq.pro_name">
+      <summary>プロパティ名。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetResPropertyReq.container_name">
+      <summary>所属するコンテナー/サブオブジェクトの名前 (省略可能)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetResPropertyReq.val_type">
+      <summary>値のデータ型。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetResPropertyReq.val">
+      <summary>シリアライズされた新しいプロパティ値の文字列。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SpawnAssetReq">
+      <summary>シーン内にアセット ノードをインスタンス化/生成する要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.scene_id">
+      <summary>対象シーンの ID。省略した場合は現在のアクティブ シーンが使用されます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.asset_path">
+      <summary>生成するアセットのパス配列。例: "res://Resources/Prefabs/Monster.res"</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.parent_id">
+      <summary>アタッチ先の親ノードの ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.pos">
+      <summary>生成後の初期ローカル座標。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.use_mouse_pos">
+      <summary>現在のマウス位置のワールド座標を生成位置として使用するかどうか。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.move_to">
+      <summary>シーン ツリー内で移動の基準となる参照ノードの ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.move_type">
+      <summary>
+        <see cref="F:LazyCat.Reqs.SpawnAssetReq.move_to" /> に対する挿入モード (<see cref="T:LazyCat.Reqs.HierarchyMoveType" /> に対応)。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SpawnAssetRes">
+      <summary>シーン内へのアセット ノード生成の応答。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetRes.scene_id">
+      <summary>所属するシーンの ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetRes.new_res_node_id">
+      <summary>新しく生成されたノードの ID。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.TagReq">
+      <summary>リソースのタグとグループを管理する要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.TagReq.rid">
+      <summary>対象リソース アセットの RID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.TagReq.mode">
+      <summary>操作モード: 0 = タグ/グループの追加、1 = タグの削除、2 = グループの削除。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.TagReq.tag">
+      <summary>タグ名 (mode が 0 または 1 の場合に必須)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.TagReq.group">
+      <summary>グループ名 (省略可能)。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.TagReq.WorkonPlayMode">
+      <summary>プレイ モード (Play Mode) では使用できません。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.UndoReq">
+      <summary>元に戻す (Undo) 操作の要求。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RedoReq">
+      <summary>やり直し (Redo) 操作の要求。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GlobalShaderParaDto">
+      <summary>グローバル シェーダー パラメーター情報の DTO。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GlobalShaderParaDto.name">
+      <summary>パラメーター名。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GlobalShaderParaDto.glsl_type">
+      <summary>GLSL パラメーターの型名 (float、vec3、sampler2D など)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GlobalShaderParaDto.buffer_type">
+      <summary>バッファーの種類: 0 = Uniform、1 = UBO、2 = SSBO (<see cref="T:LazyCat.Graphic.BufferType" />)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GlobalShaderParaDto.value">
+      <summary>パラメーターの現在値。テクスチャ型の場合はリソースの LCID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GlobalShaderParaDto.value_type">
+      <summary>値のデータ型 (glsl_type と同じ。value がテクスチャの場合のみ LCID)。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetGlobalShaderParasReq">
+      <summary>表示可能なグローバル シェーダー パラメーターの一覧を取得する要求。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetGlobalShaderParasRes">
+      <summary>表示可能なグローバル シェーダー パラメーターの一覧取得の応答。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetGlobalShaderParasRes.paras">
+      <summary>グローバル シェーダー パラメーターの一覧。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.UpdateGlobalShaderParaReq">
+      <summary>グローバル シェーダー パラメーターの追加/削除/変更を行う要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.UpdateGlobalShaderParaReq.mode">
+      <summary>操作モード: 0 = update (値の更新)、1 = create (新規作成)、2 = remove (削除)、3 = save (保存)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.UpdateGlobalShaderParaReq.name">
+      <summary>モード 0、1、2 で必須: グローバル シェーダー パラメーター名。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.UpdateGlobalShaderParaReq.glsl_type">
+      <summary>モード 1 で必須: シェーダー パラメーターのフィールド型 (float、vec3、sampler2D など)。モード 0 では既存パラメーターの型を変更できません。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.UpdateGlobalShaderParaReq.buffer_type">
+      <summary>モード 1 で必須: バッファーの種類。0 = Uniform、1 = UBO、2 = SSBO (<see cref="T:LazyCat.Graphic.BufferType" />)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.UpdateGlobalShaderParaReq.value">
+      <summary>モード 0 で必須 / モード 1 で省略可能: パラメーター値の JSON 文字列。テクスチャの場合はリソースの LCID。モード 1 で省略した場合は既定の初期値が使用されます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.UpdateGlobalShaderParaReq.value_type">
+      <summary>モード 0、1: 値のデータ型 (glsl_type と同じ。value がテクスチャの場合のみ LCID)。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetLogReq">
+      <summary>ログの一覧を取得する要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetLogReq.level">
+      <summary>ログ レベルによるフィルター。-1 はすべてのレベルを表します。未指定時に 0 になることを避けるため、既定値は -1 を推奨します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetLogReq.max_count">
+      <summary>1 回で返す最大件数。サーバー側でも上限 (500 件以内など) を設けることを推奨します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetLogReq.reverse">
+      <summary>降順で返すかどうか。既定値は true で、最新のログが優先して返されます。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetLogRes">
+      <summary>ログの一覧取得の応答。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetLogRes.logs">
+      <summary>返されるログ エントリの一覧。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetLogRes.total_count">
+      <summary>現在のバッファー内のログ総件数 (ILogger.LogCount に対応)。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.LogItemDto">
+      <summary>簡略化されたログ エントリの DTO。Header/Remote など UI 制御専用のフィールドは除外されています。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LogItemDto.caller_file">
+      <summary>呼び出し位置 (Error/Warning の場合のみ完全なパスを保持する、必要に応じて切り詰める、などの運用が可能)。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ClearLogReq">
+      <summary>コンソール ログをクリアする要求 (ILogger.Clear に対応)。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.TypeItemDto">
+      <summary>型エントリの DTO。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.TypeItemDto.name">
+      <summary>型名。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.TypeItemDto.kind">
+      <summary>分類コード:
+            Component: 0 = スクリプト (Script)、1 = その他のコンポーネント。
+            Shader: 0 = RenderShaderScript、1 = UIShaderScript、2 = FullScreenShaderScript、3 = ComputeShaderScript (上記のいずれにも該当しない場合は -1)。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetComponentTypesReq">
+      <summary>アタッチ可能なコンポーネント型の一覧を取得する要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetComponentTypesReq.kind">
+      <summary>分類によるフィルター: -1 = すべて、0 = スクリプト (Script) のみ、1 = その他のコンポーネント。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetComponentTypesRes">
+      <summary>アタッチ可能なコンポーネント型の一覧取得の応答。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetComponentTypesRes.types">
+      <summary>コンポーネント型の一覧。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetShaderTypesReq">
+      <summary>シェーダー スクリプト型の一覧を取得する要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetShaderTypesReq.kind">
+      <summary>分類によるフィルター: -1 = すべて、0 = RenderShaderScript、1 = UIShaderScript、2 = FullScreenShaderScript、3 = ComputeShaderScript。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetShaderTypesRes">
+      <summary>シェーダー スクリプト型の一覧取得の応答。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetShaderTypesRes.types">
+      <summary>シェーダー型の一覧。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceTypesReq">
+      <summary>作成可能なリソース型の一覧を取得する要求。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceTypesRes">
+      <summary>作成可能なリソース型の一覧取得の応答。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetResourceTypesRes.types">
+      <summary>リソース型名の一覧。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.FolderReq">
+      <summary>リソース フォルダーの操作 (新規作成、移動、名前変更、コピー、削除) 要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.FolderReq.mode">
+      <summary>操作モード: 0 = create、1 = move、2 = rename、3 = copy、4 = del。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.FolderReq.path">
+      <summary>対象フォルダーのパス。CONS.ResDir 内である必要があります (例: "res://Resources/Textures/UI")。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.FolderReq.new_name">
+      <summary>モード 2 で必須: 新しいフォルダー名 (名前のみ。パスは含めません)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.FolderReq.new_path">
+      <summary>モード 1 および 3 で必須: 移動先/コピー先のフォルダー パス (例: "res://Resources/Textures/UI_New")。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ResourceReq">
+      <summary>単一のリソース ファイルの操作 (移動、名前変更、コピー、削除) 要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceReq.mode">
+      <summary>操作モード: 0 = create、1 = move、2 = rename、3 = copy、4 = del。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceReq.path">
+      <summary>対象リソースのパス (CONS.ResDir 内である必要があります。例: "res://Resources/Textures/wood.res")。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceReq.type">
+      <summary>モード 0 (必須): リソースの種類名。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceReq.new_name">
+      <summary>モード 2 (必須): 新しいファイル名 (拡張子を含む名前のみで、ディレクトリは含めません)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceReq.new_path">
+      <summary>モード 1、3 (必須): 対象のパス (res URL。例: "res://Resources/Textures/wood_copy.res")。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SetEditorCameraReq">
+      <summary>エディターのビューポート カメラの位置と向きを設定します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetEditorCameraReq.scene_id">
+      <summary>シーン ID。省略した場合は現在のアクティブ シーンが使用されます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetEditorCameraReq.pos">
+      <summary>位置 (または相対オフセット)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetEditorCameraReq.rot">
+      <summary>回転のオイラー角 (または相対回転量)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetEditorCameraReq.mode">
+      <summary>0: 相対量 (rela)、1: 絶対設定 (abs)。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ToolCmdReq">
+      <summary>汎用ツールの照会および実行要求 (組み込みおよびプラグインが提供する ToolModel に対応)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdReq.mode">
+      <summary>操作モード。0: get list (利用可能なツールの一覧を取得)、1: get schema (パラメーターと実行可能なアクションを取得)、2: execute (パラメーターを設定してアクションを実行)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdReq.type">
+      <summary>モード 1、2 (必須): ToolModel の型名 (例: "TerrCreateTool")。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdReq.scene_id">
+      <summary>モード 2 (省略可能): 対象のシーン ID。省略した場合は現在のアクティブ シーンが使用されます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdReq.model_json">
+      <summary>モード 2 (省略可能): ツールのパラメーターを表すキーと値のペアの JSON オブジェクト (例: {"Name":"Terrain1","Size":{"X":300,"Y":300},"CreateCollider":true}。[ResourceEP] フィールドにはリソースの LCID を指定します)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdReq.action">
+      <summary>モード 2 (省略可能): 実行する [FunCallEP] アクションの名前 (例: "Create")。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ToolCmdRes">
+      <summary>汎用ツールの照会応答。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdRes.types">
+      <summary>モード 0 の戻り値: 利用可能な ToolModel の型名の一覧。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdRes.model">
+      <summary>モード 1 の戻り値: ツールのプロパティ一覧 (現在の既定値を含む)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdRes.actions">
+      <summary>モード 1 の戻り値: ツールの実行可能なアクションの一覧 ([FunCallEP])。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ResourceRes">
+      <summary>単一リソース ファイルの操作応答。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceRes.rid">
+      <summary>モード 0 (作成) が成功した場合に返されるリソース ID。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RunGameInstanceReq">
+      <summary>ゲーム実行インスタンスを起動する (Play Mode に移行する) 要求。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.RunGameInstanceReq.WorkonPlayMode">
+      <summary>実行モード (Play Mode) では使用できません。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.StopGameInstanceReq">
+      <summary>ゲーム実行インスタンスを停止する (Play Mode を終了する) 要求。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.BuildProjectReq">
+      <summary>ユーザー スクリプト プロジェクトを再コンパイルし、DLL をホット リロードする要求。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.BuildProjectReq.WorkonPlayMode">
+      <summary>実行モード (Play Mode) では使用できません。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.DocReq">
+      <summary>型の説明ドキュメントを照会する要求 (XML コメントと列挙値の説明を読み取ります)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.DocReq.t">
+      <summary>対象の型名 (クラス、構造体、コンポーネント、列挙体などに対応)。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.DocRes">
+      <summary>型の説明ドキュメントの照会応答。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.DocRes.doc">
+      <summary>書式設定された型のドキュメント説明テキスト。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SettingReq">
+      <summary>エディターとエンジンの設定を照会および変更する要求 (ビューポートの表示/デバッグ モードなどの構成を含みます)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SettingReq.mode">
+      <summary>操作モード。0: get list (設定の種類の一覧を取得)、1: get detail (設定の詳細を取得)、2: update (設定を更新)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SettingReq.type">
+      <summary>モード 1、2 (必須): 設定の種類名。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SettingReq.value_json">
+      <summary>モード 2 (必須): 更新後の設定内容を表す JSON 文字列。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SettingRes">
+      <summary>エディターとエンジンの設定の照会応答。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SettingRes.types">
+      <summary>モード 0 の戻り値: 利用可能な設定の種類名の一覧 (null の場合はシリアル化されません)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SettingRes.detail">
+      <summary>モード 1 の戻り値: 指定した設定の種類の現在の構成の詳細 (null の場合はシリアル化されません)。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.PackageGameReq">
+      <summary>プロジェクトをスタンドアロンで実行できるゲームとしてパッケージ化する要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PackageGameReq.folder">
+      <summary>パッケージの出力先フォルダーのパス。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.PackageGameReq.WorkonPlayMode">
+      <summary>実行モード (Play Mode) では使用できません。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetEditorStateReq">
+      <summary>エディターの現在の状態 (実行状態、アクティブ シーン、現在選択中のノード) を取得する要求。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetEditorStateRes">
+      <summary>エディターの現在の状態の取得応答。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetEditorStateRes.is_playing">
+      <summary>現在ゲーム実行モード (Play Mode) であるかどうか。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetEditorStateRes.active_scene_id">
+      <summary>現在アクティブなメイン シーンの ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetEditorStateRes.selected_node_ids">
+      <summary>現在エディターで選択されているノード ID の一覧。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetCSListReq">
+      <summary>プロジェクト内の .cs コード ファイルの一覧を取得します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetCSListReq.keyword">
+      <summary>キーワード。空の場合はフィルター処理を行いません。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetCSContentReq">
+      <summary>コードの内容を取得します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetCSContentReq.url">
+      <summary>ファイルの URL。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetSubTreeReq.get_editor_node">
+      <summary>エディター専用のノードを含めるかどうか。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodeDetailReq.node_id">
+      <summary>ノード ID。node_id と node_path のいずれか一方を指定します。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RoatFromAxisAngleReq">
+      <summary>ワールド座標軸を中心にノードを回転させます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RoatFromAxisAngleReq.scene_id">
+      <summary>シーン ID。省略した場合は現在のアクティブ シーンが使用されます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RoatFromAxisAngleReq.axis">
+      <summary>回転軸。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RoatFromAxisAngleReq.angle">
+      <summary>回転角度 (既定では度単位。たとえば 90 は 90° を表します)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LookAtReq.dis">
+      <summary>観察距離。省略した場合は自動的に計算されます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LookAtReq.view">
+      <summary>観察する視点。省略した場合は現在の視点を維持します。
+            0: front、1: left、2: right、3: back、4: top、5: bottom</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.OpenPrefabReq">
+      <summary>プレハブ シーンを開きます。SceneReq の mode=4 と同じ動作です。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ScreenshootReq">
+      <summary>ビューポートのスクリーンショットを保存する要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ScreenshootReq.pixel">
+      <summary>ピクセル数 (百万単位)。省略可能で、既定値は 1 です (float)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SelectNodeReq.nodes">
+      <summary>複数選択時に指定します。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetNodePropertyReq.node_id">
+      <summary>対象のノード ID。prop_path が完全パスの場合は省略できます。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetNodePropertyReq">
+      <summary>ノードまたはコンポーネントのプロパティ値を取得する要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodePropertyReq.scene_id">
+      <summary>シーン ID。省略した場合は現在のアクティブ シーンが使用されます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodePropertyReq.node_id">
+      <summary>対象のノード ID。prop_path が完全パスの場合は省略できます。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodePropertyReq.prop_path">
+      <summary>対象のプロパティ パス。node_id が有効な場合、ノード部分には任意の名前を指定できます (例: AnyName&lt;Node&gt;Name)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodePropertyRes.type">
+      <summary>プロパティのデータ型名。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodePropertyRes.value">
+      <summary>プロパティの現在の値。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.roat">
+      <summary>生成後の初期ローカル回転 (省略可能)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.scale">
+      <summary>生成後の初期ローカル スケール (省略可能)。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.PlayAnimationFrameReq">
+      <summary>指定したアニメーション フレームのプレビュー再生要求</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PlayAnimationFrameReq.anime">
+      <summary>アニメーション リソースの ID</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PlayAnimationFrameReq.scene_id">
+      <summary>シーンの ID</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PlayAnimationFrameReq.node_id">
+      <summary>対象ノードの ID</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PlayAnimationFrameReq.frame">
+      <summary>プレビューするフレーム番号</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.PlayAnimationFrameReq.WorkonPlayMode">
+      <summary>実行モード (Play Mode) では使用できません</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.PlayAnimationFrameRes">
+      <summary>指定したアニメーション フレームのプレビュー再生応答</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PlayAnimationFrameRes.work_tarcks">
+      <summary>現在有効なアニメーション トラックのパスの一覧</summary>
+    </member>
+  </members>
+</doc>

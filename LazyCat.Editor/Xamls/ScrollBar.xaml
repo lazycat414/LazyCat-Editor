@@ -1,0 +1,201 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- 1. VS 暗色主题颜色定义 -->
+    <!-- 轨道背景色（深灰色） -->
+    <SolidColorBrush x:Key="VS_ScrollBarTrackBackground" Color="#1E1E1E"/>
+    <!-- 滑块默认色 -->
+    <SolidColorBrush x:Key="VS_ScrollBarThumbNormal" Color="#46464A"/>
+    <!-- 滑块悬停色 -->
+    <SolidColorBrush x:Key="VS_ScrollBarThumbHover" Color="#555555"/>
+    <!-- 滑块拖拽/点击色 -->
+    <SolidColorBrush x:Key="VS_ScrollBarThumbPressed" Color="#686868"/>
+
+    <!-- 2. 无功能透明按钮（作为轨道点击区域） -->
+    <Style x:Key="VS_ScrollBarPageButtonStyle" TargetType="{x:Type RepeatButton}">
+        <Setter Property="OverridesDefaultStyle" Value="true"/>
+        <Setter Property="IsTabStop" Value="false"/>
+        <Setter Property="Focusable" Value="false"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type RepeatButton}">
+                    <Border Background="Transparent" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 3. 圆角滑块 (Thumb) 样式 -->
+    <!-- 垂直滑块样式 -->
+    <Style x:Key="VS_VerticalScrollBarThumbStyle" TargetType="{x:Type Thumb}">
+        <Setter Property="OverridesDefaultStyle" Value="true"/>
+        <Setter Property="IsTabStop" Value="false"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Thumb}">
+                    <!-- CornerRadius 控制滑块圆角，Margin 留白使滑块在轨道中居中且不贴边 -->
+                    <Border x:Name="thumbBorder"
+                  Background="{StaticResource VS_ScrollBarThumbNormal}"
+                  CornerRadius="4"
+                  Margin="2,1,2,1" 
+                  SnapsToDevicePixels="True" />
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="true">
+                            <Setter TargetName="thumbBorder" Property="Background" Value="{StaticResource VS_ScrollBarThumbHover}" />
+                        </Trigger>
+                        <Trigger Property="IsDragging" Value="true">
+                            <Setter TargetName="thumbBorder" Property="Background" Value="{StaticResource VS_ScrollBarThumbPressed}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 水平滑块样式 -->
+    <Style x:Key="VS_HorizontalScrollBarThumbStyle" TargetType="{x:Type Thumb}">
+        <Setter Property="OverridesDefaultStyle" Value="true"/>
+        <Setter Property="IsTabStop" Value="false"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Thumb}">
+                    <Border x:Name="thumbBorder"
+                  Background="{StaticResource VS_ScrollBarThumbNormal}"
+                  CornerRadius="4"
+                  Margin="1,2,1,2" 
+                  SnapsToDevicePixels="True" />
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="true">
+                            <Setter TargetName="thumbBorder" Property="Background" Value="{StaticResource VS_ScrollBarThumbHover}" />
+                        </Trigger>
+                        <Trigger Property="IsDragging" Value="true">
+                            <Setter TargetName="thumbBorder" Property="Background" Value="{StaticResource VS_ScrollBarThumbPressed}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+    <!-- 4. 滚动条 (ScrollBar) 的布局模板 -->
+    <!-- 垂直滚动条模板 -->
+    <ControlTemplate x:Key="VS_VerticalScrollBarTemplate" TargetType="{x:Type ScrollBar}">
+        <Grid x:Name="Bg" Background="{TemplateBinding Background}" SnapsToDevicePixels="true">
+            <!-- PART_Track 是 ScrollBar 内置要求的命名控件，用于处理拖拽滑动逻辑 -->
+            <Track x:Name="PART_Track"
+         IsDirectionReversed="true"
+         IsEnabled="{TemplateBinding IsEnabled}">
+                <Track.DecreaseRepeatButton>
+                    <RepeatButton Command="ScrollBar.PageUpCommand" Style="{StaticResource VS_ScrollBarPageButtonStyle}"/>
+                </Track.DecreaseRepeatButton>
+                <Track.Thumb>
+                    <Thumb Style="{StaticResource VS_VerticalScrollBarThumbStyle}" />
+                </Track.Thumb>
+                <Track.IncreaseRepeatButton>
+                    <RepeatButton Command="ScrollBar.PageDownCommand" Style="{StaticResource VS_ScrollBarPageButtonStyle}"/>
+                </Track.IncreaseRepeatButton>
+            </Track>
+        </Grid>
+    </ControlTemplate>
+
+    <!-- 水平滚动条模板 -->
+    <ControlTemplate x:Key="VS_HorizontalScrollBarTemplate" TargetType="{x:Type ScrollBar}">
+        <Grid x:Name="Bg" Background="{TemplateBinding Background}" SnapsToDevicePixels="true">
+            <Track x:Name="PART_Track"
+         IsDirectionReversed="false"
+         IsEnabled="{TemplateBinding IsEnabled}">
+                <Track.DecreaseRepeatButton>
+                    <RepeatButton Command="ScrollBar.PageLeftCommand" Style="{StaticResource VS_ScrollBarPageButtonStyle}"/>
+                </Track.DecreaseRepeatButton>
+                <Track.Thumb>
+                    <Thumb Style="{StaticResource VS_HorizontalScrollBarThumbStyle}" />
+                </Track.Thumb>
+                <Track.IncreaseRepeatButton>
+                    <RepeatButton Command="ScrollBar.PageRightCommand" Style="{StaticResource VS_ScrollBarPageButtonStyle}"/>
+                </Track.IncreaseRepeatButton>
+            </Track>
+        </Grid>
+    </ControlTemplate>
+
+    <!-- 5. 全局 ScrollBar 隐式样式 -->
+    <!-- 省略了 x:Key，在当前范围（例如全局）内的所有 ScrollBar 都会自动应用 -->
+    <Style TargetType="{x:Type ScrollBar}">
+        <Setter Property="Background" Value="{StaticResource VS_ScrollBarTrackBackground}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+
+        <Setter Property="Width" Value="10"/>
+        <Setter Property="MinWidth" Value="10"/>
+        <Setter Property="Height" Value="Auto"/>
+        <Setter Property="MinHeight" Value="0"/>
+
+        <Setter Property="Template" Value="{StaticResource VS_VerticalScrollBarTemplate}"/>
+        <Style.Triggers>
+            <!-- 当 Orientation 为 Horizontal 时自动切换到水平布局模板 -->
+            <Trigger Property="Orientation" Value="Horizontal">
+                <Setter Property="Width" Value="Auto"/>
+                <Setter Property="MinWidth" Value="0"/>
+                <Setter Property="Height" Value="10"/>
+                <Setter Property="MinHeight" Value="10"/>
+                <Setter Property="Template" Value="{StaticResource VS_HorizontalScrollBarTemplate}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- 6. 全局 ScrollViewer 隐式样式（可选：解决右下角交界处出现白块的问题） -->
+    <Style TargetType="{x:Type ScrollViewer}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ScrollViewer}">
+                    <Grid x:Name="Grid" Background="{TemplateBinding Background}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <ScrollContentPresenter x:Name="PART_ScrollContentPresenter" 
+                                      CanContentScroll="{TemplateBinding CanContentScroll}" 
+                                      CanHorizontallyScroll="False" 
+                                      CanVerticallyScroll="False" 
+                                      ContentTemplate="{TemplateBinding ContentTemplate}" 
+                                      Content="{TemplateBinding Content}" 
+                                      Grid.Column="0" 
+                                      Grid.Row="0" 
+                                      Margin="{TemplateBinding Padding}"/>
+
+                        <ScrollBar x:Name="PART_VerticalScrollBar" 
+                         Grid.Column="1" 
+                         Grid.Row="0"
+                         AutomationProperties.AutomationId="VerticalScrollBar" 
+                         Cursor="Arrow" 
+                         Maximum="{TemplateBinding ScrollableHeight}" 
+                         Minimum="0" 
+                         Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}" 
+                         Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" 
+                         ViewportSize="{TemplateBinding ViewportHeight}"/>
+
+                        <ScrollBar x:Name="PART_HorizontalScrollBar" 
+                         Grid.Column="0" 
+                         Grid.Row="1"
+                         AutomationProperties.AutomationId="HorizontalScrollBar" 
+                         Cursor="Arrow" 
+                         Maximum="{TemplateBinding ScrollableWidth}" 
+                         Minimum="0" 
+                         Orientation="Horizontal" 
+                         Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}" 
+                         Value="{Binding HorizontalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" 
+                         ViewportSize="{TemplateBinding ViewportWidth}"/>
+
+                        <!-- 右下角交叉区域填充与轨道相同的深色，避免产生白边 -->
+                        <Border Grid.Column="1" Grid.Row="1" Background="{StaticResource VS_ScrollBarTrackBackground}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+</ResourceDictionary>

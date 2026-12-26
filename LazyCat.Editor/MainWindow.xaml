@@ -1,0 +1,305 @@
+﻿<Window x:Class="LazyCat.Editor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LazyCat.Editor"
+        xmlns:lc="clr-namespace:LazyCat.Editor.Controls"
+        xmlns:lang="clr-namespace:LazyCat.Core.Multilingual;assembly=LazyCat.Core"
+        xmlns:ext="clr-namespace:LazyCat.Editor.Exts"
+        mc:Ignorable="d"
+        xmlns:dock="https://github.com/Dirkster99/AvalonDock"
+        xmlns:controls="clr-namespace:LazyCat.Editor.Controls" 
+        xmlns:dockThemes="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        Title="LazyCat Editor" Height="450" Width="800"
+        Background="{StaticResource EditorBackground}"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        PreviewKeyDown="GlobalKeyHandle">
+
+    <!-- 1. 启用 WindowChrome 接管非客户区 -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="34"
+                      ResizeBorderThickness="6"
+                      GlassFrameThickness="0"
+                      CornerRadius="0"
+                      UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <!-- 标题栏右上角 最小化/最大化/关闭 按钮样式 -->
+        <Style x:Key="CaptionButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="44"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bg" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="#3E3E42"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="#505054"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 关闭按钮悬停变红 -->
+        <Style x:Key="CloseCaptionButtonStyle" TargetType="Button" BasedOn="{StaticResource CaptionButtonStyle}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bg" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="#E81123"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="#B50E1C"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- 2. 外层 Border：处理窗口外边框 + 最大化时边缘溢出补偿 -->
+    <Border BorderBrush="#3E3E42">
+        <Border.Style>
+            <Style TargetType="Border">
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Padding" Value="0"/>
+                <Style.Triggers>
+                    <!-- 最大化时系统会将 WindowChrome 窗口向外扩约 7px，需内缩补偿防止菜单/关闭按钮被切边 -->
+                    <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized">
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Padding" Value="7"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <!-- 高度严格匹配 CaptionHeight="34" -->
+                <RowDefinition Height="34"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- 3. 集成了菜单栏与窗口控制按钮的自定义标题栏 -->
+            <Border Grid.Row="0" BorderBrush="#3E3E42" BorderThickness="0,0,0,1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- 左侧：菜单 + Undo历史（必须标记 IsHitTestVisibleInChrome="True"） -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0,0,0">
+                        <Image Source="/Icon.ico"  Width="25" Margin="0,0,5,0"/>
+                        <Button Content="{ext:L Key=Editor_Menu_Project}"
+                                Style="{StaticResource WindowControlButtonStyle}"
+                                WindowChrome.IsHitTestVisibleInChrome="True"
+                                Click="ProjectMenu"/>
+                        <Button Content="{ext:L Key=Editor_Menu_Winodws}"
+                                Style="{StaticResource WindowControlButtonStyle}"
+                                WindowChrome.IsHitTestVisibleInChrome="True"
+                                Click="WindowsMenu"/>
+                        <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="8,6" Background="#3E3E42"/>
+                        <lc:UndoHistoryBarControl Margin="4,0,0,0"
+                                                  WindowChrome.IsHitTestVisibleInChrome="True"/>
+                    </StackPanel>
+
+                    <!-- 中间：留白用于拖拽窗口，可按需显示软件标题 -->
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}"
+                               Foreground="#888888"
+                               FontSize="12"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               IsHitTestVisible="False"/>
+
+                    <!-- 右侧：Play/Build 按钮 + 最小化/最大化/关闭 -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <lc:IconButton Width="20" Height="20" Margin="5,0,5,0"
+                                       PathData="{StaticResource GeoPlay}" Foreground="#AAAAAA"
+                                       WindowChrome.IsHitTestVisibleInChrome="True"
+                                       Click="Play" />
+                        <lc:IconButton Width="20" Height="20" Margin="5,0,8,0"
+                                       PathData="{StaticResource GeoHammer}" Foreground="#AAAAAA"
+                                       WindowChrome.IsHitTestVisibleInChrome="True"
+                                       Click="Build" />
+
+                        <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="2,6,4,6" Background="#3E3E42"/>
+
+                        <!-- 最小化 -->
+                        <Button Style="{StaticResource CaptionButtonStyle}" Click="MinimizeWindow" ToolTip="Minimize">
+                            <Path Data="M 0,5 L 10,5" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1" SnapsToDevicePixels="True"/>
+                        </Button>
+
+                        <!-- 最大化 / 还原（根据 WindowState 自动切换图标） -->
+                        <Button Style="{StaticResource CaptionButtonStyle}" Click="MaximizeRestoreWindow">
+                            <Path Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1" SnapsToDevicePixels="True">
+                                <Path.Style>
+                                    <Style TargetType="Path">
+                                        <Setter Property="Data" Value="M 0,0 L 10,0 L 10,10 L 0,10 Z"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized">
+                                                <Setter Property="Data" Value="M 2,2 L 2,0 L 10,0 L 10,8 L 8,8 M 0,2 L 8,2 L 8,10 L 0,10 Z"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Path.Style>
+                            </Path>
+                        </Button>
+
+                        <!-- 关闭 -->
+                        <Button Style="{StaticResource CloseCaptionButtonStyle}" Click="CloseWindow" ToolTip="Close">
+                            <Path Data="M 0,0 L 10,10 M 10,0 L 0,10" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <dock:DockingManager  Grid.Row="1" x:Name="dockingManager" AllowDrop="True" Drop="dockingManager_Drop">
+                <dock:DockingManager.Theme>
+                    <dockThemes:Vs2013DarkTheme/>
+                </dock:DockingManager.Theme>
+                <dock:DockingManager.Resources>
+                    <Style TargetType="{x:Type dock:AnchorablePaneTitle}">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type dock:AnchorablePaneTitle}">
+                                    <!-- 非激活状态背景：#252526 -->
+                                    <Border x:Name="Bd" Background="#252526" BorderBrush="#333337" BorderThickness="0,0,0,1" Height="24" Padding="8,0,4,0">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- 标题文字：去掉原本右侧整行点阵 -->
+                                            <TextBlock x:Name="TitleText"
+                                                Grid.Column="0"
+                                                Text="{Binding Model.Title, RelativeSource={RelativeSource TemplatedParent}}"
+                                                Foreground="#BDBDC2"
+                                                FontSize="12"
+                                                VerticalAlignment="Center"
+                                                TextTrimming="CharacterEllipsis"/>
+
+                                            <!-- 自动隐藏图钉按钮（不需要图钉可删掉或设 Visibility="Collapsed"） -->
+                                            <Button x:Name="PART_AutoHidePin"
+                                                Grid.Column="1"
+                                                Style="{StaticResource PaneTitleButtonStyle}"
+                                                Command="{Binding LayoutItem.AutoHideCommand, RelativeSource={RelativeSource TemplatedParent}}"
+                                                Visibility="{Binding IsEnabled, RelativeSource={RelativeSource Self}, Mode=OneWay, Converter={StaticResource DockBoolToVis}}">
+                                                    <Path Data="M3,1 H7 V5 L8,6.5 V7.5 H5.5 V10.5 H4.5 V7.5 H2 V6.5 L3,5 Z"
+                                                    Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                                    Width="10" Height="11" Stretch="Uniform"/>
+                                            </Button>
+
+                                            <!-- 关闭按钮 -->
+                                            <Button x:Name="PART_HidePin"
+                                                Grid.Column="2"
+                                                Style="{StaticResource PaneTitleButtonStyle}"
+                                                Command="{Binding LayoutItem.HideCommand, RelativeSource={RelativeSource TemplatedParent}}"
+                                                Visibility="{Binding IsEnabled, RelativeSource={RelativeSource Self}, Mode=OneWay, Converter={StaticResource DockBoolToVis}}">
+                                                    <Path Data="M0,0 L8,8 M8,0 L0,8"
+                                                    Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                                    StrokeThickness="1.2"
+                                                    SnapsToDevicePixels="True"/>
+                                            </Button>
+                                        </Grid>
+                                    </Border>
+
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+
+                        <!-- 顺便隐藏主视口 SceneEditor 上方那条多余的空白标题栏 -->
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Model.ContentId, RelativeSource={RelativeSource Self}}" Value="SceneEditor">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </dock:DockingManager.Resources>
+
+                <dock:LayoutRoot>
+                    <dock:LayoutPanel Orientation="Horizontal">
+                        <dock:LayoutAnchorablePaneGroup Orientation="Vertical" DockWidth="1*" DockMinWidth="100">
+                            <dock:LayoutAnchorablePane>
+                                <dock:LayoutAnchorable Title="{ext:L Editor_Scene_Tree}" ContentId="hierarchy">
+                                    <controls:SceneTreeControl x:Name="HierarchyTree">
+                                    </controls:SceneTreeControl>
+                                </dock:LayoutAnchorable>
+                            </dock:LayoutAnchorablePane>
+                            <dock:LayoutAnchorablePane >
+                                <dock:LayoutAnchorable Title="{ext:L Editor_Res_Tree}" ContentId="project">
+                                    <controls:FileTreeControl x:Name="FileHierarchyTree">
+                                    </controls:FileTreeControl>
+                                </dock:LayoutAnchorable>
+                            </dock:LayoutAnchorablePane>
+
+                        </dock:LayoutAnchorablePaneGroup>
+
+                        <dock:LayoutAnchorablePaneGroup Orientation="Vertical" DockWidth="3*">
+
+                            <dock:LayoutAnchorablePane DockHeight="3*">
+                                <dock:LayoutAnchorable  CanClose="False" ContentId="SceneEditor">
+                                    <controls:SceneEditorControl x:Name="SceneEditor" />
+                                </dock:LayoutAnchorable>
+                            </dock:LayoutAnchorablePane>
+
+                            <dock:LayoutAnchorablePane DockHeight="1*">
+                                <dock:LayoutAnchorable Title="{ext:L Editor_Anima_Tool}" IsVisible="False" CanHide="True" ContentId="anima_tool">
+                                    <controls:AnimationEditor x:Name="animation_editor" ></controls:AnimationEditor>
+                                </dock:LayoutAnchorable>
+                            </dock:LayoutAnchorablePane>
+
+                            <dock:LayoutAnchorablePane DockHeight="1*">
+                                <dock:LayoutAnchorable Title="{ext:L Editor_Log_Output}" CanClose="False" ContentId="ConsoleOutput" >
+                                    <controls:LoggerControl x:Name="LoggerConsole"></controls:LoggerControl>
+                                </dock:LayoutAnchorable>
+                            </dock:LayoutAnchorablePane>
+
+                        </dock:LayoutAnchorablePaneGroup>
+
+
+                        <!-- 右侧面板：放置属性设置 -->
+                        <dock:LayoutAnchorablePane DockWidth="400" DockMinWidth="400" >
+                            <dock:LayoutAnchorable Title="{ext:L Editor_Inspector}" ContentId="inspector">
+                                <controls:InspectorControl x:Name="Inspector" ></controls:InspectorControl>
+                            </dock:LayoutAnchorable>
+                        </dock:LayoutAnchorablePane>
+
+                        <dock:LayoutAnchorablePane DockWidth="400" DockMinWidth="400" >
+                            <dock:LayoutAnchorable Title="{ext:L Editor_Inspector}" ContentId="inspector2">
+                                <controls:InspectorControl x:Name="Inspector2" ></controls:InspectorControl>
+                            </dock:LayoutAnchorable>
+                        </dock:LayoutAnchorablePane>
+
+                    </dock:LayoutPanel>
+                </dock:LayoutRoot>
+            </dock:DockingManager>
+        </Grid>
+    </Border>
+</Window>

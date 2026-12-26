@@ -1,0 +1,94 @@
+﻿<UserControl x:Class="LazyCat.Editor.Controls.UndoHistoryBarControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:lc="clr-namespace:LazyCat.Editor.Controls"
+             xmlns:ext="clr-namespace:LazyCat.Editor.Exts"
+             mc:Ignorable="d" 
+             VerticalAlignment="Center">
+
+    <UserControl.Resources>
+        <!-- 悬浮窗样式：暗黑风格卡片 -->
+        <Style x:Key="HistoryToolTipStyle" TargetType="ToolTip">
+            <Setter Property="Background" Value="#252526"/>
+            <Setter Property="BorderBrush" Value="#3E3E42"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="HasDropShadow" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToolTip">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+        <!-- 撤销按钮 (如果有对应的矢量图标可以直接换成 PathData="{StaticResource GeoUndo}") -->
+        <lc:IconButton x:Name="BtnUndo" Width="20" Height="20" Margin="2,0" PathData="{StaticResource GeoUndo}"
+                       ToolTip="{ext:L Key=Editor_UndoHistoryBarControl_Undo}" Foreground="#AAAAAA" Click="OnUndoClick" />
+
+        <!-- 重做按钮 -->
+        <lc:IconButton x:Name="BtnRedo" Width="20" Height="20" Margin="2,0" PathData="{StaticResource GeoRedo}"
+                       ToolTip="{ext:L Key=Editor_UndoHistoryBarControl_Redo}" Foreground="#AAAAAA" Click="OnRedoClick" />
+
+        <!-- 最近操作信息 Label / TextBlock -->
+        <Border Background="Transparent" 
+                Cursor="Help"
+                Margin="6,0,0,0"
+                Padding="4,2"
+                VerticalAlignment="Center">
+
+            <TextBlock x:Name="TxtLatestAction" 
+                       Text="{ext:L Key=Editor_UndoHistoryBarControl_NoHis}"
+                       Foreground="#888888" 
+                       FontSize="11"
+                       MaxWidth="130"
+                       TextTrimming="CharacterEllipsis" 
+                       VerticalAlignment="Center"/>
+
+            <!-- 鼠标悬停时的历史记录浮窗 -->
+            <Border.ToolTip>
+                <ToolTip Style="{StaticResource HistoryToolTipStyle}">
+                    <StackPanel MinWidth="160" MaxHeight="300">
+                        <TextBlock Text="{ext:L Key=Editor_UndoHistoryBarControl_His}" Foreground="#007ACC" FontWeight="Bold" FontSize="11" Margin="4,2,4,6"/>
+
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <ItemsControl x:Name="ListHistory">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="4,2" Margin="0,1">
+                                            <StackPanel Orientation="Horizontal">
+                                                <!-- 指针标记 -->
+                                                <TextBlock x:Name="MarkIcon" Text="• " Foreground="#CCCCCC" FontSize="10" VerticalAlignment="Center"/>
+                                                <!-- 步骤描述 -->
+                                                <TextBlock x:Name="TxtItem" Text="{Binding Info}" FontSize="11" Foreground="#CCCCCC"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <DataTemplate.Triggers>
+                                            <!-- Type = 1 代表重做项 (已撤销)，置灰并加中划线 -->
+                                            <DataTrigger Binding="{Binding Type}" Value="1">
+                                                <Setter TargetName="TxtItem" Property="Foreground" Value="#666666"/>
+                                                <Setter TargetName="TxtItem" Property="TextDecorations" Value="Strikethrough"/>
+                                                <Setter TargetName="MarkIcon" Property="Foreground" Value="#666666"/>
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </StackPanel>
+                </ToolTip>
+            </Border.ToolTip>
+        </Border>
+    </StackPanel>
+</UserControl>

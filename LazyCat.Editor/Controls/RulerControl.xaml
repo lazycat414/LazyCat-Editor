@@ -1,0 +1,109 @@
+﻿<UserControl x:Class="LazyCat.Editor.Controls.RulerControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:LazyCat.Editor.Controls"
+             mc:Ignorable="d" 
+             Height="40" 
+             d:DesignWidth="800"
+             ClipToBounds="True">
+    <UserControl.Resources>
+        <!-- 滑块 (Thumb) 的样式 -->
+        <Style x:Key="ScrollBarThumbStyle" TargetType="Thumb">
+            <Setter Property="OverridesDefaultStyle" Value="true"/>
+            <Setter Property="IsTabStop" Value="false"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Thumb">
+                        <!-- 滑块颜色和圆角 -->
+                        <Border x:Name="rectangle"
+                            Background="#666666" 
+                            CornerRadius="3"
+                            Height="6" 
+                            VerticalAlignment="Center"
+                            Margin="0,2"/>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="rectangle" Property="Background" Value="#888888"/>
+                            </Trigger>
+                            <Trigger Property="IsDragging" Value="True">
+                                <Setter TargetName="rectangle" Property="Background" Value="#AAAAAA"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 滚动条 (ScrollBar) 的整体样式 -->
+        <Style x:Key="ModernScrollBar" TargetType="ScrollBar">
+            <Setter Property="Stylus.IsPressAndHoldEnabled" Value="false"/>
+            <Setter Property="Stylus.IsFlicksEnabled" Value="false"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Width" Value="Auto"/>
+            <Setter Property="Height" Value="10"/>
+            <!-- 这里控制整体高度 -->
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid x:Name="Bg" Background="Transparent" SnapsToDevicePixels="true">
+                            <!-- 轨道部分 -->
+                            <Track x:Name="PART_Track" IsDirectionReversed="False" IsEnabled="{TemplateBinding IsEnabled}">
+                                <!-- 去掉两端的箭头按钮，只保留中间的滑块 -->
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="{x:Static ScrollBar.PageLeftCommand}" Opacity="0" Focusable="False"/>
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="{x:Static ScrollBar.PageRightCommand}" Opacity="0" Focusable="False"/>
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Style="{StaticResource ScrollBarThumbStyle}" />
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <!-- 标尺和游标区 -->
+            <RowDefinition Height="18" />
+            <!-- 滚动条区 -->
+        </Grid.RowDefinitions>
+
+        <!-- 1. 标尺渲染与交互区 -->
+        <Canvas x:Name="RulerCanvas" Grid.Row="0" Background="Transparent"
+                MouseDown="OnRulerMouseDown" 
+                MouseMove="OnRulerMouseMove" 
+                MouseUp="OnRulerMouseUp"
+                SizeChanged="OnRulerSizeChanged">
+
+            <!-- 游标 (Playhead) -->
+            <Path x:Name="Playhead" Fill="#999999" Stroke="White" StrokeThickness="0.5">
+                <Path.Data>
+                    <PathGeometry>
+                        <PathFigure StartPoint="-4,0" IsClosed="True">
+                            <LineSegment Point="4,0" />
+                            <LineSegment Point="4,10" />
+                            <LineSegment Point="0,18" />
+                            <LineSegment Point="-4,10" />
+                        </PathFigure>
+                    </PathGeometry>
+                </Path.Data>
+            </Path>
+
+        </Canvas>
+
+        <ScrollBar x:Name="HorizontalScrollBar" 
+           Grid.Row="1" 
+           Orientation="Horizontal" 
+           Minimum="0"
+           Height="12"
+           Style="{StaticResource ModernScrollBar}"
+           Scroll="OnScrollBarScroll"/>
+    </Grid>
+</UserControl>

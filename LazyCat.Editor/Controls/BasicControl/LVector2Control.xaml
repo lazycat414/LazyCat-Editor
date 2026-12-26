@@ -1,0 +1,31 @@
+﻿<UserControl x:Class="LazyCat.Editor.Controls.LVector2Control"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:LazyCat.Editor.Controls"
+             mc:Ignorable="d" 
+             d:MaxHeight="20"
+             x:Name="Root">
+    <StackPanel Orientation="Horizontal">
+        <TextBlock Style="{StaticResource PropertyItemHeaderStyle}" />
+        <!-- X -->
+        <StackPanel Orientation="Horizontal" Margin="2">
+            <TextBlock Text="X" Foreground="#FF4444" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,4,0"/>
+            <Grid>
+                <local:SyncSafeTextBoxL IsScrollEnabled="True" Text="{Binding TextX, ElementName=Root, UpdateSourceTrigger=PropertyChanged}"  Width="50"/>
+                <local:IconButton PathData="{StaticResource GeoReset}" Visibility="{Binding IsEnabled,Converter={StaticResource BoolToVis}}" HorizontalAlignment="Right"  Width="15" Height="15" ToolTip="Reset" Click="ResetX" />
+            </Grid>
+        </StackPanel>
+
+        <!-- Y -->
+        <StackPanel Orientation="Horizontal" Margin="2">
+            <TextBlock Text="Y" Foreground="#44FF44" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,4,0"/>
+            <Grid>
+                <local:SyncSafeTextBoxL IsScrollEnabled="True" Text="{Binding TextY, ElementName=Root, UpdateSourceTrigger=PropertyChanged}"  Width="50"/>
+                <local:IconButton PathData="{StaticResource GeoReset}" Visibility="{Binding IsEnabled,Converter={StaticResource BoolToVis}}" HorizontalAlignment="Right"  Width="15" Height="15" ToolTip="Reset" Click="ResetY" />
+            </Grid>
+        </StackPanel>
+
+    </StackPanel>
+</UserControl>

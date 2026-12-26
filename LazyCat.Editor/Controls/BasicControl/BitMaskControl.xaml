@@ -1,0 +1,37 @@
+﻿<UserControl x:Class="LazyCat.Editor.Controls.BitMaskControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:LazyCat.Editor.Controls"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" 
+             Style="{StaticResource PropertyItemStyle}"
+             x:Name="root">
+    <StackPanel Width="350" HorizontalAlignment="Left">
+        <TextBlock Style="{StaticResource PropertyItemHeaderStyle}" Margin="0,0,10,5" />
+        <ItemsControl x:Name="itemsControl">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Columns="10"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <CheckBox IsChecked="{Binding IsChecked}" 
+                          Style="{StaticResource LayerCheckBoxStyle}"
+                          Height="20" Width="Auto"
+                          ToolTip="{Binding Name}">
+                         <TextBlock Text="{Binding ShowIndex}" 
+                               FontSize="10" 
+                               VerticalAlignment="Center" 
+                               HorizontalAlignment="Center"/>
+                    </CheckBox>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+    </StackPanel>
+
+</UserControl>

@@ -1,0 +1,1083 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>LazyCat.Reqs</name>
+  </assembly>
+  <members>
+    <member name="T:LazyCat.Reqs.AddComponentReq">
+      <summary>新增元件的要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AddComponentReq.scene_id">
+      <summary>場景識別碼。若省略，則使用目前作用中的場景。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AddComponentReq.node_id">
+      <summary>目標節點的識別碼。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AddComponentReq.component_type">
+      <summary>元件類型名稱。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.CopyComponentReq">
+      <summary>複製元件的要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyComponentReq.scene_id">
+      <summary>場景識別碼。若省略，則使用目前作用中的場景。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyComponentReq.node_id">
+      <summary>目標節點的識別碼。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyComponentReq.copy_source">
+      <summary>複製來源資訊。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.AnimaRecordReq">
+      <summary>動畫錄製與編輯操作的要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.mode">
+      <summary>操作模式：
+            0 open, 1 begin, 2 stop, 3 set frame, 4 getdata, 5 del track,
+            6 del kf, 7 move, 8 copy, 9 change inter, 10 new kf, 11 change fps,
+            12 open anima_edior, 13 close anima_edior</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.scene_id">
+      <summary>模式 1 (必填)：場景識別碼。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.node_id">
+      <summary>模式 1 (必填)：錄製目標節點的識別碼。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.frame">
+      <summary>模式 3 (必填)：時間軸影格指標。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.anima_rid">
+      <summary>模式 0 (必填)：要開啟的動畫資源 RID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.version">
+      <summary>模式 4 (必填)：用戶端版本編號 (用於增量擷取)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.kfs">
+      <summary>模式 6、7、8、10 (必填)：要操作的關鍵影格標記陣列。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.path">
+      <summary>模式 5、9 (必填)：軌道屬性路徑。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.delta">
+      <summary>模式 7 (必填)：影格偏移量。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.inter">
+      <summary>模式 9 (必填)：關鍵影格插值模式。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.fps">
+      <summary>模式 11 (必填)：影格速率。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordReq.dur">
+      <summary>模式 11 (必填)：持續時間。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.AnimaRecordReq.WorkonPlayMode">
+      <summary>在執行模式 (Play Mode) 下無法使用。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.AnimaRecordRes">
+      <summary>動畫錄製與編輯操作的回應。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordRes.mode">
+      <summary>對應的操作模式：
+            0 open, 1 begin, 2 stop, 3 set frame, 4 getdata, 5 del track,
+            6 del kf, 7 move, 8 copy, 9 change inter, 10 new kf, 11 change fps,
+            12 open anima_edior, 13 close anima_edior</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordRes.data">
+      <summary>模式 4 的輸出：錄製檢視資料。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.AnimaRecordRes.recording">
+      <summary>模式 4 的輸出：目前是否處於錄製狀態。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.CopyNodeReq">
+      <summary>跨場景或同場景複製節點的要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyNodeReq.sou_scene_id">
+      <summary>來源場景識別碼。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyNodeReq.sou_node_id">
+      <summary>來源節點識別碼。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyNodeReq.to_scene_id">
+      <summary>目標場景識別碼。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CopyNodeReq.to_parent_id">
+      <summary>目標父節點識別碼。若省略，則掛載至目標場景的根節點。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.CreateUIReq">
+      <summary>建立 UI 節點的要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CreateUIReq.scene_id">
+      <summary>場景識別碼。若省略，則使用目前作用中的場景。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CreateUIReq.parent_node_id">
+      <summary>父節點識別碼。若省略，則掛載至場景的根節點。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CreateUIReq.type">
+      <summary>UI 控制項類型代號：
+            0 UIImage, 1 UICheckbox, 2/10 UISlider, 3 UITextBox, 4 UIScrollView,
+            5 UIDropdown, 6 UILabel, 7 UIPanel, 8 VerticalScrollBar, 9 HorizontalScrollBar, 11 UIButton</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.CreateUIRes">
+      <summary>建立 UI 節點的回應。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.CreateUIRes.new_node_id">
+      <summary>建立成功時傳回的新節點識別碼。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetSubTreeReq">
+      <summary>取得節點子樹階層結構的要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetSubTreeReq.scene_id">
+      <summary>場景識別碼。若省略，則使用目前作用中的場景。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetSubTreeReq.root_node">
+      <summary>要取得的起始根節點識別碼。若省略，則取得整個場景樹狀結構。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetSubTreeReq.max_depth">
+      <summary>最大遞迴深度。若省略或為 -1，則使用最大深度。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetSubTreeRes">
+      <summary>取得節點子樹階層結構的回應。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetSubTreeRes.scene_id">
+      <summary>所屬場景識別碼。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetSubTreeRes.node">
+      <summary>子樹根節點 DTO。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetNodeDetailReq">
+      <summary>取得節點詳細資訊的要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodeDetailReq.node_path">
+      <summary>目標節點路徑。node_id 與 node_path 二選一。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodeDetailReq.scene_id">
+      <summary>場景識別碼。若省略，則使用目前作用中的場景。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetNodeDetailRes">
+      <summary>取得節點詳細資訊的回應。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodeDetailRes.detail">
+      <summary>節點詳細資訊 DTO。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.HierarchyMoveType">
+      <summary>節點移動的相對模式。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.HierarchyMoveType.Before">
+      <summary>移至目標節點之前 (同層級向前插入)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.HierarchyMoveType.After">
+      <summary>移至目標節點之後 (同層級向後插入)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.HierarchyMoveType.Inside">
+      <summary>移入目標節點內部 (成為最後一個子節點)。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.HierarchyNodeDto">
+      <summary>樹狀階層 DTO (用於主控台、AI 及局部階層顯示)。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.HierarchyNodeDto.node_id">
+      <summary>節點識別碼。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.HierarchyNodeDto.path">
+      <summary>節點在場景中的階層路徑。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.HierarchyNodeDto.is_ui_node">
+      <summary>是否為 UI 節點。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.HierarchyNodeDto.children">
+      <summary>子節點清單 (為 null 時不予序列化)。</summary>
+    </member>
+    <member name="M:LazyCat.Reqs.HierarchyNodeDto.#ctor">
+      <summary>預設建構函式。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.MoveNodeSnapshot">
+      <summary>移動節點的現場快照資料 (供 Undo/Redo 精確還原)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.scene_id">
+      <summary>所屬場景識別碼。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.move_type">
+      <summary>移動的相對模式。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.tar_node_id">
+      <summary>目標參考節點識別碼。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.moved_node_ids">
+      <summary>被移動節點的識別碼清單。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.old_parents">
+      <summary>移動前各節點對應的原始父節點識別碼清單。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.old_next_siblings">
+      <summary>移動前各節點對應的原始下一個同層級節點識別碼清單 (用於精確還原排序位置)。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeSnapshot.old_local_scales">
+      <summary>移動前各節點對應的原始區域縮放值。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.NodeDetailDto">
+      <summary>節點詳細資料 DTO。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeDetailDto.node_id">
+      <summary>節點識別碼。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeDetailDto.name">
+      <summary>節點名稱。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeDetailDto.path">
+      <summary>節點階層路徑。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeDetailDto.components">
+      <summary>節點上掛載的元件資料清單。</summary>
+    </member>
+    <member name="M:LazyCat.Reqs.NodeDetailDto.#ctor(LazyCat.Core.Node,System.String)">
+      <summary>根據節點執行個體與路徑初始化節點詳細資料 DTO。</summary>
+      <param name="node">來源節點物件。</param>
+      <param name="path">節點路徑。</param>
+    </member>
+    <member name="T:LazyCat.Reqs.ComData">
+      <summary>元件資料 DTO。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ComData.com_name">
+      <summary>元件類型名稱。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ComData.com_id">
+      <summary>元件識別碼。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ComData.pros">
+      <summary>元件屬性資料清單。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ProData">
+      <summary>屬性資料 DTO。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ProData.path">
+      <summary>屬性路徑或名稱。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ProData.type">
+      <summary>屬性資料類型名稱。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ProData.value">
+      <summary>屬性目前的值。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetOpenedSceneReq">
+      <summary>取得目前已開啟場景清單的要求。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetOpenedSceneRes">
+      <summary>取得目前已開啟場景清單的回應。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetOpenedSceneRes.scenes">
+      <summary>已開啟場景的基本資訊清單。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetOpenedSceneRes.active_scene_id">
+      <summary>目前作用中的主場景 ID</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SceneBasicInfo">
+      <summary>場景基本資訊</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneBasicInfo.scene_id">
+      <summary>場景 ID</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneBasicInfo.name">
+      <summary>場景名稱</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneBasicInfo.AnyChanged">
+      <summary>場景是否有未儲存的變更</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceDetailReq">
+      <summary>取得資源詳細資訊的要求</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetResourceDetailReq.res_id">
+      <summary>目標資源 ID</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceDetailRes">
+      <summary>取得資源詳細資訊的回應</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetResourceDetailRes.detail">
+      <summary>資源詳細資訊 DTO</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceListReq">
+      <summary>取得資源清單的要求</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetResourceListReq.res_type">
+      <summary>指定篩選的資源類型</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetResourceListReq.search">
+      <summary>搜尋關鍵字</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceListRes">
+      <summary>取得資源清單的回應</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetResourceListRes.list">
+      <summary>符合條件的資源項目清單</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceDirReq">
+      <summary>取得資源資料夾清單的要求</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ResourceItemDto">
+      <summary>資源清單項目 DTO</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceItemDto.res_id">
+      <summary>資產 ID</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceItemDto.name">
+      <summary>資源名稱</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceItemDto.path">
+      <summary>資源相對路徑</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceItemDto.res_type">
+      <summary>資源類型</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ResourceDetailDto">
+      <summary>資源詳細資訊 DTO</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceDetailDto.res_id">
+      <summary>資產 ID</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceDetailDto.name">
+      <summary>資源名稱</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceDetailDto.res_type">
+      <summary>資源類型</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceDetailDto.pros">
+      <summary>資源屬性清單</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ImportTexture2DArrayReq">
+      <summary>匯入 Texture2DArray 紋理陣列資源的要求</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DArrayReq.urls">
+      <summary>來源圖片檔案路徑；多張時以逗號 `,` 分隔</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DArrayReq.save">
+      <summary>儲存路徑（res url）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DArrayReq.size">
+      <summary>紋理尺寸</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DArrayReq.sync">
+      <summary>是否以同步阻塞模式匯入；用於連續執行多條指令時，確保後續命令所依賴的匯入已先完成</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.ImportTexture2DArrayReq.WorkonPlayMode">
+      <summary>執行模式（Play Mode）下無法使用</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ImportTexture2DReq">
+      <summary>匯入 2D 紋理的要求（type = 0）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DReq.path">
+      <summary>來源圖片檔案路徑</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DReq.save">
+      <summary>儲存路徑（res url）；path 已位於專案資源目錄內時可省略（預設於相同路徑產生 .res），為外部路徑時必填</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportTexture2DReq.sync">
+      <summary>是否以同步阻塞模式匯入</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ImportAudioReq">
+      <summary>匯入音訊資源的要求（type = 1）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportAudioReq.path">
+      <summary>來源音訊檔案路徑</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportAudioReq.save">
+      <summary>儲存路徑（res url）；path 已位於專案資源目錄內時可省略（預設於相同路徑產生 .res），為外部路徑時必填</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportAudioReq.sync">
+      <summary>是否以同步阻塞模式匯入</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ImportSkyboxReq">
+      <summary>匯入天空盒資源的要求（type = 2）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportSkyboxReq.urls">
+      <summary>來源圖片檔案路徑；多張時以半形逗號 , 分隔</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportSkyboxReq.save">
+      <summary>儲存路徑（res url）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportSkyboxReq.ibl">
+      <summary>是否產生環境光資源（IBL）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportSkyboxReq.sync">
+      <summary>是否以同步阻塞模式匯入</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ImportMeshReq">
+      <summary>匯入網格模型的要求（type = 3）。儲存為預製件，材質匯入為引擎 PBR 材質；單一節點僅支援單一 mesh</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportMeshReq.path">
+      <summary>來源模型檔案路徑（例如 D:/model.glb）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportMeshReq.save_dir">
+      <summary>儲存目錄 res_url（例如 res://Resources/NewPrefab001）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportMeshReq.mesh_optimize_target_error">
+      <summary>網格最佳化目標誤差（為 0 或省略時不進行額外減面，實際行為依匯入器約定而定）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportMeshReq.sync">
+      <summary>是否以同步阻塞模式匯入</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ImportFontReq">
+      <summary>匯入字型資源的要求（type = 4）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportFontReq.path">
+      <summary>來源字型檔案路徑</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportFontReq.save">
+      <summary>儲存路徑（res url）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ImportFontReq.sync">
+      <summary>是否以同步阻塞模式匯入</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SimplifyMeshReq">
+      <summary>網格簡化（縮減三角面）的要求（type = 6）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SimplifyMeshReq.rid">
+      <summary>目標 Mesh 資源的資產 ID</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SimplifyMeshReq.mesh_optimize_target_error">
+      <summary>網格簡化目標誤差</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SimplifyMeshReq.sync">
+      <summary>是否以同步阻塞模式執行</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.LookAtReq">
+      <summary>編輯器視口聚焦（LookAt）指定節點的要求</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LookAtReq.scene_id">
+      <summary>場景 ID；省略時退回目前作用中的場景</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LookAtReq.node_id">
+      <summary>目標節點 ID</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.LookAtRes">
+      <summary>編輯器視口聚焦（LookAt）的回應</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LookAtRes.pos">
+      <summary>相機的新位置</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LookAtRes.scene_id">
+      <summary>所屬場景 ID</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.MoveNodeReq">
+      <summary>移動節點階層位置的要求（支援復原/重做）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeReq.scene_id">
+      <summary>場景 ID；省略時退回目前作用中的場景</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeReq.node_ids">
+      <summary>要移動的節點 ID 陣列</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeReq.tar_node_id">
+      <summary>目標參考節點 ID</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.MoveNodeReq.type">
+      <summary>移動相對模式：Before 1、After 2、Inside 3</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.MoveNodeReq.LazyCat#Core#IUndoType#Info">
+      <summary>復原記錄的描述資訊</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.NodeCURD">
+      <summary>節點新增、刪除與修改（CRUD）的要求</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeCURD.mode">
+      <summary>操作模式：0 create、2 remove</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeCURD.scene_id">
+      <summary>場景 ID；省略時退回目前作用中的場景</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeCURD.node_id">
+      <summary>模式 2（必填）：目標節點 ID</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeCURD.parent_node_id">
+      <summary>模式 0（必填）：父節點 ID</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.NodeCURD.is_ui_node">
+      <summary>模式 0（必填）：是否為 UI 節點</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.PackageReq">
+      <summary>資源包匯出/匯入的要求</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PackageReq.mode">
+      <summary>操作模式：0 export（匯出）、1 import（匯入）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PackageReq.files">
+      <summary>模式 0、1 通用：涉及的檔案清單</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PackageReq.config">
+      <summary>模式 1 專用：匯入設定</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PackageReq.package_path">
+      <summary>模式 1 專用：匯入來源套件路徑</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PackageReq.export_path">
+      <summary>模式 0 專用：匯出目標完整路徑</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.PackageReq.WorkonPlayMode">
+      <summary>執行模式（Play Mode）下無法使用</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RaycastReq">
+      <summary>視口射線檢測的要求</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RaycastReq.scene_id">
+      <summary>場景 ID；省略時退回目前作用中的場景</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RaycastReq.uv">
+      <summary>正規化視口座標（UV）</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RaycastRes">
+      <summary>視口射線檢測的回應</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RaycastRes.node_ids">
+      <summary>射線命中的節點 ID 清單</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RemoveComponentReq">
+      <summary>移除節點元件的要求</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RemoveComponentReq.scene_id">
+      <summary>場景 ID；省略時退回目前作用中的場景</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RemoveComponentReq.node_id">
+      <summary>節點 ID</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RemoveComponentReq.component_id">
+      <summary>要移除的元件 ID</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SaveAsPrefabReq">
+      <summary>將節點儲存為預製件（Prefab）的要求</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SaveAsPrefabReq.save_path">
+      <summary>預製體的儲存路徑，例如 "Prefabs/UI/Dialog.prefab"。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SaveAsPrefabReq.scene_id">
+      <summary>場景 ID；省略時退回至目前作用中的場景。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SaveAsPrefabReq.node_id">
+      <summary>目標節點 ID（node_id 與 node_path 擇一使用）。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SaveAsPrefabReq.node_path">
+      <summary>目標節點路徑（node_id 與 node_path 擇一使用）。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.SaveAsPrefabReq.WorkonPlayMode">
+      <summary>在執行模式（Play Mode）下無法使用。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.InstancePrefabReq">
+      <summary>中斷連結／解包預製體執行個體（Unpack / Instance）的要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.InstancePrefabReq.scene_id">
+      <summary>場景 ID；省略時退回至目前作用中的場景。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.InstancePrefabReq.node_id">
+      <summary>目標預製體執行個體的節點 ID。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.InstancePrefabReq.WorkonPlayMode">
+      <summary>在執行模式（Play Mode）下無法使用。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RevertPrefabInstanceReq">
+      <summary>還原預製體執行個體變更（Revert）的要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RevertPrefabInstanceReq.scene_id">
+      <summary>場景 ID；省略時退回至目前作用中的場景。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RevertPrefabInstanceReq.node_id">
+      <summary>目標預製體執行個體的節點 ID。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.RevertPrefabInstanceReq.WorkonPlayMode">
+      <summary>在執行模式（Play Mode）下無法使用。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.OpenPrefabReq.prefab_rid">
+      <summary>預製體資源 ID。預製體本身也是場景，因此 prefab_rid = scene_id。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SceneReq">
+      <summary>場景狀態操作要求（儲存、關閉、設為作用中、開啟）；預製體亦屬於場景。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneReq.mode">
+      <summary>操作模式：1 儲存場景、2 關閉、3 設為作用中、4 開啟。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneReq.scene_id">
+      <summary>模式 1、2、3、4 使用：場景 ID（為 0 時自動退回至目前作用中的場景）。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneReq.active">
+      <summary>僅模式 4 適用：載入後是否立即設為目前的主場景。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SceneReq.save_all">
+      <summary>僅模式 1 適用：是否儲存所有已開啟的場景。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.SceneReq.WorkonPlayMode">
+      <summary>在執行模式（Play Mode）下無法使用。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SelectNodeReq">
+      <summary>選取節點的要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SelectNodeReq.main">
+      <summary>要選取的節點 ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SelectNodeReq.scene_id">
+      <summary>場景 ID；省略時退回至目前作用中的場景。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SetNodePropertyReq">
+      <summary>修改節點或元件屬性值的要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetNodePropertyReq.scene_id">
+      <summary>場景 ID；省略時退回至目前作用中的場景。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetNodePropertyReq.prop_path">
+      <summary>目標屬性路徑。當 node_id 有效時，節點部分可為任意名稱，例如 AnyName&lt;Node&gt;Name。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetNodePropertyReq.val_type">
+      <summary>值的資料類型。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetNodePropertyReq.val">
+      <summary>序列化後的新屬性值字串。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SetResPropertyReq">
+      <summary>修改資源資產屬性值的要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetResPropertyReq.res_path">
+      <summary>目標資源路徑。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetResPropertyReq.pro_name">
+      <summary>屬性名稱。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetResPropertyReq.container_name">
+      <summary>所屬容器／子物件名稱（選用）。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetResPropertyReq.val_type">
+      <summary>值的資料類型。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetResPropertyReq.val">
+      <summary>序列化後的新屬性值字串。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SpawnAssetReq">
+      <summary>在場景中執行個體化／產生資產節點的要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.scene_id">
+      <summary>目標場景 ID；省略時退回至目前作用中的場景。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.asset_path">
+      <summary>要產生的資產路徑陣列，例如 "res://Resources/Prefabs/Monster.res"。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.parent_id">
+      <summary>掛接的父節點 ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.pos">
+      <summary>產生後的初始局部座標。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.use_mouse_pos">
+      <summary>是否以目前滑鼠所在的世界座標作為產生位置。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.move_to">
+      <summary>場景樹中移動對齊的目標參考節點 ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.move_type">
+      <summary>相對於 <see cref="F:LazyCat.Reqs.SpawnAssetReq.move_to" /> 的插入模式（對應 <see cref="T:LazyCat.Reqs.HierarchyMoveType" />）。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SpawnAssetRes">
+      <summary>在場景中產生資產節點的回應。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetRes.scene_id">
+      <summary>所屬場景 ID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetRes.new_res_node_id">
+      <summary>新產生節點的 ID。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.TagReq">
+      <summary>資源標籤與群組管理要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.TagReq.rid">
+      <summary>目標資源資產的 RID。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.TagReq.mode">
+      <summary>操作模式：0 新增標籤／群組、1 移除標籤、2 移除群組。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.TagReq.tag">
+      <summary>標籤名稱（模式 0／1 必填）。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.TagReq.group">
+      <summary>群組名稱（選用）。</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.TagReq.WorkonPlayMode">
+      <summary>在執行模式（Play Mode）下無法使用。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.UndoReq">
+      <summary>復原（Undo）操作要求。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RedoReq">
+      <summary>重做（Redo）操作要求。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GlobalShaderParaDto">
+      <summary>全域 Shader 參數資訊的 DTO。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GlobalShaderParaDto.name">
+      <summary>參數名稱。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GlobalShaderParaDto.glsl_type">
+      <summary>GLSL 參數類型名稱（如 float、vec3、sampler2D 等）。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GlobalShaderParaDto.buffer_type">
+      <summary>緩衝區類型：0 Uniform、1 UBO、2 SSBO。<see cref="T:LazyCat.Graphic.BufferType" /></summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GlobalShaderParaDto.value">
+      <summary>參數目前的值（紋理類型時為資源 LCID）。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GlobalShaderParaDto.value_type">
+      <summary>值的資料類型（與 glsl_type 相同；僅當 value 為紋理時為 LCID）。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetGlobalShaderParasReq">
+      <summary>取得可見全域 Shader 參數清單的要求。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetGlobalShaderParasRes">
+      <summary>取得可見全域 Shader 參數清單的回應。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetGlobalShaderParasRes.paras">
+      <summary>全域 Shader 參數清單。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.UpdateGlobalShaderParaReq">
+      <summary>新增、刪除或修改全域 Shader 參數的要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.UpdateGlobalShaderParaReq.mode">
+      <summary>操作模式：0 update（更新值）、1 create（新建）、2 remove（刪除）、3 save（儲存）。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.UpdateGlobalShaderParaReq.name">
+      <summary>模式 0、1、2 必填：全域 Shader 參數名稱。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.UpdateGlobalShaderParaReq.glsl_type">
+      <summary>模式 1 必填：Shader 參數的欄位類型（如 float、vec3、sampler2D 等；模式 0 無法變更既有參數的類型）。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.UpdateGlobalShaderParaReq.buffer_type">
+      <summary>模式 1 必填：緩衝區類型，0 Uniform、1 UBO、2 SSBO。<see cref="T:LazyCat.Graphic.BufferType" /></summary>
+    </member>
+    <member name="F:LazyCat.Reqs.UpdateGlobalShaderParaReq.value">
+      <summary>模式 0 必填／模式 1 選用：參數值的 JSON 字串（紋理時為資源 LCID；模式 1 省略時使用預設初始值）。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.UpdateGlobalShaderParaReq.value_type">
+      <summary>模式 0、1：值的資料類型（與 glsl_type 相同；僅當 value 為紋理時為 LCID）。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetLogReq">
+      <summary>取得記錄清單的要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetLogReq.level">
+      <summary>記錄層級篩選（-1 表示所有層級；建議預設為 -1，避免未傳入時落到 0）。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetLogReq.max_count">
+      <summary>單次傳回的最大筆數（建議伺服器端再施加上限保護，例如不超過 500）。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetLogReq.reverse">
+      <summary>是否以倒序傳回（預設 true：優先傳回最新的記錄）。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetLogRes">
+      <summary>取得記錄清單的回應。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetLogRes.logs">
+      <summary>傳回的記錄項目清單。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetLogRes.total_count">
+      <summary>目前緩衝區中的記錄總筆數（對應 ILogger.LogCount）。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.LogItemDto">
+      <summary>精簡後的記錄項目 DTO（已移除 Header/Remote 等純介面控制欄位）。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LogItemDto.caller_file">
+      <summary>呼叫位置（例如僅 Error/Warning 保留完整路徑，或可依需求裁剪）。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ClearLogReq">
+      <summary>清除主控台記錄的要求（對應 ILogger.Clear）。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.TypeItemDto">
+      <summary>類型項目的 DTO。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.TypeItemDto.name">
+      <summary>類型名稱。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.TypeItemDto.kind">
+      <summary>分類代號：
+            Component：0 指令碼 (Script)、1 其他元件；
+            Shader：0 RenderShaderScript、1 UIShaderScript、2 FullScreenShaderScript、3 ComputeShaderScript（不屬於上述分類時為 -1）。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetComponentTypesReq">
+      <summary>取得可掛接元件類型清單的要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetComponentTypesReq.kind">
+      <summary>分類篩選：-1 全部、0 僅指令碼 (Script)、1 其他元件。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetComponentTypesRes">
+      <summary>取得可掛接元件類型清單的回應。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetComponentTypesRes.types">
+      <summary>元件類型清單。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetShaderTypesReq">
+      <summary>取得 Shader 指令碼類型清單的要求。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetShaderTypesReq.kind">
+      <summary>分類篩選：-1 全部、0 RenderShaderScript、1 UIShaderScript、2 FullScreenShaderScript、3 ComputeShaderScript。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetShaderTypesRes">
+      <summary>取得 Shader 指令碼類型清單的回應。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetShaderTypesRes.types">
+      <summary>Shader 類型清單。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceTypesReq">
+      <summary>取得可建立資源類型清單的要求。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetResourceTypesRes">
+      <summary>取得可建立資源類型清單的回應。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetResourceTypesRes.types">
+      <summary>資源類型名稱清單。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.FolderReq">
+      <summary>資源資料夾操作要求（新建、移動、重新命名、複製、刪除）。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.FolderReq.mode">
+      <summary>操作模式：0 create、1 move、2 rename、3 copy、4 del。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.FolderReq.path">
+      <summary>目標資料夾路徑（必須位於 CONS.ResDir 內，例如 "res://Resources/Textures/UI"）。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.FolderReq.new_name">
+      <summary>模式 2 必填：新資料夾名稱（僅名稱，不含路徑）。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.FolderReq.new_path">
+      <summary>模式 1 必填／模式 3 必填：目標資料夾路徑（例如 "res://Resources/Textures/UI_New"）。</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ResourceReq">
+      <summary>單一資源檔案操作要求（移動、重新命名、複製、刪除）。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceReq.mode">
+      <summary>操作模式：0 create、1 move、2 rename、3 copy、4 del。</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceReq.path">
+      <summary>目標資源路徑（必須位於 CONS.ResDir 內，例如 "res://Resources/Textures/wood.res"）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceReq.type">
+      <summary>模式 0（必填）：資源類型名稱</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceReq.new_name">
+      <summary>模式 2（必填）：新檔案名稱（含副檔名，僅名稱不含目錄）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceReq.new_path">
+      <summary>模式 1、3（必填）：目標路徑（res url，例如 "res://Resources/Textures/wood_copy.res"）</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SetEditorCameraReq">
+      <summary>設定編輯器視口相機的位置與朝向</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetEditorCameraReq.scene_id">
+      <summary>場景 ID；省略時回退為目前作用中場景</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetEditorCameraReq.pos">
+      <summary>位置（或相對偏移量）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetEditorCameraReq.rot">
+      <summary>旋轉尤拉角（或相對旋轉增量）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetEditorCameraReq.mode">
+      <summary>0 相對增量（rela）；1 絕對設定（abs）</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ToolCmdReq">
+      <summary>通用工具查詢與執行要求（支援內建及外掛提供的 ToolModel）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdReq.mode">
+      <summary>操作模式：0 get list（取得可用工具清單）、1 get schema（取得參數與可執行動作）、2 execute（設定參數並執行動作）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdReq.type">
+      <summary>模式 1、2（必填）：ToolModel 類型名稱（例如 "TerrCreateTool"）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdReq.scene_id">
+      <summary>模式 2（選用）：目標場景 ID；省略時回退為目前作用中場景</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdReq.model_json">
+      <summary>模式 2（選用）：工具參數鍵值對 JSON 物件（例如 {"Name":"Terrain1","Size":{"X":300,"Y":300},"CreateCollider":true}；[ResourceEP] 欄位請傳入資源 LCID）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdReq.action">
+      <summary>模式 2（選用）：要觸發的 [FunCallEP] 動作名稱（例如 "Create"）</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ToolCmdRes">
+      <summary>通用工具查詢回應</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdRes.types">
+      <summary>模式 0 傳回：可用 ToolModel 類型名稱清單</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdRes.model">
+      <summary>模式 1 傳回：工具的屬性清單（含目前預設值）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ToolCmdRes.actions">
+      <summary>模式 1 傳回：工具的可執行動作清單（[FunCallEP]）</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ResourceRes">
+      <summary>單一資源檔案操作回應</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ResourceRes.rid">
+      <summary>模式 0（建立）成功時傳回的資源 ID</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RunGameInstanceReq">
+      <summary>啟動遊戲執行個體（進入 Play Mode）的要求</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.RunGameInstanceReq.WorkonPlayMode">
+      <summary>執行模式（Play Mode）下無法使用</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.StopGameInstanceReq">
+      <summary>停止遊戲執行個體（結束 Play Mode）的要求</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.BuildProjectReq">
+      <summary>重新編譯使用者指令碼專案並熱重載 DLL 的要求</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.BuildProjectReq.WorkonPlayMode">
+      <summary>執行模式（Play Mode）下無法使用</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.DocReq">
+      <summary>查詢類型說明文件的要求（讀取 XML 註解及列舉值說明）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.DocReq.t">
+      <summary>目標類型名稱（支援類別、結構、元件、列舉等）</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.DocRes">
+      <summary>查詢類型說明文件的回應</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.DocRes.doc">
+      <summary>格式化後的類型文件說明文字</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SettingReq">
+      <summary>編輯器與引擎設定的查詢及修改要求（包含視口顯示/偵錯模式等設定）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SettingReq.mode">
+      <summary>操作模式：0 get list（取得設定類型清單）、1 get detail（取得設定詳細資料）、2 update（更新設定）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SettingReq.type">
+      <summary>模式 1、2（必填）：設定類型名稱</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SettingReq.value_json">
+      <summary>模式 2（必填）：更新後設定內容的 JSON 字串</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.SettingRes">
+      <summary>編輯器與引擎設定查詢回應</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SettingRes.types">
+      <summary>模式 0 傳回：可用設定類型名稱清單（為 null 時不序列化）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SettingRes.detail">
+      <summary>模式 1 傳回：指定設定類型目前的設定詳細資料（為 null 時不序列化）</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.PackageGameReq">
+      <summary>將專案封裝發行為獨立執行遊戲的要求</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PackageGameReq.folder">
+      <summary>封裝輸出的目標資料夾路徑</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.PackageGameReq.WorkonPlayMode">
+      <summary>執行模式（Play Mode）下無法使用</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetEditorStateReq">
+      <summary>取得編輯器目前狀態的要求（執行狀態、作用中場景、目前選取的節點）</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetEditorStateRes">
+      <summary>取得編輯器目前狀態的回應</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetEditorStateRes.is_playing">
+      <summary>目前是否處於遊戲執行模式（Play Mode）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetEditorStateRes.active_scene_id">
+      <summary>目前作用中的主場景 ID</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetEditorStateRes.selected_node_ids">
+      <summary>目前在編輯器中選取的節點 ID 清單</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetCSListReq">
+      <summary>取得專案內 .cs 程式碼檔案的清單</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetCSListReq.keyword">
+      <summary>關鍵字；為空時不篩選</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetCSContentReq">
+      <summary>取得程式碼內容</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetCSContentReq.url">
+      <summary>檔案 URL</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetSubTreeReq.get_editor_node">
+      <summary>包含編輯器專屬節點</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodeDetailReq.node_id">
+      <summary>節點 ID；node_id/node_path 二選一</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.RoatFromAxisAngleReq">
+      <summary>繞世界座標軸旋轉節點</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RoatFromAxisAngleReq.scene_id">
+      <summary>場景 ID；省略時回退為目前作用中場景</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RoatFromAxisAngleReq.axis">
+      <summary>旋轉軸</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.RoatFromAxisAngleReq.angle">
+      <summary>旋轉角度（預設採角度制，例如 90 表示 90°）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LookAtReq.dis">
+      <summary>觀察距離；省略時自動計算</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.LookAtReq.view">
+      <summary>觀察視角；省略時維持現有視角  
+            0 front 1 left 2 right 3 back 4 top 5 bottom</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.OpenPrefabReq">
+      <summary>開啟預製件場景；效果等同 SceneReq mode=4</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.ScreenshootReq">
+      <summary>視口擷圖儲存要求</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.ScreenshootReq.pixel">
+      <summary>像素值（百萬）；選用，預設 1（float）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SelectNodeReq.nodes">
+      <summary>多選時輸入</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SetNodePropertyReq.node_id">
+      <summary>目標節點 ID；當 prop_path 為完整路徑時可省略</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.GetNodePropertyReq">
+      <summary>取得節點或元件屬性值的要求</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodePropertyReq.scene_id">
+      <summary>場景 ID；省略時回退為目前作用中場景</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodePropertyReq.node_id">
+      <summary>目標節點 ID；當 prop_path 為完整路徑時可省略</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodePropertyReq.prop_path">
+      <summary>目標屬性路徑；當 node_id 有效時，節點部分可任意填寫，例如 AnyName&lt;Node&gt;Name</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodePropertyRes.type">
+      <summary>屬性資料類型名稱</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.GetNodePropertyRes.value">
+      <summary>屬性目前值</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.roat">
+      <summary>產生後的初始局部旋轉（選用）</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.SpawnAssetReq.scale">
+      <summary>產生後的初始局部縮放（選用）</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.PlayAnimationFrameReq">
+      <summary>預覽播放指定動畫影格要求</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PlayAnimationFrameReq.anime">
+      <summary>動畫資源 ID</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PlayAnimationFrameReq.scene_id">
+      <summary>場景 ID</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PlayAnimationFrameReq.node_id">
+      <summary>目標節點 ID</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PlayAnimationFrameReq.frame">
+      <summary>要預覽的影格編號</summary>
+    </member>
+    <member name="P:LazyCat.Reqs.PlayAnimationFrameReq.WorkonPlayMode">
+      <summary>執行模式（Play Mode）下無法使用</summary>
+    </member>
+    <member name="T:LazyCat.Reqs.PlayAnimationFrameRes">
+      <summary>預覽播放指定動畫影格回應</summary>
+    </member>
+    <member name="F:LazyCat.Reqs.PlayAnimationFrameRes.work_tarcks">
+      <summary>目前生效的動畫軌道路徑清單</summary>
+    </member>
+  </members>
+</doc>

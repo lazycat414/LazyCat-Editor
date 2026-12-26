@@ -1,0 +1,307 @@
+﻿<Window x:Class="LazyCat.Editor.Controls.PluginDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LazyCat.Editor.Controls"
+        xmlns:ext="clr-namespace:LazyCat.Editor.Exts"
+        mc:Ignorable="d"
+        Background="{StaticResource EditorBackground}"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Height="540" Width="850"
+        Title="{ext:L Editor_PluginDialog_Title}"
+        x:Name="Root">
+
+    <Window.Resources>
+        <!-- 注册布尔值转 Visibility 转换器 -->
+        <BooleanToVisibilityConverter x:Key="BoolToVisConverter"/>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <!-- 1. 重启提示 Banner -->
+            <RowDefinition Height="Auto"/>
+            <!-- 2. 主体 Tab 页 -->
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 1. 重启提示 Banner（当 IsRestartRequired 为 True 时显示） -->
+        <Border Grid.Row="0" 
+                Background="#2A2415" 
+                BorderBrush="#E6A23C" 
+                BorderThickness="1" 
+                CornerRadius="4" 
+                Margin="0,0,0,10"
+                Padding="10,6"
+                Visibility="{Binding IsRestartRequired, ElementName=Root, Converter={StaticResource BoolToVis}}">
+            <DockPanel>
+                <!-- 重启按钮 -->
+                <Button DockPanel.Dock="Right"  
+                        Content="{ext:L Editor_PluginDialog_RestartNow}" 
+                        Click="OnRestartClicked" 
+                        Padding="12,2"
+                        Height="26"
+                        VerticalAlignment="Center"
+                        Cursor="Hand"
+                        Visibility="Collapsed"/>
+
+                <!-- 提示图标与文字 -->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="⚠️ " VerticalAlignment="Center"/>
+                    <TextBlock Text="{ext:L Editor_PluginDialog_RestartNotice}" 
+                               VerticalAlignment="Center" 
+                               Foreground="#E6A23C" 
+                               FontSize="12"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- 2. Tab 页容器 -->
+        <TabControl Grid.Row="1"
+                    Background="Transparent"
+                    BorderBrush="#33FFFFFF"
+                    BorderThickness="0,1,0,0"
+                    Padding="0,10,0,0">
+
+            <!-- Tab 1：已安装插件（原有界面） -->
+            <TabItem Header="{ext:L Editor_PluginDialog_Added}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <!-- 搜索栏 -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- 左右分栏主体 -->
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- 搜索过滤栏 -->
+                    <DockPanel Grid.Row="0" Margin="0,0,0,10" Visibility="Collapsed">
+                        <TextBlock Text="{ext:L Editor_PluginDialog_Filter}" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBox Text="{Binding SearchText, ElementName=Root, UpdateSourceTrigger=PropertyChanged}" 
+                                 Height="25" 
+                                 VerticalContentAlignment="Center"
+                                 Tag="{ext:L Editor_PluginDialog_Filter_Tag}"/>
+                    </DockPanel>
+
+                    <!-- 主体左右分栏 -->
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <!-- 左侧：插件列表 -->
+                            <ColumnDefinition Width="320" MinWidth="220"/>
+                            <!-- 分割线 -->
+                            <ColumnDefinition Width="Auto" />
+                            <!-- 右侧：插件详情与设置 -->
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- 左侧列表 -->
+                        <ListBox Grid.Column="0" 
+                                 x:Name="PluginListBox"
+                                 Background="Transparent" 
+                                 BorderThickness="0"
+                                 ItemsSource="{Binding FilteredPlugins, ElementName=Root}"
+                                 SelectedItem="{Binding SelectedPlugin, ElementName=Root}"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 ScrollViewer.VerticalScrollBarVisibility="Auto">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                    <Setter Property="Margin" Value="0,2"/>
+                                    <Setter Property="Padding" Value="6,4"/>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- 启用状态勾选框 -->
+                                        <CheckBox Grid.Column="0" 
+                                                  IsChecked="{Binding Enable, Mode=TwoWay}" 
+                                                  VerticalAlignment="Center" 
+                                                  Margin="0,0,8,0"
+                                                  ToolTip="{ext:L Editor_PluginDialog_EnableToolTip}"/>
+
+                                        <!-- 插件基本信息 -->
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding Code}" FontSize="11" Foreground="#888888" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+
+                                        <!-- 版本号 -->
+                                        <Border Grid.Column="2" VerticalAlignment="Center" Background="#2A2A2A" CornerRadius="3" Padding="4,1">
+                                            <TextBlock Text="{Binding Version, StringFormat=v{0}}" FontSize="10" Foreground="#AAAAAA"/>
+                                        </Border>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+
+                        <!-- 可拖动分割线 -->
+                        <GridSplitter Grid.Column="1" 
+                                      Width="4" 
+                                      HorizontalAlignment="Center" 
+                                      VerticalAlignment="Stretch" 
+                                      Background="Transparent"/>
+
+                        <!-- 右侧详情区域 -->
+                        <Border Grid.Column="2" 
+                                BorderBrush="#33FFFFFF" 
+                                BorderThickness="1,0,0,0"
+                                Margin="5,0,0,0"
+                                Padding="10,0,0,0">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel DataContext="{Binding SelectedPlugin, ElementName=Root}">
+                                    <StackPanel.Style>
+                                        <Style TargetType="StackPanel">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </StackPanel.Style>
+
+                                    <!-- 头部信息 -->
+                                    <DockPanel Margin="0,0,0,15">
+                                        <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                    </DockPanel>
+
+                                    <Separator Background="#33FFFFFF" Margin="0,0,0,15"/>
+
+                                    <!-- 详细属性卡片 -->
+                                    <GroupBox Style="{StaticResource EditorGroupBoxStyle}" Margin="0,0,0,10" Foreground="White">
+                                        <Grid Margin="5">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="80"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+
+                                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Code:" Margin="0,4" Foreground="#888888"/>
+                                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Code}" Margin="0,4" VerticalAlignment="Center" TextWrapping="Wrap"/>
+
+                                            <TextBlock Grid.Row="1" Grid.Column="0" Text="DLL:" Margin="0,4" Foreground="#888888"/>
+                                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding MainDll}" Margin="0,4" VerticalAlignment="Center" TextWrapping="Wrap"/>
+
+                                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Version:" Margin="0,4" Foreground="#888888"/>
+                                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Version}" Margin="0,4" VerticalAlignment="Center"/>
+
+                                            <TextBlock Grid.Row="3" Grid.Column="0" Text="GUID:" Margin="0,4" Foreground="#888888"/>
+                                            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Guid}" Margin="0,4" VerticalAlignment="Center" Foreground="#AAAAAA"/>
+
+                                            <TextBlock Grid.Row="4" Grid.Column="0" Text="URL:" Margin="0,4" Foreground="#888888"/>
+                                            <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding Url, Mode=OneWay}" IsReadOnly="True" Margin="0,2" VerticalContentAlignment="Center" Background="Transparent" BorderThickness="0"/>
+                                        </Grid>
+                                    </GroupBox>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 2：可用插件地址列表 -->
+            <TabItem Header="{ext:L Editor_PluginDialog_Urllist}" Visibility="Hidden">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <!-- 顶部：添加新 URL 输入区 -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- 主体：URL 列表 -->
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- 添加 URL 栏 -->
+                    <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                        <Button DockPanel.Dock="Right"
+                                Content="{ext:L Editor_PluginDialog_AddUrl}"
+                                Width="80"
+                                Height="28"
+                                Margin="8,0,0,0"
+                                Cursor="Hand"
+                                Click="OnAddUrlClicked"/>
+                        <TextBox Text="{Binding NewPluginUrl, ElementName=Root, UpdateSourceTrigger=PropertyChanged}"
+                                 Height="28"
+                                 VerticalContentAlignment="Center"
+                                 Padding="6,0"
+                                 KeyDown="OnNewUrlKeyDown"
+                                 ToolTip="{ext:L Editor_PluginDialog_AddUrlTip}"/>
+                    </DockPanel>
+
+                    <!-- 插件地址列表 -->
+                    <Border Grid.Row="1"
+                            BorderBrush="#33FFFFFF"
+                            BorderThickness="1"
+                            CornerRadius="4"
+                            Padding="4">
+                        <ListBox Background="Transparent"
+                                 BorderThickness="0"
+                                 ItemsSource="{Binding PluginUrls, ElementName=Root}"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 ScrollViewer.VerticalScrollBarVisibility="Auto">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                    <Setter Property="Margin" Value="0,2"/>
+                                    <Setter Property="Padding" Value="8,6"/>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- URL 文本 -->
+                                        <TextBlock Grid.Column="0"
+                                                   Text="{Binding}"
+                                                   VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   ToolTip="{Binding}"/>
+
+                                        <!-- 下载按钮 -->
+                                        <Button Grid.Column="1"
+                                                Content="{ext:L Editor_PluginDialog_Download}"
+                                                Padding="12,2"
+                                                Height="24"
+                                                Margin="10,0,0,0"
+                                                Cursor="Hand"
+                                                Tag="{Binding}"
+                                                IsEnabled="{Binding DataContext.CanDownload, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                Click="OnDownloadUrlClicked"
+                                                 />
+
+                                        <!-- 移除按钮（若不需要可删去此按钮及后台 OnRemoveUrlClicked） -->
+                                        <Button Grid.Column="2"
+                                                Content="{ext:L Editor_PluginDialog_Remove}"
+                                                Padding="10,2"
+                                                Height="24"
+                                                Margin="6,0,0,0"
+                                                Cursor="Hand"
+                                                Tag="{Binding}"
+                                                Click="OnRemoveUrlClicked"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>

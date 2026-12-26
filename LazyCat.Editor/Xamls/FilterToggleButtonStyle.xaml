@@ -1,0 +1,44 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style x:Key="FilterToggleButtonStyle" TargetType="ToggleButton">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Margin" Value="1,0"/>
+        <Setter Property="Width" Value="24"/>
+        <Setter Property="Height" Value="24"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="border" 
+                               CornerRadius="3"
+                               BorderBrush="{TemplateBinding BorderBrush}" 
+                               BorderThickness="{TemplateBinding BorderThickness}" 
+                               Background="{TemplateBinding Background}" 
+                               SnapsToDevicePixels="True">
+                        <!-- 默认状态下内容不透明度设为 0.35（呈现暗淡、未激活的状态） -->
+                        <ContentPresenter x:Name="contentPresenter" 
+                                             HorizontalAlignment="Center" 
+                                             VerticalAlignment="Center"
+                                             Opacity="0.35"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <!-- 鼠标悬浮时稍微亮起 -->
+                        <Trigger Property="IsMouseOver" Value="true">
+                            <Setter TargetName="border" Property="BorderBrush" Value="#555555"/>
+                            <Setter TargetName="contentPresenter" Property="Opacity" Value="0.7"/>
+                        </Trigger>
+                        <!-- 选中激活时：不透明度恢复 100% 并显示背景边框高亮 -->
+                        <Trigger Property="IsChecked" Value="true">
+                            <Setter TargetName="border" Property="Background" Value="#1E293B"/>
+                            <!-- 深色激活背景 -->
+                            <Setter TargetName="border" Property="BorderBrush" Value="#475569"/>
+                            <Setter TargetName="contentPresenter" Property="Opacity" Value="1.0"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

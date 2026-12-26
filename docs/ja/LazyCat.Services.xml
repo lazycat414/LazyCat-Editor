@@ -1,0 +1,364 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>LazyCat.Services</name>
+  </assembly>
+  <members>
+    <member name="T:LazyCat.Services.AnimationRecordService">
+      <summary>アニメーション編集の記録とフレーム再生の中核サービス。
+            キーフレーム記録のライフサイクル、フレーム状態の操作、トラック プロパティの変更、アニメーション プレビューのロールバックを一元管理します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.Open(LazyCat.Core.LCID)">
+      <summary>アニメーション アセットを開いて編集の準備を行います (Mode 0)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.BeginRecord(LazyCat.Core.LCID,LazyCat.Core.LCID)">
+      <summary>指定したノードのアニメーションの記録を開始します (Mode 1)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.StopRecord">
+      <summary>記録を停止し、初期のフレーム状態を復元します (Mode 2)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.SetFrame(System.Int32)">
+      <summary>現在のタイムライン ポインターのフレームを設定します (Mode 3)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.GetRecordingViewData(System.Int64)">
+      <summary>現在の記録ビューのデータを取得します (クライアントのバージョン番号の比較による差分取得に対応) (Mode 4)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.GetRecordableNodes(LazyCat.Core.LCID,LazyCat.Core.LCID)">
+      <summary>シーン内の記録可能なボーン/アニメーションのルート ノードを取得し、現在選択中のノードが属する最適な Player を自動的に推論します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.PlayAnimationFrame(LazyCat.Core.LCID,LazyCat.Core.LCID,LazyCat.Core.LCID,System.Int32,System.String[]@)">
+      <summary>エディターで指定したアニメーションの特定フレームをプレビュー再生し、現在有効なトラックの一覧を返します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.FindAnimationPlayerUpward(LazyCat.Core.Node)">
+      <summary>親チェーンを下から上にたどり、AnimationPlayer コンポーネントを持つノードを検索します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.AnimationRecordService.GetValidWorkingTracks(LazyCat.Core.Node,LazyCat.Core.Animation)">
+      <summary>現在のアニメーションのトラック パスのうち、現在のボーン階層に有効に存在しているものをすべて抽出します。</summary>
+    </member>
+    <member name="T:LazyCat.Services.EditorViewportService">
+      <summary>エディターのビューポート カメラと空間ジオメトリの対話サービス。
+            カメラのフォーカス位置合わせ (LookAt / Focus)、ビューポートのバウンディング ボックスの推定、カメラの再指向を一元管理します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.EditorViewportService.Raycast(LazyCat.Core.LCID,System.Numerics.Vector2)">
+      <summary>ビューポート内で正規化座標 (UV [0..1]) に基づいてレイキャストによるピックを実行します。
+            ピックの方針: UI コントロールを優先的に検出し (UI ルート ノードはフィルター処理)、次に 3D の実体モデルを検出します。</summary>
+      <param name="sceneId">シーン ID (0 の場合は現在のアクティブ シーンが自動的に使用されます)。</param>
+      <param name="uv">ビューポートの正規化座標。左上 (0,0) ～ 右下 (1,1)。</param>
+      <returns>ヒットしたノード ID の一覧 (ヒットがない場合は空の配列を返します)。</returns>
+    </member>
+    <member name="M:LazyCat.Services.EditorViewportService.SelectNodeAtSUV(LazyCat.Core.LCID,System.Numerics.Vector2)">
+      <summary>指定したノードを選択します (UI のフォーカス状態を自動的に同期し、EditorSelectNodeEvent をブロードキャストします)。</summary>
+      <param name="sceneId">シーン ID (0 の場合は現在のアクティブ シーンが自動的に使用されます)。</param>
+      <param name="nodeId">ノード ID (0 を指定すると選択を解除します)。</param>
+      <param name="nodePath">ノード パス (省略可能。nodeId が 0 の場合はパスによる指定に対応します)。</param>
+      <returns>実際に選択されたノード オブジェクト (選択を解除した場合または見つからない場合は null を返します)。</returns>
+    </member>
+    <member name="M:LazyCat.Services.EditorViewportService.SelectNode(LazyCat.Core.LCID,System.Nullable{LazyCat.Core.LCID},System.String,LazyCat.Core.LCID[])">
+      <summary>指定したノードを選択します (UI のフォーカス状態を自動的に同期し、EditorSelectNodeEvent をブロードキャストします)。</summary>
+      <param name="sceneId">シーン ID (0 の場合は現在のアクティブ シーンが自動的に使用されます)。</param>
+      <param name="nodeId">ノード ID (0 を指定すると選択を解除します)。</param>
+      <param name="nodePath">ノード パス (省略可能。nodeId が 0 の場合はパスによる指定に対応します)。</param>
+      <returns>実際に選択されたノード オブジェクト (選択を解除した場合または見つからない場合は null を返します)。</returns>
+    </member>
+    <member name="M:LazyCat.Services.EditorViewportService.UpdateInputState(LazyCat.Core.LCID,LazyCat.Core.Dto.EditorMoveData)">
+      <summary>ビューポートのマウス位置、ボタン状態、修飾キー (Shift/Alt/Ctrl) を同期し、エンジンに EditorDataEvent をブロードキャストします。</summary>
+      <param name="sceneId">シーン ID (0 の場合はアクティブ シーンが自動的に使用されます)。</param>
+      <param name="mouseData">現在のフレームのビューポートのマウスとボタンのスナップショット。</param>
+    </member>
+    <member name="M:LazyCat.Services.GlobalShaderParameterService.GetAllVisibleParameters">
+      <summary>表示可能なすべてのグローバル Shader パラメーターの一覧を取得します (大きなオブジェクトのサイズに対する防御的な切り捨てと TypelessObject のクローン保護を含みます)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.GlobalShaderParameterService.UpdateParameter(LazyCat.Core.EPData)">
+      <summary>既存のグローバル パラメーターを更新します (MDB データベースのレコードと実行時のビデオ メモリを同期します)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.GlobalShaderParameterService.CreateParameter(LazyCat.Core.EPData,LazyCat.Graphic.BufferType)">
+      <summary>グローバル パラメーターを新規作成します (MDB に永続化し、ランタイム マネージャーに登録します)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.GlobalShaderParameterService.RemoveParameter(System.String)">
+      <summary>指定したグローバル パラメーターを削除します (データベースのレコードとランタイムのパラメーター プールから同期的に削除します)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.GlobalShaderParameterService.UpdateParameter2(LazyCat.Reqs.UpdateGlobalShaderParaReq)">
+      <summary>既存のグローバル パラメーターを更新します (公開インターフェイスのリクエスト引数版)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.GlobalShaderParameterService.CreateParameter2(LazyCat.Reqs.UpdateGlobalShaderParaReq)">
+      <summary>グローバル パラメーターを新規作成します (公開インターフェイスのリクエスト引数版)。</summary>
+    </member>
+    <member name="T:LazyCat.Services.HierarchyService">
+      <summary>シーン階層管理のビジネス サービス層です。
+            階層ツリーの抽出、フラットな DFS 検索、ノードの安全な移動と並べ替え、元に戻す/やり直し、ノードのコピーを統一的に処理します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.GetFlatHierarchy(LazyCat.Core.SceneBase)">
+      <summary>シーンのフラットな DFS 階層リストを取得します (フロントエンドの Hierarchy パネルおよび RPC 専用)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.MoveNodes(LazyCat.Core.LCID,LazyCat.Core.LCID[],LazyCat.Core.LCID,LazyCat.Reqs.HierarchyMoveType)">
+      <summary>ノードをターゲット ノードの指定した相対位置に移動します (循環参照の防止、UI の整合性チェック、複数選択の重複排除を内蔵)。</summary>
+      <returns>元に戻す (Undo) 用のスナップショット情報を返します。</returns>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.UndoMove(LazyCat.Reqs.MoveNodeSnapshot)">
+      <summary>移動を元に戻します (逆順で戻し、元の親、兄弟の順序、および元の LocalScale を復元します)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.RedoMove(LazyCat.Reqs.MoveNodeSnapshot)">
+      <summary>移動をやり直します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.ApplyMove(LazyCat.Reqs.HierarchyMoveType,LazyCat.Core.Node,System.Collections.Generic.List{LazyCat.Core.Node})">
+      <summary>低レベルでの物理的な移動とメッセージの配信を行います。</summary>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.CopyNode(LazyCat.Core.LCID,LazyCat.Core.LCID,LazyCat.Core.LCID,System.Nullable{LazyCat.Core.LCID})">
+      <summary>ノードをコピーします (同一シーン内またはシーンをまたいだ複製に対応)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.ResolveTarget(LazyCat.Core.Node,LazyCat.Core.LCID)">
+      <summary>ノード上の値の設定/読み取り対象を取得します (Node、UIElement、通常の Component に対応)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.ReadPropertyValue(System.Object,System.String,System.String)">
+      <summary>単一のプロパティ値を読み取ります (コンテナー内部のプロパティまたは通常のプロパティに対応)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.GetNodeDetail(LazyCat.Core.LCID,System.String,System.Nullable{LazyCat.Core.LCID})">
+      <summary>ノードの完全な詳細を抽出します (Node、UIElement、およびすべてのコンポーネントのフラット化されたプロパティを含む)。
+            GetNodeDetailCMD とフロントエンドのプロパティ パネルで共用されます。</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.ExtractFlattenedProperties(LazyCat.Core.Node,LazyCat.Core.IComponent)">
+      <summary>指定したコンポーネントのプロパティをリフレクションで抽出し、統一的にフラット化します (GroupEPData と DictEPData を展開)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.SetPropertyValue(LazyCat.Core.Node,System.String,System.String,LazyCat.Core.EPData,System.Boolean)">
+      <summary>方法 A: EPData を介して構造化された形式でプロパティに書き込みます (ネットワーク プロトコル、Undo/Redo で使用)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.ConvertToTypelessObject(System.String,System.String)">
+      <summary>文字列/JSON をエンジン内部の TypelessObject に変換します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.NotifyNodeKeyPropertyChanged(LazyCat.Core.Node,System.Object,System.String)">
+      <summary>Node のコア組み込みプロパティに対してイベントをブロードキャストします。</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.GetNodeComponentDtos(LazyCat.Core.Node)">
+      <summary>ノードにアタッチされているすべてのコンポーネントの DTO リストを取得します (Node (type=2)、UI (type=1)、通常のコンポーネント (type=0) を含む)。
+            フロントエンドの Inspector パネルの描画専用です。</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.GetComponentDto(LazyCat.Core.Node,LazyCat.Core.LCID)">
+      <summary>ノード上の指定した単一のコンポーネント (または Node / UIElement) の ComponentDataDto を取得します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.ResolveScene(LazyCat.Core.LCID,System.Boolean)">
+      <summary>シーンを解決します。0 の場合は現在のアクティブ シーンを既定とします。未読み込み時の自動読み込みにも対応します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.FindNode(LazyCat.Core.SceneBase,System.Nullable{LazyCat.Core.LCID},System.String,System.Boolean)">
+      <summary>NodeID または NodePath による 2 通りのアドレス指定を統一的にサポートします。</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.CreateNode(LazyCat.Core.LCID,System.String,System.Nullable{LazyCat.Core.LCID},System.String,System.Boolean,System.Boolean)">
+      <summary>ノードを作成します (UI ノード、ルート ノード/子ノード、ID と Path の両方による指定に対応)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.DeleteNode(LazyCat.Core.LCID,LazyCat.Core.LCID)">
+      <summary>ノードを削除します (プレハブのルート ノードの保護チェックを含む)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.RenameNode(LazyCat.Core.LCID,LazyCat.Core.LCID,System.String)">
+      <summary>ノードの名前を変更し、通知イベントを同期的に送信します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.AddComponent(LazyCat.Core.LCID,System.String,LazyCat.Core.CopyComInfo,System.Nullable{LazyCat.Core.LCID},System.String,System.Boolean)">
+      <summary>ノードにコンポーネントを追加します (型文字列による解決に対応)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodeService.RemoveComponent(LazyCat.Core.LCID,LazyCat.Core.LCID,LazyCat.Core.LCID)">
+      <summary>ノードの指定したコンポーネントを削除します (通常のコンポーネントと LostComponent に対応)。</summary>
+    </member>
+    <member name="T:LazyCat.Services.PackageService">
+      <summary>アセットのパッケージ化と展開のコア サービスです。
+            .package リソース パッケージのエクスポート (パッケージ化) とインポート (解凍) を統一的に処理します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.PackageService.Export(System.String[],System.String)">
+      <summary>指定したアセットのリストをエクスポートし、.package ファイルとして保存します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.PackageService.Import(System.String,LazyCat.Core.ImportConfig,System.String[])">
+      <summary>.package ファイルからアセットを展開してインポートします。</summary>
+    </member>
+    <member name="T:LazyCat.Services.PrefabService">
+      <summary>プレハブのビジネス コア サービスです。
+            ノードのプレハブ アセットとしての保存、プレハブ関連付けの解除 (インスタンス化)、プレハブ インスタンスのオーバーライドのリセット (Revert) を統一的に管理します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.PrefabService.SaveAsPrefab(LazyCat.Core.LCID,System.String,System.Nullable{LazyCat.Core.LCID},System.String)">
+      <summary>シーン内の指定したノードを新しい Prefab アセット ファイルとして保存します。</summary>
+      <param name="sceneId">対象のシーン ID。</param>
+      <param name="path">アセットの保存先パス (例: "Prefabs/Player.prefab")。</param>
+      <param name="nodeId">ノード ID (優先)。</param>
+      <param name="nodePath">ノード パス (フォールバック)。</param>
+      <returns>保存されたプレハブ アセット オブジェクト。</returns>
+    </member>
+    <member name="M:LazyCat.Services.PrefabService.RevertPrefabInstance(LazyCat.Core.LCID,System.Nullable{LazyCat.Core.LCID},System.String)">
+      <summary>プレハブ インスタンスのすべてのオーバーライド データをリセット (Revert) し、プレハブのソース アセットの初期状態に戻します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.PrefabService.UnpackPrefabInstance(LazyCat.Core.LCID,System.Nullable{LazyCat.Core.LCID},System.String)">
+      <summary>プレハブの関連付けを解除します (Unpack / 通常のシーン ノードとしてインスタンス化)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.PrefabService.NotifyPrefabHierarchyChanged(LazyCat.Core.Node)">
+      <summary>指定したノードとそのすべての子孫ノードに、階層変更イベントをカスケード ブロードキャストします。</summary>
+    </member>
+    <member name="M:LazyCat.Services.REM.ExtractFlattenedProps(System.Object,System.Byte)">
+      <summary>リソースのプロパティ構造をフラット化して抽出します (DictEPData と GroupEPData を展開)。</summary>
+      <param name="mode">0: すべて、1: 関数以外、2: 関数のみ。</param>
+    </member>
+    <member name="M:LazyCat.Services.REM.GetHierarchyNodeDto(LazyCat.Core.Node)">
+      <summary>ノード インスタンスから階層 DTO を初期化します。</summary>
+      <param name="node">ソース ノード オブジェクト。</param>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.GetRecordableNodesReq.scene_id">
+      <summary>シーン ID (0 の場合は現在のアクティブ シーンに自動的にフォールバック)。</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.GetRecordableNodesReq.selected_node">
+      <summary>現在選択中の参照ノード ID (所属する最適な記録ルート ノードの推定に使用)。</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.UpdateGlobalParaReq.mode">
+      <summary>0: 更新、1: 作成、2: 削除、3: 保存。</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.GetHierarchyTreeFlatReq.scene_id">
+      <summary>シーン ID。</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.GetResDataReq.mode">
+      <summary>0: 全データを取得、1: 更新データのみ取得。</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.GetResDataRes.mode">
+      <summary>0: 全データを取得、1: 更新データのみ取得。</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.SelectNodeAtSUVReq.uv">
+      <summary>正規化された UV [0..1]。</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.ShareViewReq.SharedHandle">
+      <summary>1</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.ShareViewReq.mode">
+      <summary>0: 情報を取得、1: バインド。</summary>
+    </member>
+    <member name="F:LazyCat.Services.Reqs.ToolReq.mode">
+      <summary>0: 値を設定、1: 閉じる。</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceCreationService.CreateResource(System.String,LazyCat.Core.ResPath)">
+      <summary>リソースを作成します (型に応じてシーン / スクリプト / Shader / 基本アセットに自動的に振り分け)。</summary>
+      <param name="typeName">型名 (TypeMaper でマッピング)。</param>
+      <param name="path">対象リソースの相対パス。</param>
+      <returns>アセット リソースの RID (コード系ファイルにはアセット RID がないため、0 を返します)。</returns>
+    </member>
+    <member name="T:LazyCat.Services.ResourceService">
+      <summary>リソースのコア ビジネス サービス層です。
+            リソースの検索とリストのフィルター処理、プロパティの抽出とプレビューの注入、プロパティの変更と永続化、タグとグループの管理を統一的に行います。</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.LoadResource(LazyCat.Core.LCID,System.Boolean)">
+      <summary>指定した RID のリソース インスタンスを読み込みます。</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.QueryResources(System.String,System.String)">
+      <summary>リソース ライブラリを総合的に検索します (リソース型、キーワード検索、ディレクトリ階層によるフィルターに対応)。
+            元の GetResourceListCMD でパラメーターが定義されていたものの実際にはフィルターされていなかった既存の不具合を修正しました。</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.GetResourceDetail(LazyCat.Core.LCID)">
+      <summary>リソースの全プロパティをフラット化した詳細を取得します (コンソール / AI / プロパティ インスペクターでの読み取り用)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.GetInspectorPropertiesWithPreview(LazyCat.Core.Resource)">
+      <summary>リソースの Inspector プロパティ リストを取得し、対応するマテリアル、メッシュ、テクスチャ、オーディオ、またはシーンのプレビュー カード情報を自動的に注入します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.ReadPropertyValue(LazyCat.Core.Resource,System.String,System.String)">
+      <summary>リソースの単一のプロパティを読み取ります。</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.UpdatePropertyValue(LazyCat.Core.LCID,System.String,LazyCat.Core.EPData,System.Boolean)">
+      <summary>リソースのプロパティを更新します。非同期でのディスクへの書き込みも選択できます。</summary>
+    </member>
+    <member name="M:LazyCat.Services.ResourceService.UpdateResourceTag(LazyCat.Core.LCID,System.Byte,System.String,System.String)">
+      <summary>リソースの Tag とグループを管理します (0: 追加、1: タグの削除、2: グループの削除)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.ScenePlacementService.SpawnAsset(LazyCat.Core.LCID,System.String,System.Nullable{LazyCat.Core.LCID},System.Boolean,System.Nullable{System.Numerics.Vector3},System.Nullable{System.Numerics.Vector3},System.Nullable{System.Numerics.Vector3},System.String)">
+      <summary>指定したパスのアセットをインスタンス化し、シーンに配置します。</summary>
+      <param name="sceneId">シーン ID (優先して使用)。</param>
+      <param name="assetPath">リソースの相対パス (例: "Prefabs/Player.prefab"、"Texs/Icon.png")。</param>
+      <param name="parentNodeId">親ノード ID。0 はシーンのルート ノード。</param>
+      <param name="useMousePos">現在のエディター ビューポートのマウス レイの交点に合わせるかどうか。</param>
+      <param name="pos">手動で指定するローカル位置 (useMousePos が false の場合に有効)。</param>
+      <param name="roat">手動で指定するローカル回転。</param>
+      <param name="scale">手動で指定するローカル スケール。</param>
+      <param name="scenePath">シーン リソースのパス (sceneId が 0 の場合にフォールバックとして使用)。</param>
+      <returns>生成されたノード オブジェクト。</returns>
+    </member>
+    <member name="M:LazyCat.Services.ScenePlacementService.CreateOrGetSpriteMaterial(LazyCat.Core.Texture2D)">
+      <summary>テクスチャ用の SpriteShader マテリアルを自動生成し、リソースとして保存します。</summary>
+    </member>
+    <member name="T:LazyCat.Services.SceneService">
+      <summary>シーンのコア ビジネス サービス層です。
+            シーンの検索、読み込み、アクティブ化、クローズ、保存、サムネイル生成を統一的に管理します。
+            Req と ConsoleCMD の両方から再利用されます。</summary>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.GetScene(LazyCat.Core.LCID,System.Boolean)">
+      <summary>シーン オブジェクトを取得します。</summary>
+      <param name="sceneId">シーン ID。0 の場合は現在のアクティブ シーンを返します。</param>
+      <param name="fallbackToActive">指定した ID が見つからない場合に、現在のアクティブ シーンにフォールバックするかどうか。</param>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.GetActiveScene">
+      <summary>現在のアクティブ シーンを取得します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.LoadAndOpenScene(LazyCat.Core.LCID,System.Boolean)">
+      <summary>リソース RID に基づいてシーンを読み込みます。自動アクティブ化も選択できます。</summary>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.ActivateScene(LazyCat.Core.LCID)">
+      <summary>指定したシーンをアクティブ化します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.CloseScene(LazyCat.Core.LCID)">
+      <summary>指定したシーンを閉じ、イベントをブロードキャストします。</summary>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.SaveScene(LazyCat.Core.LCID,System.Boolean,System.Boolean)">
+      <summary>指定したシーンを保存します。</summary>
+      <param name="sceneId">シーン ID。0 を指定すると現在のアクティブ シーンを保存します。</param>
+      <param name="force">強制的に保存するかどうか (AnyChaned ダーティ フラグを無視します)。</param>
+      <param name="generateThumbnail">リソースのサムネイルを同期的にキャプチャして更新するかどうか。</param>
+      <returns>実際に保存を実行したかどうか。</returns>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.SaveScene(LazyCat.Core.SceneBase,System.Boolean,System.Boolean)">
+      <summary>指定したシーン インスタンスを保存します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.SaveAllScenes(System.Boolean,System.Boolean)">
+      <summary>読み込み済みで変更のあるすべてのシーンを保存します。</summary>
+      <returns>実際に保存されたシーン数。</returns>
+    </member>
+    <member name="M:LazyCat.Services.SceneService.GenerateAndSaveThumbnail(LazyCat.Core.SceneBase)">
+      <summary>ビューポート中央の正方形画像をキャプチャし、64x64 の BMP にダウンサンプリングして、シーンのリソース サムネイルとして保存します。</summary>
+    </member>
+    <member name="T:LazyCat.Services.UIWidgetType">
+      <summary>作成がサポートされている標準 UI コントロールの種類です。</summary>
+    </member>
+    <member name="T:LazyCat.Services.UICreationService">
+      <summary>UI コントロールの作成と組み立てのビジネス サービスです。
+            UI コントロールのファクトリ生成、UI 親/Root の自動アドレス指定、ダーティ フラグの管理を統一的に行います。</summary>
+    </member>
+    <member name="M:LazyCat.Services.UICreationService.CreateWidget(LazyCat.Core.LCID,LazyCat.Services.UIWidgetType,System.Nullable{LazyCat.Core.LCID},System.String,System.String)">
+      <summary>UI コントロールを作成します (厳密に型指定された列挙体、UI Root への自動アタッチ、名前変更、ダーティ フラグの管理に対応)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.UICreationService.CreateWidget(LazyCat.Core.LCID,System.String,System.Nullable{LazyCat.Core.LCID},System.String,System.String)">
+      <summary>オーバーロード: 文字列名を指定してウィジェットを作成します (コンソール / AI からの操作向け)。
+            例: "Button"、"UIImage"、"Label"、"ScrollView"</summary>
+    </member>
+    <member name="M:LazyCat.Services.UICreationService.CreateWidget(LazyCat.Core.LCID,System.Int32,System.Nullable{LazyCat.Core.LCID},System.String,System.String)">
+      <summary>オーバーロード: 旧プロトコルとの互換性のために、整数のマジックナンバーで型を指定します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.UICreationService.ResolveUIParentNode(LazyCat.Core.SceneBase,System.Nullable{LazyCat.Core.LCID},System.String)">
+      <summary>UI の親ノードを解決します (明示的な指定、およびシーン内の UI ルート ノードの自動検索に対応)。</summary>
+    </member>
+    <member name="M:LazyCat.Services.UndoRedoService.Undo">
+      <summary>グローバルな元に戻す操作を実行します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.UndoRedoService.Redo">
+      <summary>グローバルなやり直し操作を実行します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.EditorViewportService.FocusOnNode(LazyCat.Core.LCID,System.Nullable{LazyCat.Core.LCID},System.String,System.Nullable{System.Single},System.Nullable{System.Byte})">
+      <summary>エディターのメイン カメラを指定した 3D ノードに向け、そのバウンディング ボックスの大きさに応じて視距離を自動調整します。</summary>
+      <param name="sceneId">対象シーンの ID。</param>
+      <param name="nodeId">対象ノードの ID (優先)。</param>
+      <param name="nodePath">対象ノードのパス (フォールバック)。</param>
+      <param name="dis">視距離。</param>
+      <param name="view">視点の方向。0: front、1: left、2: right、3: back、4: top、5: bottom。</param>
+      <returns>算出されたカメラのターゲットのワールド座標。</returns>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.GetHierarchyTree(LazyCat.Core.LCID,System.String,System.Nullable{LazyCat.Core.LCID},System.Int32,System.Boolean)">
+      <summary>ツリー状の階層構造を取得します (再帰的なツリー形式。ルート ノードと最大再帰深度の指定に対応)。</summary>
+      <param name="sceneId">シーン ID。0 は現在のアクティブ シーンを表します。</param>
+      <param name="rootPath">ルート ノードのパスを指定します。</param>
+      <param name="rootNodeId">ルート ノードの ID を指定します (rootPath より優先)。</param>
+      <param name="maxDepth">最大走査深度。-1 は無制限を表します。</param>
+    </member>
+    <member name="M:LazyCat.Services.HierarchyService.BuildSubTree(LazyCat.Core.SceneBase,LazyCat.Core.NodeSysID,LazyCat.Reqs.HierarchyNodeDto,System.Int32,System.Int32,System.Boolean)">
+      <summary>サブツリーを再帰的に構築します。</summary>
+    </member>
+    <member name="M:LazyCat.Services.NodePropertyService.SetPropertyByPath(LazyCat.Core.LCID,LazyCat.Core.LCID,System.String,System.String,System.String,System.Boolean)">
+      <summary>方法 B: 完全なプロパティ パスと文字列を使用して書き込みます (コンソール コマンドや AI から使用)。
+            propPath の例: "UI/MainMenu/属性装备卡/Weapon&lt;UIText&gt;Text"</summary>
+    </member>
+  </members>
+</doc>

@@ -1,0 +1,53 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style x:Key="MarkToggleButtonStyle" TargetType="ToggleButton">
+        <Setter Property="Width" Value="26"/>
+        <Setter Property="Height" Value="26"/>
+        <Setter Property="Margin" Value="2,0"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="bgBorder" 
+                         Background="{TemplateBinding Background}" 
+                         CornerRadius="3">
+                        <Path x:Name="iconPath" 
+                           Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" 
+                           Stroke="#9E9E9E" 
+                           StrokeThickness="1.4"
+                           StrokeLineJoin="Round"
+                           StrokeStartLineCap="Round"
+                           StrokeEndLineCap="Round"
+                           HorizontalAlignment="Center" 
+                           VerticalAlignment="Center"
+                           Stretch="Uniform" 
+                           Width="14" Height="14"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <!-- 鼠标悬停未激活 -->
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bgBorder" Property="Background" Value="#33FFFFFF"/>
+                            <Setter TargetName="iconPath" Property="Stroke" Value="#E0E0E0"/>
+                        </Trigger>
+                        <!-- 勾选激活状态 -->
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="bgBorder" Property="Background" Value="#2D5A88"/>
+                            <Setter TargetName="iconPath" Property="Stroke" Value="#4FACFE"/>
+                        </Trigger>
+                        <!-- 勾选状态下悬停 -->
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsChecked" Value="True"/>
+                                <Condition Property="IsMouseOver" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="bgBorder" Property="Background" Value="#3A70A6"/>
+                            <Setter TargetName="iconPath" Property="Stroke" Value="#00F2FE"/>
+                        </MultiTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,674 @@
+﻿<Window x:Class="LazyCat.Editor.Controls.HelpDocDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ext="clr-namespace:LazyCat.Editor.Exts"
+        Title="{ext:L Editor_HelpDocDialog_Title}"
+        WindowStartupLocation="CenterOwner"
+        mc:Ignorable="d"
+        Background="{StaticResource EditorBackground}"
+        Foreground="#DCDCDC"
+        Height="640" Width="980"
+        MinHeight="440" MinWidth="700"
+        PreviewKeyDown="Window_PreviewKeyDown">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+
+        <!-- 暗色搜索框样式（与 ShortcutDialog 一致） -->
+        <Style x:Key="DarkTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="#252528"/>
+            <Setter Property="Foreground" Value="#E0E0E0"/>
+            <Setter Property="BorderBrush" Value="#3A3A3F"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CaretBrush" Value="#E0E0E0"/>
+            <Setter Property="SelectionBrush" Value="#0078D7"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3"
+                                SnapsToDevicePixels="True">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Focusable="False"
+                                          HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Hidden"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#52525A"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#0078D7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 行内图标按钮样式（与 ShortcutDialog 一致） -->
+        <Style x:Key="RowIconButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#303035"/>
+            <Setter Property="Foreground" Value="#D4D4D8"/>
+            <Setter Property="BorderBrush" Value="#424248"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Width" Value="24"/>
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#3E3E45"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#585862"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#252529"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 左侧列表项样式（与 ShortcutDialog 一致） -->
+        <Style x:Key="CategoryItemStyle" TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="#D4D4D4"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="0,1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="2"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#2A2D30"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#0078D7"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 暗色下拉框样式 -->
+        <Style x:Key="DarkComboBoxItemStyle" TargetType="ComboBoxItem">
+            <Setter Property="Foreground" Value="#D4D4D4"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#2A2D30"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#0078D7"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DarkComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Background" Value="#252528"/>
+            <Setter Property="Foreground" Value="#E0E0E0"/>
+            <Setter Property="BorderBrush" Value="#3A3A3F"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="ItemContainerStyle" Value="{StaticResource DarkComboBoxItemStyle}"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton Focusable="False"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                          ClickMode="Press">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border x:Name="Bd"
+                                                Background="#252528"
+                                                BorderBrush="#3A3A3F"
+                                                BorderThickness="1"
+                                                CornerRadius="3"
+                                                SnapsToDevicePixels="True">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="22"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Path Grid.Column="1"
+                                                      Data="M 0 0 L 4 4 L 8 0 Z"
+                                                      Fill="#9A9AA2"
+                                                      HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="#52525A"/>
+                                            </Trigger>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="#0078D7"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+
+                            <ContentPresenter IsHitTestVisible="False"
+                                              Margin="8,0,24,0"
+                                              VerticalAlignment="Center"
+                                              HorizontalAlignment="Left"
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"/>
+
+                            <Popup x:Name="Popup"
+                                   Placement="Bottom"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   PopupAnimation="Fade">
+                                <Border MinWidth="{TemplateBinding ActualWidth}"
+                                        MaxHeight="280"
+                                        Margin="0,2,0,0"
+                                        Background="#252528"
+                                        BorderBrush="#3A3A3F"
+                                        BorderThickness="1"
+                                        CornerRadius="3"
+                                        SnapsToDevicePixels="True">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 小徽章样式（与 ShortcutDialog 的分类标签一致） -->
+        <Style x:Key="PillBadgeStyle" TargetType="Border">
+            <Setter Property="Background" Value="#202023"/>
+            <Setter Property="BorderBrush" Value="#333338"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="3"/>
+            <Setter Property="Padding" Value="5,1"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- 成员卡片容器样式（搜索命中时高亮边框） -->
+        <Style x:Key="MemberCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="#27272A"/>
+            <Setter Property="BorderBrush" Value="#36363B"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Margin" Value="0,0,4,5"/>
+            <Setter Property="Padding" Value="10,7"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsMatched}" Value="True">
+                    <Setter Property="BorderBrush" Value="#0078D7"/>
+                    <Setter Property="Background" Value="#242C36"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- 简易成员卡片模板（字段 / 属性 / 事件） -->
+        <DataTemplate x:Key="SimpleMemberTemplate">
+            <Border Style="{StaticResource MemberCardStyle}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0">
+                        <Button DockPanel.Dock="Right"
+                                Style="{StaticResource RowIconButtonStyle}"
+                                Content="⧉"
+                                Width="22" Height="22"
+                                Margin="6,0,0,0"
+                                ToolTip="{ext:L Editor_HelpDocDialog_CopySignature}"
+                                Click="CopySignature_Click"/>
+
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Style="{StaticResource PillBadgeStyle}"
+                                    Margin="6,0,0,0"
+                                    Visibility="{Binding HasOverrideTag, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="{ext:L XmlDoc_Override}" FontSize="11" Foreground="#E5A952"/>
+                            </Border>
+                            <Border Style="{StaticResource PillBadgeStyle}"
+                                    Margin="6,0,0,0"
+                                    Visibility="{Binding HasSourceTag, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="{Binding SourceTagText}" FontSize="11" Foreground="#8C8C94"/>
+                            </Border>
+                            <Border Style="{StaticResource PillBadgeStyle}"
+                                    Margin="6,0,0,0"
+                                    Visibility="{Binding HasName, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="{Binding Name}" FontSize="11" Foreground="#A8B0BC"/>
+                            </Border>
+                        </StackPanel>
+
+                        <TextBlock Text="{Binding DisplayName}"
+                                   Foreground="#E6E6EA"
+                                   FontFamily="Consolas, Microsoft YaHei UI"
+                                   FontSize="12.5"
+                                   VerticalAlignment="Center"
+                                   TextWrapping="Wrap"/>
+                    </DockPanel>
+
+                    <TextBlock Grid.Row="1"
+                               Text="{Binding SummaryOrNone}"
+                               Foreground="#C8C8CE"
+                               FontSize="12"
+                               Margin="0,4,0,0"
+                               TextWrapping="Wrap"/>
+
+                    <Border Grid.Row="2"
+                            BorderBrush="#3A3A42"
+                            BorderThickness="2,0,0,0"
+                            Margin="0,5,0,0"
+                            Padding="8,1,0,1"
+                            Visibility="{Binding HasRemarks, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="{Binding Remarks}"
+                                   Foreground="#96969F"
+                                   FontSize="11.5"
+                                   TextWrapping="Wrap"/>
+                    </Border>
+                </Grid>
+            </Border>
+        </DataTemplate>
+
+        <!-- 方法成员卡片模板（含参数与返回值） -->
+        <DataTemplate x:Key="MethodMemberTemplate">
+            <Border Style="{StaticResource MemberCardStyle}">
+                <StackPanel>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right"
+                                Style="{StaticResource RowIconButtonStyle}"
+                                Content="⧉"
+                                Width="22" Height="22"
+                                Margin="6,0,0,0"
+                                ToolTip="{ext:L Editor_HelpDocDialog_CopySignature}"
+                                Click="CopySignature_Click"/>
+
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Style="{StaticResource PillBadgeStyle}"
+                                    Margin="6,0,0,0"
+                                    Visibility="{Binding HasOverrideTag, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="{ext:L XmlDoc_Override}" FontSize="11" Foreground="#E5A952"/>
+                            </Border>
+                            <Border Style="{StaticResource PillBadgeStyle}"
+                                    Margin="6,0,0,0"
+                                    Visibility="{Binding HasSourceTag, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="{Binding SourceTagText}" FontSize="11" Foreground="#8C8C94"/>
+                            </Border>
+                            <Border Style="{StaticResource PillBadgeStyle}"
+                                    Margin="6,0,0,0"
+                                    Visibility="{Binding HasName, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="{Binding Name}" FontSize="11" Foreground="#A8B0BC"/>
+                            </Border>
+                        </StackPanel>
+
+                        <TextBlock Text="{Binding DisplayName}"
+                                   Foreground="#E6E6EA"
+                                   FontFamily="Consolas, Microsoft YaHei UI"
+                                   FontSize="12.5"
+                                   VerticalAlignment="Center"
+                                   TextWrapping="Wrap"/>
+                    </DockPanel>
+
+                    <TextBlock Text="{Binding Summary}"
+                               Foreground="#C8C8CE"
+                               FontSize="12"
+                               Margin="0,4,0,0"
+                               TextWrapping="Wrap"
+                               Visibility="{Binding HasSummary, Converter={StaticResource BoolToVis}}"/>
+
+                    <ItemsControl ItemsSource="{Binding Params}"
+                                  Margin="10,5,0,0"
+                                  Visibility="{Binding HasParams, Converter={StaticResource BoolToVis}}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock FontSize="11.5" Margin="0,1" TextWrapping="Wrap">
+                                    <Run Text="• " Foreground="#6E6E78"/>
+                                    <Run Text="{Binding Name, Mode=OneWay}" Foreground="#7CB7FF" FontFamily="Consolas, Microsoft YaHei UI"/>
+                                    <Run Text=": " Foreground="#8C8C94"/>
+                                    <Run Text="{Binding DescOrDefault, Mode=OneWay}" Foreground="#B4B4BC"/>
+                                </TextBlock>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock FontSize="11.5"
+                               Margin="10,4,0,0"
+                               TextWrapping="Wrap"
+                               Visibility="{Binding HasReturns, Converter={StaticResource BoolToVis}}">
+                        <Run Text="{ext:L XmlDoc_Returns}" Foreground="#69B3A2"/>
+                        <Run Text=": " Foreground="#8C8C94"/>
+                        <Run Text="{Binding Returns, Mode=OneWay}" Foreground="#B4B4BC"/>
+                    </TextBlock>
+
+                    <Border BorderBrush="#3A3A42"
+                            BorderThickness="2,0,0,0"
+                            Margin="0,5,0,0"
+                            Padding="8,1,0,1"
+                            Visibility="{Binding HasRemarks, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="{Binding Remarks}"
+                                   Foreground="#96969F"
+                                   FontSize="11.5"
+                                   TextWrapping="Wrap"/>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 顶部：搜索 + 清空 + 显示继承开关 -->
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="{ext:L Editor_HelpDocDialog_Search}"
+                       Foreground="#CCCCCC"
+                       VerticalAlignment="Center"
+                       Margin="2,0,6,0"/>
+
+            <TextBox Grid.Column="1"
+                     x:Name="SearchBox"
+                     Style="{StaticResource DarkTextBoxStyle}"
+                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+
+            <Button Grid.Column="2"
+                    Style="{StaticResource RowIconButtonStyle}"
+                    Content="✕"
+                    Margin="6,0,0,0"
+                    ToolTip="{ext:L Editor_HelpDocDialog_Clear}"
+                    IsEnabled="{Binding HasSearchText}"
+                    Click="ClearSearch_Click"/>
+
+            <CheckBox Grid.Column="3"
+                      Content="{ext:L Editor_HelpDocDialog_ShowInherited}"
+                      IsChecked="{Binding ShowInherited}"
+                      Foreground="#CCCCCC"
+                      VerticalAlignment="Center"
+                      Margin="12,0,2,0"/>
+        </Grid>
+
+        <!-- 主体：左侧类型导航 + 右侧结构化详情 -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="245" MinWidth="170"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧：命名空间筛选 + 类型列表（开启虚拟化） -->
+            <Grid Grid.Column="0" Margin="0,0,6,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <ComboBox Grid.Row="0"
+                          Style="{StaticResource DarkComboBoxStyle}"
+                          ItemsSource="{Binding Namespaces}"
+                          SelectedItem="{Binding SelectedNamespace}"
+                          Margin="0,0,0,6"/>
+
+                <ListBox Grid.Row="1"
+                         x:Name="TypeList"
+                         ItemsSource="{Binding FilteredTypes}"
+                         SelectedItem="{Binding SelectedType}"
+                         ItemContainerStyle="{StaticResource CategoryItemStyle}"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         VirtualizingPanel.IsVirtualizing="True"
+                         VirtualizingPanel.VirtualizationMode="Recycling"
+                         SelectionChanged="TypeList_SelectionChanged">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <DockPanel LastChildFill="True">
+                                <Border DockPanel.Dock="Right"
+                                        Style="{StaticResource PillBadgeStyle}"
+                                        Margin="6,0,0,0"
+                                        Visibility="{Binding HasMatchCount, Converter={StaticResource BoolToVis}}">
+                                    <TextBlock Text="{Binding MatchCount}"
+                                               FontSize="10.5"
+                                               Foreground="#7CB7FF"/>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding DisplayName}"
+                                               TextTrimming="CharacterEllipsis"
+                                               FontSize="12.5"/>
+                                    <TextBlock Text="{Binding Subtitle}"
+                                               Foreground="#8C8C94"
+                                               FontSize="11"
+                                               TextTrimming="CharacterEllipsis"
+                                               Visibility="{Binding HasSubtitle, Converter={StaticResource BoolToVis}}"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+
+            <GridSplitter Grid.Column="1"
+                          Width="4"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Stretch"
+                          Background="Transparent"/>
+
+            <!-- 右侧详情区 -->
+            <Border Grid.Column="2"
+                    BorderBrush="#333337"
+                    BorderThickness="1,0,0,0"
+                    Padding="10,0,0,0">
+                <Grid>
+                    <!-- 状态提示（加载中 / 未初始化 / 无匹配 / 未选中） -->
+                    <TextBlock Text="{Binding EmptyMessage}"
+                               Foreground="#8C8C94"
+                               FontSize="13"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               TextWrapping="Wrap"
+                               Visibility="{Binding HasEmptyState, Converter={StaticResource BoolToVis}}"/>
+
+                    <!-- 详情内容 -->
+                    <ScrollViewer x:Name="DetailScrollViewer"
+                                  VerticalScrollBarVisibility="Auto"
+                                  Visibility="{Binding HasSelectedDetail, Converter={StaticResource BoolToVis}}">
+                        <StackPanel DataContext="{Binding CurrentDetail}" Margin="0,0,4,6">
+                            <!-- 类型头部卡片 -->
+                            <Border Background="#27272A"
+                                    BorderBrush="#36363B"
+                                    BorderThickness="1"
+                                    CornerRadius="4"
+                                    Padding="12,10"
+                                    Margin="0,0,0,10">
+                                <StackPanel>
+                                    <DockPanel>
+                                        <Button DockPanel.Dock="Right"
+                                                Style="{StaticResource RowIconButtonStyle}"
+                                                Content="⧉"
+                                                ToolTip="{ext:L Editor_HelpDocDialog_CopyDoc}"
+                                                Click="CopyTypeDoc_Click"/>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding DisplayName}"
+                                                       Foreground="#F0F0F4"
+                                                       FontSize="16"
+                                                       FontWeight="SemiBold"
+                                                       VerticalAlignment="Center"/>
+                                            <Border Style="{StaticResource PillBadgeStyle}"
+                                                    Margin="8,0,0,0"
+                                                    Visibility="{Binding HasName, Converter={StaticResource BoolToVis}}">
+                                                <TextBlock Text="{Binding Name}" FontSize="11.5" Foreground="#C4CAD4"/>
+                                            </Border>
+                                            <Border Style="{StaticResource PillBadgeStyle}"
+                                                    Margin="6,0,0,0"
+                                                    Visibility="{Binding HasNamespace, Converter={StaticResource BoolToVis}}">
+                                                <TextBlock Text="{Binding Namespace}" FontSize="11" Foreground="#8C8C94"/>
+                                            </Border>
+                                        </StackPanel>
+                                    </DockPanel>
+
+                                    <TextBlock Text="{Binding XmlTypeId}"
+                                               Foreground="#7C7C85"
+                                               FontFamily="Consolas, Microsoft YaHei UI"
+                                               FontSize="11"
+                                               Margin="0,3,0,0"/>
+
+                                    <TextBlock Text="{Binding InheritLine}"
+                                               Foreground="#8FA3BF"
+                                               FontSize="11.5"
+                                               Margin="0,4,0,0"
+                                               TextWrapping="Wrap"
+                                               Visibility="{Binding HasInheritLine, Converter={StaticResource BoolToVis}}"/>
+
+                                    <TextBlock Text="{Binding SummaryOrDefault}"
+                                               Foreground="#DCDCE0"
+                                               FontSize="12.5"
+                                               Margin="0,8,0,0"
+                                               TextWrapping="Wrap"/>
+
+                                    <Border BorderBrush="#0078D7"
+                                            BorderThickness="2,0,0,0"
+                                            Margin="0,7,0,0"
+                                            Padding="8,2,0,2"
+                                            Visibility="{Binding HasRemarks, Converter={StaticResource BoolToVis}}">
+                                        <TextBlock Text="{Binding Remarks}"
+                                                   Foreground="#A0A0AA"
+                                                   FontSize="12"
+                                                   TextWrapping="Wrap"/>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- 字段 -->
+                            <StackPanel Visibility="{Binding HasFields, Converter={StaticResource BoolToVis}}" Margin="0,0,0,8">
+                                <StackPanel Orientation="Horizontal" Margin="2,2,0,5">
+                                    <TextBlock Text="{ext:L XmlDoc_Field}" Foreground="#69B3A2" FontSize="12.5" FontWeight="SemiBold"/>
+                                    <Border Style="{StaticResource PillBadgeStyle}" Margin="6,0,0,0">
+                                        <TextBlock Text="{Binding Fields.Count}" FontSize="10.5" Foreground="#8C8C94"/>
+                                    </Border>
+                                </StackPanel>
+                                <ItemsControl ItemsSource="{Binding Fields}" ItemTemplate="{StaticResource SimpleMemberTemplate}"/>
+                            </StackPanel>
+
+                            <!-- 属性 -->
+                            <StackPanel Visibility="{Binding HasProperties, Converter={StaticResource BoolToVis}}" Margin="0,0,0,8">
+                                <StackPanel Orientation="Horizontal" Margin="2,2,0,5">
+                                    <TextBlock Text="{ext:L XmlDoc_Property}" Foreground="#7CB7FF" FontSize="12.5" FontWeight="SemiBold"/>
+                                    <Border Style="{StaticResource PillBadgeStyle}" Margin="6,0,0,0">
+                                        <TextBlock Text="{Binding Properties.Count}" FontSize="10.5" Foreground="#8C8C94"/>
+                                    </Border>
+                                </StackPanel>
+                                <ItemsControl ItemsSource="{Binding Properties}" ItemTemplate="{StaticResource SimpleMemberTemplate}"/>
+                            </StackPanel>
+
+                            <!-- 事件 -->
+                            <StackPanel Visibility="{Binding HasEvents, Converter={StaticResource BoolToVis}}" Margin="0,0,0,8">
+                                <StackPanel Orientation="Horizontal" Margin="2,2,0,5">
+                                    <TextBlock Text="{ext:L XmlDoc_Event}" Foreground="#E5A952" FontSize="12.5" FontWeight="SemiBold"/>
+                                    <Border Style="{StaticResource PillBadgeStyle}" Margin="6,0,0,0">
+                                        <TextBlock Text="{Binding Events.Count}" FontSize="10.5" Foreground="#8C8C94"/>
+                                    </Border>
+                                </StackPanel>
+                                <ItemsControl ItemsSource="{Binding Events}" ItemTemplate="{StaticResource SimpleMemberTemplate}"/>
+                            </StackPanel>
+
+                            <!-- 方法 -->
+                            <StackPanel Visibility="{Binding HasMethods, Converter={StaticResource BoolToVis}}" Margin="0,0,0,4">
+                                <StackPanel Orientation="Horizontal" Margin="2,2,0,5">
+                                    <TextBlock Text="{ext:L XmlDoc_Method}" Foreground="#C594F5" FontSize="12.5" FontWeight="SemiBold"/>
+                                    <Border Style="{StaticResource PillBadgeStyle}" Margin="6,0,0,0">
+                                        <TextBlock Text="{Binding Methods.Count}" FontSize="10.5" Foreground="#8C8C94"/>
+                                    </Border>
+                                </StackPanel>
+                                <ItemsControl ItemsSource="{Binding Methods}" ItemTemplate="{StaticResource MethodMemberTemplate}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- 底部栏 -->
+        <DockPanel Grid.Row="2" Margin="0,10,0,0">
+            <TextBlock DockPanel.Dock="Left"
+                       Text="{Binding FooterStatus}"
+                       Foreground="#8C8C94"
+                       FontSize="12"
+                       VerticalAlignment="Center"/>
+            <Button DockPanel.Dock="Right"
+                    HorizontalAlignment="Right"
+                    Content="{ext:L Editor_HelpDocDialog_Close}"
+                    Padding="16,5"
+                    IsCancel="True"
+                    Click="Close_Click"/>
+        </DockPanel>
+    </Grid>
+</Window>
