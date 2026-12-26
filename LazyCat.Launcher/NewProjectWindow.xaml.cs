@@ -139,7 +139,7 @@ $@"<Project Sdk=""Microsoft.NET.Sdk"">
 	</ItemGroup>
 
 	<ItemGroup>
-	  <PackageReference Include=""LazyCat"" Version=""1.0.90"" />
+	  <PackageReference Include=""LazyCat.Core"" Version=""1.0.173"" />
 	</ItemGroup>
 </Project>
 ";
