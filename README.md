@@ -12,11 +12,7 @@ LazyCat-Editor is the companion editor for the LazyCat game engine, built on Laz
 - **LazyCat.Interop**: DX9/DX11 interop for embedding the engine viewport into WPF
 - **LazyCat.Launcher**: project creation and launch entry point
 - **LazyCat.DevRunner**: dev-time runner process
-
-## License
-
-MIT License. See [LICENSE](LICENSE.txt) for details.
-
+  
 ---
 
 LazyCat-Editor 是 LazyCat 游戏引擎的配套编辑器，基于 LazyCat-Core 构建，采用 WPF（.NET 10）开发，仅运行于 Windows x64 平台。提供场景编辑、层级与属性面板、Prefab 管理、3D/2D 操纵器、资源导入与打包、撤销重做与实时预览等能力，引擎视口通过 DX 互操作嵌入 WPF，另含项目启动器与开发运行器。
@@ -30,6 +26,3 @@ LazyCat-Editor 是 LazyCat 游戏引擎的配套编辑器，基于 LazyCat-Core 
 - **LazyCat.Launcher**：项目创建与启动入口
 - **LazyCat.DevRunner**：开发期运行器进程
 
-## 许可
-
-MIT License，详见 [LICENSE](LICENSE.txt)。
