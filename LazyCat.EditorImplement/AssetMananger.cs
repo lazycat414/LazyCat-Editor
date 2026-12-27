@@ -67,6 +67,10 @@ namespace LazyCat.EditorImplement
                 var t = Directory.CreateDirectory(CEM.ToFilePath(CONS.SettingDir));
                 t.Attributes |= FileAttributes.Hidden;
             }
+
+            {
+                var t = Directory.CreateDirectory(CEM.ToFilePath(CONS.RawFileDir));
+            }
         }
 
         static void CreateBuiltin()
